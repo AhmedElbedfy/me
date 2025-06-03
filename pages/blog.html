@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Blog | Ahmed Khaled Elbedfy</title>
+    <meta name="description" content="Blog posts about cybersecurity, web development, and more.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind Configuration matching portfolio style
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#0b192a',
+                        'primary-light': '#64ffda', // Accent color
+                        'secondary': '#a8b2d1',    // Muted accent
+                        'text-light': '#ccd6f6',   // Main text
+                        'text-muted': '#8892b0',   // Muted text
+                        'card-bg': '#112240',      // Background for cards (slightly lighter dark)
+                        'border-color': '#2e3e50', // Border color
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'custom': '0 4px 10px -3px rgba(2, 12, 27, 0.7)', // Subtle shadow
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        /* Add custom scrollbar styles matching portfolio */
+        body::-webkit-scrollbar {
+            width: 12px;
+        }
+        body::-webkit-scrollbar-track {
+            background: #0b192a;
+        }
+        body::-webkit-scrollbar-thumb {
+            @apply bg-primary-light rounded-full border-[3px] border-solid border-primary-dark;
+        }
+        body::-webkit-scrollbar-thumb:hover {
+            background-color: #41b690;
+        }
+
+        /* Custom link style */
+        .styled-link {
+             @apply text-primary-light font-semibold hover:underline transition-colors duration-300;
+        }
+    </style>
+</head>
+
+<body class="bg-primary-dark text-text-light font-sans flex flex-col min-h-screen">
+
+    <header class="bg-card-bg py-8 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl font-bold text-primary-light font-heading mb-2">My Personal Blog</h1>
+            <p class="text-lg text-text-muted">Insights on Cybersecurity, Tech, and More</p>
+            <a href="../index.html" class="styled-link mt-4 inline-block">&larr; Back to Portfolio</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full">
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-semibold text-primary-light font-heading mb-8 border-b border-border-color pb-2">
+                Latest Posts</h2>
+            <div class="space-y-10">
+                <article class="bg-card-bg p-6 rounded-lg shadow-custom border border-border-color/50">
+                    <h3 class="text-2xl font-semibold text-text-light font-heading mb-3">
+                        <a href="#" class="hover:text-primary-light transition-colors duration-300">Troubleshooting
+                            FortiGate VoIP Issues (One-Way Audio, No Ringing)</a>
+                    </h3>
+                    <span class="block text-sm text-secondary mb-4">April 2, 2025</span>
+                    <p class="text-text-muted text-lg leading-relaxed mb-5">
+                        Voice over IP (VoIP) systems, particularly those using the Session Initiation Protocol (SIP),
+                        can
+                        sometimes encounter issues when traversing firewalls like FortiGate. Common problems include
+                        one-way
+                        audio (where only one party can hear the other) or phones failing to ring for incoming calls.
+                        These
+                        issues often stem from the FortiGate's SIP Application Layer Gateway (ALG) or session helpers
+                        interfering with the SIP signaling or RTP (audio) streams, especially when Network Address
+                        Translation
+                        (NAT) is involved.
+                    </p>
+                    <a href="sip-problem.html" class="styled-link">Read More &rarr;</a>
+                </article>
+                <article class="bg-card-bg p-6 rounded-lg shadow-custom border border-border-color/50">
+                    <h3 class="text-2xl font-semibold text-text-light font-heading mb-3">
+                        <a href="article1.html" class="hover:text-primary-light transition-colors duration-300">The
+                            Importance of Cybersecurity</a>
+                    </h3>
+                    <span class="block text-sm text-secondary mb-4">November 15, 2023</span>
+                    <p class="text-text-muted text-lg leading-relaxed mb-5">
+                        In today's interconnected world, cybersecurity is more critical than ever. From protecting
+                        personal data to securing critical infrastructure, the threats are real and ever-evolving. This
+                        post explores the latest trends in cyber threats and what you can do to stay safe.
+                    </p>
+                    <a href="article1.html" class="styled-link">Read More &rarr;</a>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="text-3xl font-semibold text-primary-light font-heading mb-8 border-b border-border-color pb-2">
+                Featured Posts</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div
+                    class="bg-card-bg p-5 rounded-lg shadow-custom border border-border-color/50 flex flex-col transition-transform duration-300 hover:-translate-y-1">
+                    <h3 class="text-xl font-semibold text-text-light font-heading mb-3">
+                        <a href="#" class="hover:text-primary-light transition-colors duration-300">Featured Post 1</a>
+                    </h3>
+                    <p class="text-text-muted text-base leading-relaxed mb-4 flex-grow">Exploring the latest
+                        advancements in network security.</p>
+                    <a href="#" class="styled-link mt-auto">Read More &rarr;</a>
+                </div>
+
+                <div
+                    class="bg-card-bg p-5 rounded-lg shadow-custom border border-border-color/50 flex flex-col transition-transform duration-300 hover:-translate-y-1">
+                    <h3 class="text-xl font-semibold text-text-light font-heading mb-3">
+                        <a href="#" class="hover:text-primary-light transition-colors duration-300">Featured Post 2</a>
+                    </h3>
+                    <p class="text-text-muted text-base leading-relaxed mb-4 flex-grow">A deep dive into modern web
+                        development frameworks.</p>
+                    <a href="#" class="styled-link mt-auto">Read More &rarr;</a>
+                </div>
+
+                <div
+                    class="bg-card-bg p-5 rounded-lg shadow-custom border border-border-color/50 flex flex-col transition-transform duration-300 hover:-translate-y-1">
+                    <h3 class="text-xl font-semibold text-text-light font-heading mb-3">
+                        <a href="#" class="hover:text-primary-light transition-colors duration-300">Featured Post 3</a>
+                    </h3>
+                    <p class="text-text-muted text-base leading-relaxed mb-4 flex-grow">Tips and tricks for mastering
+                        Tailwind CSS.</p>
+                    <a href="#" class="styled-link mt-auto">Read More &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-primary-dark py-6 text-center border-t border-border-color mt-16">
+        <p class="text-text-muted text-sm">&copy; <span id="current-year"></span> My Personal Blog. All rights reserved.
+        </p>
+        <a href="index.html" class="text-xs text-primary-light hover:underline mt-2 inline-block">Back to Portfolio</a>
+    </footer>
+
+    <script>
+        // Update Footer Year
+        const currentYearSpan = document.getElementById('current-year');
+        if (currentYearSpan) {
+            currentYearSpan.textContent = new Date().getFullYear();
+        }
+    </script>
+
+</body>
+
+</html>

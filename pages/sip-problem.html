@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing) | My Blog</title>
+    <meta name="description"
+        content="CLI commands and solutions for common FortiGate VoIP/SIP problems like one-way audio or phones not ringing.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind Configuration matching portfolio style
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#0b192a',
+                        'primary-light': '#64ffda', // Accent color
+                        'secondary': '#a8b2d1',    // Muted accent
+                        'text-light': '#ccd6f6',   // Main text
+                        'text-muted': '#8892b0',   // Muted text
+                        'card-bg': '#112240',      // Background for cards/article (slightly lighter dark)
+                        'code-bg': '#0c2235',      // Specific background for code blocks/inline code
+                        'border-color': '#2e3e50', // Border color
+                        'blockquote-border': '#4a5568', // Blockquote border
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                        mono: ['monospace'], // Add monospace font family
+                    },
+                    boxShadow: {
+                        'custom': '0 4px 10px -3px rgba(2, 12, 27, 0.7)', // Subtle shadow
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        /* Add custom scrollbar styles matching portfolio */
+        body::-webkit-scrollbar {
+            width: 12px;
+        }
+        body::-webkit-scrollbar-track {
+            background: #0b192a;
+        }
+        body::-webkit-scrollbar-thumb {
+            @apply bg-primary-light rounded-full border-[3px] border-solid border-primary-dark;
+        }
+        body::-webkit-scrollbar-thumb:hover {
+            background-color: #41b690;
+        }
+
+        /* Custom link style */
+        .styled-link {
+             @apply text-primary-light font-semibold hover:underline transition-colors duration-300;
+        }
+
+        /* Styles for elements within the article content */
+        .article-content h1 {
+             @apply text-4xl md:text-5xl font-bold text-text-light font-heading mb-4 leading-tight;
+        }
+        .article-content .date {
+             @apply block text-base text-secondary mb-8; /* Increased bottom margin */
+        }
+         .article-content h2 {
+             @apply text-3xl font-semibold text-text-light font-heading mt-10 mb-4; /* Added top margin */
+         }
+         .article-content h3 {
+             @apply text-2xl font-semibold text-text-light font-heading mt-8 mb-3; /* Added top margin */
+         }
+         .article-content p {
+             @apply text-lg text-text-muted leading-relaxed mb-6; /* Slightly increased line-height */
+         }
+         .article-content a {
+             @apply styled-link; /* Use the defined link style */
+         }
+         .article-content img {
+             @apply max-w-full h-auto rounded-lg my-8 shadow-md; /* Added vertical margin and shadow */
+         }
+         .article-content blockquote {
+             @apply border-l-4 border-blockquote-border pl-6 py-4 my-8 italic text-xl text-text-muted bg-primary-dark/30 rounded-r-lg; /* Added subtle background */
+         }
+         .article-content blockquote p {
+             @apply mb-2; /* Reduced margin inside blockquote */
+         }
+         .article-content blockquote cite {
+             @apply block text-right text-base text-secondary not-italic font-medium mt-3;
+         }
+         /* Style for inline code */
+         .article-content :not(pre) > code {
+             @apply bg-code-bg text-primary-light text-sm font-mono px-2 py-1 rounded;
+         }
+         /* Style for code blocks */
+         .article-content pre {
+             @apply bg-code-bg text-text-light text-sm font-mono p-5 rounded-lg my-8 overflow-x-auto shadow-inner;
+         }
+         .article-content pre code {
+              /* Reset styles if needed, often pre takes precedence */
+              @apply bg-transparent p-0 rounded-none;
+         }
+         .article-content ul {
+             @apply list-disc pl-6 my-6 space-y-2 text-lg text-text-muted;
+         }
+         .article-content ol {
+             @apply list-decimal pl-6 my-6 space-y-2 text-lg text-text-muted;
+         }
+         .article-content li::marker {
+            @apply text-primary-light; /* Style list markers */
+         }
+
+    </style>
+</head>
+
+<body class="bg-primary-dark text-text-light font-sans flex flex-col min-h-screen">
+
+    <header class="bg-card-bg py-6 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <a href="blog.html" class="styled-link text-sm">&larr; Back to Blog</a>
+            <h1 class="text-2xl font-bold text-primary-light font-heading text-center flex-grow hidden sm:block">
+                FortiGate CLI Solutions
+            </h1>
+            <div class="w-20"></div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full">
+
+        <article class="bg-card-bg p-6 md:p-10 rounded-lg shadow-custom border border-border-color/50 article-content">
+
+            <h1>Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing)</h1>
+            <span class="date">April 2, 2025</span> <img
+                src="https://placehold.co/800x400/112240/64ffda?text=FortiGate+VoIP"
+                alt="Abstract representation of network and VoIP concepts"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x400/112240/cccccc?text=Image+Not+Available';">
+
+            <p>
+                Voice over IP (VoIP) systems, particularly those using the Session Initiation Protocol (SIP), can
+                sometimes encounter issues when traversing firewalls like FortiGate. Common problems include one-way
+                audio (where only one party can hear the other) or phones failing to ring for incoming calls. These
+                issues often stem from the FortiGate's SIP Application Layer Gateway (ALG) or session helpers
+                interfering with the SIP signaling or RTP (audio) streams, especially when Network Address Translation
+                (NAT) is involved.
+            </p>
+            <p>
+                This article provides common FortiGate Command Line Interface (CLI) commands for diagnosing and
+                potentially resolving these VoIP/SIP issues.
+            </p>
+
+            <h2>Initial Diagnostics</h2>
+            <p>Before diving into SIP-specific settings, gather some basic information about your FortiGate's
+                configuration and interfaces:</p>
+            <pre><code>config system settings
+show full-configuration
+end
+
+diagnose netlink interface list
+
+diagnose ip address list</code></pre>
+            <ul>
+                <li><code>show full-configuration</code>: Displays the entire device configuration. Useful for searching
+                    later.</li>
+                <li><code>diagnose netlink interface list</code>: Lists network interfaces recognized by the kernel via
+                    Netlink.</li>
+                <li><code>diagnose ip address list</code>: Shows all configured IP addresses on the device's interfaces.
+                    Helps confirm interface IPs.</li>
+            </ul>
+
+            <h2>SIP-Specific Diagnostics</h2>
+            <p>To investigate SIP traffic and related configuration:</p>
+            <pre><code>config system settings
+show full-configuration | grep -f sip
+end</code></pre>
+            <p>This command filters the full configuration to show only lines containing "sip", helping you quickly view
+                relevant settings like SIP ALG mode, ports, and NAT trace options.</p>
+            <pre><code>diagnose sniffer packet any 'port 5060' 4</code></pre>
+            <p>This command captures SIP signaling traffic (default UDP port 5060) on all interfaces. The verbosity
+                level <code>4</code> provides detailed header information. Analyzing this output can reveal issues with
+                SIP messages being modified incorrectly or not reaching their destination.</p>
+
+            <h2>Common Solution: Disabling SIP ALG / Using Kernel Helper Mode</h2>
+            <p>
+                FortiGate's default SIP ALG mode (`proxy-based`) and associated settings can sometimes manipulate SIP
+                headers in ways that break compatibility with certain VoIP systems or NAT scenarios. A common fix
+                involves disabling some ALG features and switching to the kernel session helper.
+            </p>
+            <p>
+                This approach is often effective for resolving one-way audio or registration/ringing issues. Execute the
+                following commands:
+            </p>
+            <pre><code>config system settings
+    set sip-expectation disable
+    set sip-nat-trace disable
+    set default-voip-alg-mode kernel-helper-based
+end</code></pre>
+            <ul>
+                <li><code>set sip-expectation disable</code>: Disables the expectation mechanism, which can sometimes
+                    cause issues with NAT.</li>
+                <li><code>set sip-nat-trace disable</code>: Disables adding NAT trace information into SIP headers,
+                    which might cause incompatibility.</li>
+                <li><code>set default-voip-alg-mode kernel-helper-based</code>: Switches from the default proxy ALG to
+                    rely on the older, sometimes more compatible, kernel session helper for SIP.</li>
+            </ul>
+            <p>After applying these settings, clear existing SIP sessions (`diagnose system session clear`) or wait for
+                them to time out, then test your VoIP calls thoroughly.</p>
+
+            <h2>Alternative: Removing the SIP Session Helper</h2>
+            <p>
+                In some cases, particularly if <code>default-voip-alg-mode</code> was already set to
+                <code>kernel-helper-based</code> or if issues persist, the SIP session helper itself might be the
+                problem. Completely removing the helper allows traffic to pass based solely on firewall policies,
+                without specific SIP inspection/manipulation by the helper.
+            </p>
+            <p>
+                First, identify the SIP session helper ID (it's usually 13, but verify):
+            </p>
+            <pre><code>config system session-helper
+show
+end</code></pre>
+            <p>Look for the entry with <code>set name sip</code> and note its ID number. Then, delete it (assuming it's
+                13):</p>
+            <pre><code>config system session-helper
+delete 13
+end</code></pre>
+            <p>Again, clear sessions and test thoroughly after making this change. You will need appropriate firewall
+                policies allowing SIP (UDP/5060) and RTP (a range of UDP ports, typically high) traffic between your
+                VoIP devices/server and the external provider/endpoints.</p>
+
+            <h2>Important Considerations</h2>
+            <ul>
+                <li><strong>Test Thoroughly:</strong> Always test call functionality (inbound, outbound, audio both
+                    ways, call transfers, etc.) after making any changes.</li>
+                <li><strong>Maintenance Window:</strong> Apply these changes during a maintenance window if possible, as
+                    they can interrupt existing calls.</li>
+                <li><strong>Understand Your Traffic:</strong> Ensure your firewall policies correctly allow the
+                    necessary SIP and RTP traffic flows.</li>
+                <li><strong>Firmware Versions:</strong> Behavior can sometimes vary slightly between FortiOS versions.
+                    These commands are generally applicable to modern versions (6.x, 7.x).</li>
+            </ul>
+
+            <blockquote>
+                <p>"Troubleshooting VoIP often involves peeling back layers. Sometimes, letting the firewall handle
+                    traffic based purely on policy, without ALG interference, is the simplest solution."</p>
+                <cite>- Inspired by common troubleshooting practices</cite>
+            </blockquote>
+
+            <h2>References</h2>
+            <p>These external resources may also provide helpful context:</p>
+            <ul>
+                <li><a href="https://www.youtube.com/watch?v=your_video_id_1" target="_blank"
+                        rel="noopener noreferrer">Disabling SIP ALG on Fortigate 6.2.2 and above (Example YouTube
+                        Link)</a></li>
+                <li><a href="https://www.youtube.com/watch?v=your_video_id_2" target="_blank"
+                        rel="noopener noreferrer">One Way VOIP Audio Quick Fix (Example YouTube Link)</a></li>
+                <li>Always consult the official <a href="https://docs.fortinet.com" target="_blank"
+                        rel="noopener noreferrer">Fortinet Documentation</a> for your specific FortiOS version.</li>
+            </ul>
+            <p class="text-sm text-text-muted">(Note: Replace example YouTube links with actual relevant video URLs if
+                available.)</p>
+
+        </article>
+    </main>
+
+    <footer class="bg-primary-dark py-6 text-center border-t border-border-color mt-16">
+        <p class="text-text-muted text-sm">&copy; <span id="current-year"></span> My Personal Blog. All rights reserved.
+        </p>
+        <a href="blog.html" class="text-xs text-primary-light hover:underline mt-2 inline-block">Back to Blog</a>
+    </footer>
+
+    <script>
+        // Update Footer Year
+        const currentYearSpan = document.getElementById('current-year');
+        if (currentYearSpan) {
+            currentYearSpan.textContent = new Date().getFullYear();
+        }
+    </script>
+
+</body>
+
+</html>
