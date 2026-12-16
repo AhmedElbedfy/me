@@ -18,7 +18,7 @@
 | Home | About, experience, core competencies, projects, blog highlights, certifications, contact | [Open](https://ahmedelbedfy.github.io/me/) |
 | Blog | All posts | [Open](https://ahmedelbedfy.github.io/me/pages/blog.html) |
 | Article | VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them | [Open](https://ahmedelbedfy.github.io/me/pages/sip-problem.html) |
-| CV | Downloadable PDF (Sep 2026) | [`Ahmed_Khaled_Network_Security_Engineer_CV.pdf`](Ahmed_Khaled_Network_Security_Engineer_CV.pdf) |
+| CV | Downloadable PDF (Dec 2026) | [`Ahmed_Khaled_Network_Security_Engineer_CV.pdf`](Ahmed_Khaled_Network_Security_Engineer_CV.pdf) |
 
 ## Features
 
