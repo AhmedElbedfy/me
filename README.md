@@ -17,8 +17,7 @@
 |---|---|---|
 | Home | About, experience, core competencies, projects, blog highlights, certifications, contact | [Open](https://ahmedelbedfy.github.io/me/) |
 | Blog | All posts | [Open](https://ahmedelbedfy.github.io/me/pages/blog.html) |
-| Article | Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing) | [Open](https://ahmedelbedfy.github.io/me/pages/sip-problem.html) |
-| Article | The Importance of Regular Security Audits | [Open](https://ahmedelbedfy.github.io/me/pages/article1.html) |
+| Article | VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them | [Open](https://ahmedelbedfy.github.io/me/pages/sip-problem.html) |
 | CV | Downloadable PDF (Sep 2026) | [`Ahmed_Khaled_Network_Security_Engineer_CV.pdf`](Ahmed_Khaled_Network_Security_Engineer_CV.pdf) |
 
 ## Features
@@ -39,8 +38,7 @@ me/
 ├── index.html              # Home page
 ├── pages/
 │   ├── blog.html           # Blog index
-│   ├── sip-problem.html    # FortiGate SIP / VoIP troubleshooting article
-│   └── article1.html       # Security audits article
+│   └── sip-problem.html    # FortiGate VoIP over IPsec troubleshooting article
 ├── assets/
 │   ├── css/style.css       # All styles (theme colours live in :root)
 │   ├── js/main.js          # Theme toggle, menu, copy buttons, back-to-top
