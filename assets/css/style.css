@@ -529,3 +529,14 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); border-color:
 .site-footer .footer-earlier { flex-basis: 100%; font-size: 0.8rem; font-family: var(--mono); color: var(--muted); }
 .site-footer .footer-earlier a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .site-footer .footer-earlier a:hover { color: var(--accent); }
+
+/* Credential IDs, renewal notes and extra training */
+.edu-row .cred-id { display: block; margin-top: 0.35rem; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); word-break: break-all; }
+.edu-row .cred-note { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-family: var(--mono); font-size: 0.7rem; color: #fbbf24; border: 1px solid currentColor; }
+:root[data-theme="light"] .edu-row .cred-note { color: #b45309; }
+.tl-type { font-size: 0.8em; font-weight: 400; color: var(--text-2); }
+.more-training { margin-top: 0.75rem; }
+.more-training summary { cursor: pointer; font-family: var(--mono); font-size: 0.8rem; color: var(--accent); padding: 0.25rem 0; width: max-content; }
+.more-training summary:hover { text-decoration: underline; }
+.more-training[open] summary { margin-bottom: 0.75rem; }
+.also-done { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
