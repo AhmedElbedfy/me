@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
   <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)t="light";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body>
@@ -295,34 +295,79 @@ CCNA 200-301 <span class="k">[in progress]</span>
           <div>
             <p class="eyebrow">04 · projects</p>
             <h2>Projects</h2>
-            <p>Network projects from my work, and things I've built and published on GitHub.</p>
+            <p>Network projects from my work at Abdullah Al-Othaim Markets, and web projects I've published on GitHub.</p>
           </div>
           <a class="btn btn-ghost" href="https://github.com/AhmedElbedfy" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
             All repositories
           </a>
         </div>
-        <div class="grid-3">
-          <article class="card project">
-            <p class="tag">FortiGate · IPsec</p>
-            <h3>Maadi office network</h3>
-            <p>Built the new office network from the ground up: VLANs, routing, firewall policies, wireless, and IPsec tunnels to head office and KSA.</p>
+                <h3 class="proj-sub">Network projects</h3>
+        <div class="grid-2 case-grid">
+          <article class="card project case">
+            <p class="tag">FortiGate · IPsec · VLANs</p>
+            <h3>Maadi office network, built from scratch</h3>
+            <dl class="case-steps">
+              <dt>Challenge</dt><dd>A new office needed its whole network and secure access to shared services at head office and in KSA.</dd>
+              <dt>What I did</dt><dd>Designed and built the VLANs, routing, firewall policies and wireless, then the IPsec site-to-site tunnels to head office and KSA.</dd>
+              <dt>Result</dt><dd>The office went live with secure access to internal services in both countries.</dd>
+            </dl>
+            <div class="chips"><span class="chip">FortiGate</span><span class="chip">IPsec VPN</span><span class="chip">VLANs</span><span class="chip">Routing</span><span class="chip">Wireless</span></div>
           </article>
-          <article class="card project">
-            <p class="tag">FortiGate · Lifecycle</p>
-            <h3>Firewall fleet refresh</h3>
-            <p>Replaced 42 end-of-support FortiGate 30E units, mainly with the 30G, and moved the 40F fleet from FortiOS 6.2 to 7.4.</p>
+          <article class="card project case">
+            <p class="tag">FortiGate · Lifecycle · HA</p>
+            <h3>Firewall fleet refresh and resilience</h3>
+            <dl class="case-steps">
+              <dt>Challenge</dt><dd>Across about 70 FortiGates, 42 30E units had reached end of support and the 40F units were still on FortiOS 6.2.</dd>
+              <dt>What I did</dt><dd>Replaced the 30E fleet, mainly with 30G, and upgraded the 40F fleet to FortiOS 7.4 (32 of 32 units in April 2026). Deployed an HA cluster at the main warehouse and replaced a server-based failover service with native IPsec failover.</dd>
+              <dt>Result</dt><dd>Supported hardware and firmware across the fleet, and failover that no longer depends on a separate server.</dd>
+            </dl>
+            <div class="chips"><span class="chip">FortiOS 7.4</span><span class="chip">FortiGate 30G / 40F</span><span class="chip">HA</span><span class="chip">IPsec failover</span></div>
           </article>
-          <article class="card project">
-            <p class="tag">Segmentation · QoS</p>
-            <h3>Server and call center zones</h3>
-            <p>A DMZ for published servers, a strict zone for sensitive internal servers, and a separate call center network with QoS.</p>
+          <article class="card project case">
+            <p class="tag">Segmentation · Least privilege</p>
+            <h3>Server zones and least-privilege access</h3>
+            <dl class="case-steps">
+              <dt>Challenge</dt><dd>Published servers, sensitive internal servers, the call center, PoS machines, VPN users and an outside vendor all needed different levels of access.</dd>
+              <dt>What I did</dt><dd>Built a DMZ for published servers, a strict zone for sensitive internal servers and a separate call center network with QoS. Limited PoS machines to the Microsoft 365 services they need, enforced role-based VPN access and gave the vendor a restricted VPN.</dd>
+              <dt>Result</dt><dd>Each group reaches only what it needs, which shrinks the attack surface.</dd>
+            </dl>
+            <div class="chips"><span class="chip">DMZ</span><span class="chip">Zones</span><span class="chip">QoS</span><span class="chip">Role-based VPN</span><span class="chip">PoS policy</span></div>
           </article>
-          <article class="card project">
-            <p class="tag">JavaScript · Electron</p>
+          <article class="card project case">
+            <p class="tag">Wireless · WPA3</p>
+            <h3>Wireless security upgrade</h3>
+            <dl class="case-steps">
+              <dt>Challenge</dt><dd>Head office and branch Wi-Fi needed stronger sign-in, and staff, devices and guests shared networks at the branches.</dd>
+              <dt>What I did</dt><dd>Moved head office to WPA3 Enterprise and separated staff, device and guest Wi-Fi at branches with FortiGate, Aruba Instant On and TP-Link Omada.</dd>
+              <dt>Result</dt><dd>Stronger authentication at head office, and guests and unmanaged devices kept off the staff network.</dd>
+            </dl>
+            <div class="chips"><span class="chip">WPA3 Enterprise</span><span class="chip">FortiAP</span><span class="chip">Aruba Instant On</span><span class="chip">TP-Link Omada</span></div>
+          </article>
+          <article class="card project case">
+            <p class="tag">Troubleshooting · VoIP · IPsec</p>
+            <h3>VoIP and IPsec tunnel troubleshooting</h3>
+            <dl class="case-steps">
+              <dt>Challenge</dt><dd>Calls between sites had no audio, then one-way audio. Separately, branch services dropped over the IPsec tunnels.</dd>
+              <dt>What I did</dt><dd>Turned off SIP ALG, captured the traffic on the FortiGate and analyzed it in Wireshark, then changed the codec to fit the tunnel. Fixed an MTU mismatch and expanded the tunnel subnet.</dd>
+              <dt>Result</dt><dd>Two-way calls between sites, and branch services restored.</dd>
+            </dl>
+            <div class="chips"><span class="chip">SIP ALG</span><span class="chip">Wireshark</span><span class="chip">Packet capture</span><span class="chip">MTU</span></div>
+            <div class="links"><a href="pages/sip-problem.html">Read the write-up →</a></div>
+          </article>
+          <article class="card project case">
+            <p class="tag">JavaScript · Electron · Automation</p>
             <h3>FortiGate team tools</h3>
-            <p>A FortiGate status app, a Branch Config Cloner and a Script Console that save the team time on daily checks and branch setup.</p>
+            <dl class="case-steps">
+              <dt>Challenge</dt><dd>Daily FortiGate checks and new branch setups took repeated manual work.</dd>
+              <dt>What I did</dt><dd>Built a FortiGate status app (JavaScript/Electron), a Branch Config Cloner and a Script Console for the team.</dd>
+              <dt>Result</dt><dd>Less manual work and more consistent branch setups and checks.</dd>
+            </dl>
+            <div class="chips"><span class="chip">JavaScript</span><span class="chip">Electron</span><span class="chip">FortiGate</span></div>
           </article>
+        </div>
+        <h3 class="proj-sub">Web projects</h3>
+        <div class="grid-3">
           <article class="card project">
             <p class="tag">HTML · Arabic</p>
             <h3>3Ts and Activities</h3>

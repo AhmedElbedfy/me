@@ -540,3 +540,14 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); border-color:
 .more-training summary:hover { text-decoration: underline; }
 .more-training[open] summary { margin-bottom: 0.75rem; }
 .also-done { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+
+/* Network project case studies */
+.proj-sub { font-size: 1.15rem; margin: 0 0 1rem; }
+.proj-sub:not(:first-of-type) { margin-top: 2.5rem; }
+.case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+@media (max-width: 760px) { .case-grid { grid-template-columns: 1fr; } }
+.case-steps { margin: 0 0 1rem; display: grid; gap: 0.55rem; }
+.case-steps dt { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+.case-steps dd { margin: 0.1rem 0 0; color: var(--text-2); font-size: 0.94rem; }
+.project.case .chips { margin-bottom: 0.9rem; }
+.project.case .chip { font-size: 0.75rem; }
