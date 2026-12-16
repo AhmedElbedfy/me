@@ -521,3 +521,6 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); border-color:
 .credly-all { margin-top: 1rem; font-family: var(--mono); font-size: 0.85rem; }
 .credly-all a { color: var(--accent); text-decoration: none; }
 .credly-all a:hover { text-decoration: underline; }
+.edu-sub { margin: 2rem 0 0.75rem; font-size: 0.95rem; font-family: var(--mono); color: var(--text-2); font-weight: 500; letter-spacing: 0.02em; }
+.edu-list-sm .edu-row { padding: 0.75rem 1.25rem; }
+.edu-list-sm .edu-row strong { font-weight: 500; }
