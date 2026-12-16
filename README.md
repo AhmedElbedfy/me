@@ -5,7 +5,7 @@
 <h1 align="center">Ahmed Khaled Elbedfy · Personal Site</h1>
 
 <p align="center">
-  Network Security Engineer in Egypt. Experience, skills, projects, CV and hands-on security notes.<br><br>
+  Network Security Engineer and FortiGate specialist in Egypt. Experience, skills, projects, CV and hands-on security notes.<br><br>
   <a href="https://ahmedelbedfy.github.io/me/"><strong>Visit the live site →</strong></a>
 </p>
 
@@ -15,11 +15,11 @@
 
 | Page | What it shows | Link |
 |---|---|---|
-| Home | About, experience, skills, projects, blog highlights, education, contact | [Open](https://ahmedelbedfy.github.io/me/) |
+| Home | About, experience, core competencies, projects, blog highlights, certifications, contact | [Open](https://ahmedelbedfy.github.io/me/) |
 | Blog | All posts | [Open](https://ahmedelbedfy.github.io/me/pages/blog.html) |
 | Article | Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing) | [Open](https://ahmedelbedfy.github.io/me/pages/sip-problem.html) |
 | Article | The Importance of Regular Security Audits | [Open](https://ahmedelbedfy.github.io/me/pages/article1.html) |
-| CV | Downloadable PDF | [`CV_Feb_2025.pdf`](CV_Feb_2025.pdf) |
+| CV | Downloadable PDF (Sep 2026) | [`Ahmed_Khaled_Network_Security_Engineer_CV.pdf`](Ahmed_Khaled_Network_Security_Engineer_CV.pdf) |
 
 ## Features
 
@@ -43,7 +43,7 @@ me/
 │   ├── js/main.js          # Theme toggle, menu, copy buttons, back-to-top
 │   └── img/favicon.svg     # Site icon (shield + network nodes)
 ├── logo.svg                # Same icon, kept at the root for the README
-└── CV_Feb_2025.pdf
+└── Ahmed_Khaled_Network_Security_Engineer_CV.pdf   # CV linked from "Download CV"
 ```
 
 ## Add a blog post
@@ -53,6 +53,10 @@ me/
 3. Add a card for it in `pages/blog.html`, and on the home page under **Security notes** if you want it featured.
 
 Code blocks are plain `<pre><code>…</code></pre>`; the Copy button is added automatically.
+
+## Update the CV
+
+Replace `Ahmed_Khaled_Network_Security_Engineer_CV.pdf` with the new PDF under the same name, and every "Download CV" link keeps working.
 
 ## Change the colours
 
