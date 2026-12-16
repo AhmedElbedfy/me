@@ -24,10 +24,12 @@
 ## Features
 
 - **Plain HTML, CSS and JavaScript.** No framework and no build step; GitHub Pages serves the files as they are.
-- **Dark theme by default** with a light theme toggle that remembers your choice.
+- **Follows the device theme** (light or dark) until a visitor picks one with the toggle, then remembers that choice.
 - **Responsive** layout with a mobile menu, built for phones first.
 - **Readable articles** with styled code blocks and a one-click Copy button on every CLI snippet.
 - **The original animated shield logo** in the header, as on the first version of the site.
+- **Typing terminal** in the hero and **fade-in on scroll** for sections and cards (both switched off when the visitor's device asks for reduced motion).
+- **Share preview image** (`assets/img/og-image.png`, 1200x630) so links on LinkedIn, WhatsApp and X show a card.
 - **Accessible**: skip link, keyboard focus styles, reduced-motion support and print styles.
 
 ## Structure

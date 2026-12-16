@@ -2,7 +2,7 @@
 (function () {
   var root = document.documentElement;
 
-  // ---- Theme (dark by default, remembers the choice) ----
+  // ---- Theme (follows the device until the visitor picks one, then remembers it) ----
   var themeBtn = document.getElementById("theme-toggle");
   function setThemeIcon() {
     if (!themeBtn) return;
@@ -19,6 +19,80 @@
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
       setThemeIcon();
+    });
+  }
+  var lightQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  function storedTheme() { try { return localStorage.getItem("theme"); } catch (e) { return null; } }
+  function followDevice(e) {
+    if (storedTheme()) return;
+    root.setAttribute("data-theme", e.matches ? "light" : "dark");
+    setThemeIcon();
+  }
+  if (lightQuery) {
+    if (lightQuery.addEventListener) lightQuery.addEventListener("change", followDevice);
+    else if (lightQuery.addListener) lightQuery.addListener(followDevice);
+  }
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- Typing terminal (home page) ----
+  var termPre = document.querySelector(".terminal pre");
+  if (termPre && !reduceMotion) {
+    var full = termPre.innerHTML;
+    // Keep the full text for screen readers while the visible copy types out.
+    var srCopy = termPre.cloneNode(true);
+    srCopy.className = "sr-only";
+    termPre.parentNode.insertBefore(srCopy, termPre.nextSibling);
+    termPre.setAttribute("aria-hidden", "true");
+    termPre.style.minHeight = termPre.getBoundingClientRect().height + "px";
+    var lines = full.split("\n");
+    var prompt = '<span class="p">$</span> ';
+    var cursor = '<span class="cursor"></span>';
+    var shown = "";
+    var li = 0;
+    termPre.innerHTML = cursor;
+    var draw = function (extra) { termPre.innerHTML = shown + extra + cursor; };
+    var nextLine = function () {
+      if (li >= lines.length - 1) { termPre.innerHTML = full; return; }
+      var line = lines[li++];
+      if (line.indexOf(prompt) === 0) {
+        var cmd = line.slice(prompt.length);
+        var ci = 0;
+        var typeChar = function () {
+          ci++;
+          draw(prompt + cmd.slice(0, ci));
+          if (ci < cmd.length) setTimeout(typeChar, 45 + Math.random() * 50);
+          else { shown += line + "\n"; setTimeout(nextLine, 380); }
+        };
+        draw(prompt);
+        setTimeout(typeChar, 250);
+      } else {
+        shown += line + "\n";
+        draw("");
+        setTimeout(nextLine, line ? 110 : 40);
+      }
+    };
+    setTimeout(nextLine, 500);
+  }
+
+  // ---- Fade-in on scroll ----
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var revealEls = document.querySelectorAll("section.block .section-head, section.block .card");
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        revealIO.unobserve(el);
+        el.classList.add("in");
+        // Hand the element back to its normal styles (hover effects) once it has faded in.
+        setTimeout(function () { el.classList.remove("reveal", "in"); el.style.transitionDelay = ""; }, 1200);
+      });
+    }, { threshold: 0.05 });
+    revealEls.forEach(function (el) {
+      var sibs = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+      el.style.transitionDelay = (sibs % 4) * 70 + "ms";
+      el.classList.add("reveal");
+      revealIO.observe(el);
     });
   }
 
