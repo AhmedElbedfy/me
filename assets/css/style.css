@@ -13,6 +13,7 @@
   --text-2: #a7b4c8;
   --muted: #6f7f98;
   --accent: #2dd4bf;
+  --brand: #64ffda;
   --accent-2: #38bdf8;
   --accent-soft: rgba(45, 212, 191, 0.12);
   --warn: #fbbf24;
@@ -35,6 +36,7 @@
   --text-2: #3b4a63;
   --muted: #64748b;
   --accent: #0d9488;
+  --brand: #0d9488;
   --accent-2: #0284c7;
   --accent-soft: rgba(13, 148, 136, 0.1);
   --shadow: 0 10px 30px -14px rgba(15, 27, 46, 0.25);
@@ -118,14 +120,20 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; letter-spacing: -0.01em; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  color: var(--text);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  gap: 0.55rem;
+  color: var(--brand);
+  font-family: "Poppins", var(--font);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 .brand:hover { text-decoration: none; }
-.brand img { width: 34px; height: 34px; border-radius: 9px; }
-.brand small { display: block; font-family: var(--mono); font-weight: 400; font-size: 0.7rem; color: var(--muted); letter-spacing: 0; }
+/* Shield logo and its animation, brought back from the original site */
+.logo-icon { flex: none; color: var(--brand); animation: shieldAnimation 2s ease-in-out infinite; }
+@keyframes shieldAnimation {
+  0%, 100% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: translateX(10px) rotate(15deg) scale(1.2); opacity: 0.7; }
+}
 
 .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
 .nav-links a {
