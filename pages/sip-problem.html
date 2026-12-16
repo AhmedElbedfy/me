@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing) | Ahmed Khaled Elbedfy</title>
-  <meta name="description" content="How the FortiGate SIP ALG and session helpers can cause one-way audio or no ringing, and the CLI commands to diagnose and fix it.">
+  <title>VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them | Ahmed Khaled Elbedfy</title>
+  <meta name="description" content="Setting up VoIP behind a FortiGate? First we had no sound, then sound in one direction. Here are the two fixes, step by step.">
   <meta name="author" content="Ahmed Khaled Elbedfy">
   <meta name="theme-color" content="#070d18">
   <link rel="canonical" href="https://ahmedelbedfy.github.io/me/pages/sip-problem.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing)">
-  <meta property="og:description" content="How the FortiGate SIP ALG and session helpers can cause one-way audio or no ringing, and the CLI commands to diagnose and fix it.">
+  <meta property="og:title" content="VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them">
+  <meta property="og:description" content="Setting up VoIP behind a FortiGate? First we had no sound, then sound in one direction. Here are the two fixes, step by step.">
   <meta property="og:url" content="https://ahmedelbedfy.github.io/me/pages/sip-problem.html">
   <meta property="og:image" content="https://ahmedelbedfy.github.io/me/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -23,6 +23,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css?v=8">
   <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)t="light";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style>
+.fig{margin:1.8rem 0}.fig svg{width:100%;height:auto;display:block}.fig figcaption{color:var(--text-2);font-size:.95rem;text-align:center;margin-top:.8rem}
+@media (max-width:600px){.fig{overflow-x:auto}.fig svg{min-width:600px}}
+.tbl{overflow-x:auto;margin:0 0 1.2rem}.tbl table{width:100%;border-collapse:collapse}.tbl th,.tbl td{text-align:start;padding:.6rem .8rem;border-bottom:1px solid var(--border)}.tbl th{color:var(--text)}
+.callout ul{margin:.6rem 0 0}.callout li strong{color:var(--text)}
+[dir=rtl] .prose ul:not([dir]),[dir=rtl] .prose ol{padding-left:0;padding-right:1.3rem}
+[dir=rtl] article,[dir=rtl] h1{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.9}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,129 +63,152 @@
         <a class="back" href="blog.html">← All posts</a>
       </div>
       <header class="article-hero">
-        <h1>Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing)</h1>
-        <div class="meta"><time datetime="2025-04-02">April 2, 2025</time><span>FortiGate · VoIP · SIP</span><span>3 min read</span></div>
+        <h1>VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them</h1>
+        <div class="meta"><time datetime="2025-04-02">April 2, 2025</time><span>Updated December 2026</span><span>FortiGate · VoIP · IPsec</span><span>5 min read</span></div>
       </header>
       <article class="prose">
-            <p>
-                Voice over IP (VoIP) systems, particularly those using the Session Initiation Protocol (SIP), can
-                sometimes encounter issues when traversing firewalls like FortiGate. Common problems include one-way
-                audio (where only one party can hear the other) or phones failing to ring for incoming calls. These
-                issues often stem from the FortiGate's SIP Application Layer Gateway (ALG) or session helpers
-                interfering with the SIP signaling or RTP (audio) streams, especially when Network Address Translation
-                (NAT) is involved.
-            </p>
-            <p>
-                This article provides common FortiGate Command Line Interface (CLI) commands for diagnosing and
-                potentially resolving these VoIP/SIP issues.
-            </p>
+<p><strong>Setting up VoIP behind a FortiGate? Let me tell you about two problems I had.</strong></p>
+<p>We connected VoIP phones between two sites through a FortiGate VPN (IPsec tunnel). The calls did not work at all: no ringing, no sound. We fixed it in two steps, and each step solved one part:</p>
+<div class="tbl"><table><thead><tr><th>Step</th><th>Sound</th></tr></thead><tbody><tr><td>At the start</td><td>Nothing: no ringing, no sound</td></tr><tr><td>After fix 1: turn off SIP ALG</td><td>One direction only</td></tr><tr><td>After fix 2: change the codec</td><td>Both directions</td></tr></tbody></table></div>
+<figure class="fig"><svg viewBox="0 0 720 225" role="img" aria-label="A phone and a PBX connected through two FortiGates and an IPsec tunnel. Problem one is the SIP settings on the FortiGate. Problem two is packet fragmentation in the tunnel.">
+<g font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+<g fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"><rect x="10" y="80" width="100" height="56" rx="10"/><rect x="160" y="80" width="120" height="56" rx="10"/><rect x="440" y="80" width="120" height="56" rx="10"/><rect x="610" y="80" width="100" height="56" rx="10"/></g>
+<rect x="280" y="92" width="160" height="32" fill="var(--accent-soft)" stroke="var(--accent)" stroke-dasharray="5 4"/>
+<g stroke="var(--muted)" stroke-width="2"><path d="M110 108h50M560 108h50"/></g>
+<g fill="var(--text)"><text x="60" y="113">Phone</text><text x="220" y="113">FortiGate</text><text x="360" y="113">IPsec tunnel</text><text x="500" y="113">FortiGate</text><text x="660" y="113">PBX</text></g>
+<g stroke="var(--warn)" stroke-width="2" fill="none"><path d="M220 80V52M360 124v46"/></g>
+<g fill="var(--warn)"><text x="220" y="24">Problem 1: SIP ALG</text><text x="360" y="192">Problem 2: fragmentation</text></g>
+<g fill="var(--text-2)" font-weight="400" font-size="13"><text x="220" y="43">no sound</text><text x="360" y="212">sound in one direction</text></g>
+</g></svg><figcaption><strong>PBX:</strong> the phone server. It connects the calls between the phones, like the telephone operator in a company.</figcaption></figure>
 
-            <h2>Initial Diagnostics</h2>
-            <p>Before diving into SIP-specific settings, gather some basic information about your FortiGate's
-                configuration and interfaces:</p>
-            <pre><code>config system settings
-show full-configuration
+<h2>Problem 1: no ringing, no sound, nothing</h2>
+<p>We set everything up as in the picture above. Then we made a test call. Nothing happened: no ringing, no sound.</p>
+<p>Before touching anything, we saved a backup of the FortiGate configuration, so we could roll back if something went wrong.</p>
+
+<h3>What we found</h3>
+<p><strong>First, we checked the basic connection.</strong> We tested from both sides, the PBX and the phone. The ping worked, and each one could reach the other. So the basic network was fine, and the problem was somewhere else.</p>
+<p><strong>Second, we checked the configuration and searched for the same problem.</strong> At this point we did not use Wireshark or sniff any traffic on the firewall. A simple search was enough. It showed that FortiGate has a known problem with VoIP when it runs between two sites without NAT, because of how it is set by default.</p>
+<p>The setting is called SIP ALG. Here is what it is:</p>
+<ul><li><strong>SIP</strong> is the language phones use to set up a call. It carries messages like "call this number", "ringing", "answered" and "hang up". The voice itself travels separately, in its own stream.</li>
+<li><strong>SIP ALG</strong> is a FortiGate feature, and it is on by default. It reads the SIP messages that pass through the firewall and rewrites parts of them, such as IP addresses and the ports for the voice stream. It is meant to help calls cross the firewall. But if it rewrites something wrongly, the call breaks.</li></ul>
+<p>So we decided to turn SIP ALG off. Here is how we did it.</p>
+
+<div class="callout"><strong>Before you do the same, check:</strong>
+<ul><li><strong>NAT:</strong> if there is NAT between the phones and the PBX, do not turn off SIP ALG this way.</li>
+<li><strong>Voice ports:</strong> your firewall policies must allow the voice (RTP) UDP ports in both directions. If not, you will have no sound.</li>
+<li><strong>Time:</strong> choose a quiet time, because this ends active calls.</li></ul></div>
+
+<h3>Step 1: we found the SIP helper number</h3>
+<p>FortiGate has a list of small helpers, one for each protocol. Every helper has a number. We used this command to see the list:</p>
+<pre dir="ltr"><code>show system session-helper</code></pre>
+<p>We looked for <code>set name sip</code>. The number above it, after <code>edit</code>, is the one we needed. Ours was 13:</p>
+<pre dir="ltr"><code>edit 13
+    set name sip</code></pre>
+<p>Write down your number and the lines under it. You need them for the rollback.</p>
+
+<h3>Step 2: we turned off SIP ALG and deleted the SIP helper</h3>
+<p>We used the commands below. If your number is not 13, change it in the command.</p>
+<div class="callout"><strong>Watch out if you use VDOMs (virtual firewalls):</strong> all VDOMs share the same helper list. If you delete the SIP helper, you delete it for all of them, not only the one you are working on.</div>
+<pre dir="ltr"><code>config system settings
+    set default-voip-alg-mode kernel-helper-based
 end
 
-diagnose netlink interface list
-
-diagnose ip address list</code></pre>
-            <ul>
-                <li><code>show full-configuration</code>: Displays the entire device configuration. Useful for searching
-                    later.</li>
-                <li><code>diagnose netlink interface list</code>: Lists network interfaces recognized by the kernel via
-                    Netlink.</li>
-                <li><code>diagnose ip address list</code>: Shows all configured IP addresses on the device's interfaces.
-                    Helps confirm interface IPs.</li>
-            </ul>
-
-            <h2>SIP-Specific Diagnostics</h2>
-            <p>To investigate SIP traffic and related configuration:</p>
-            <pre><code>config system settings
-show full-configuration | grep -f sip
+config system session-helper
+    delete 13
 end</code></pre>
-            <p>This command filters the full configuration to show only lines containing "sip", helping you quickly view
-                relevant settings like SIP ALG mode, ports, and NAT trace options.</p>
-            <pre><code>diagnose sniffer packet any 'port 5060' 4</code></pre>
-            <p>This command captures SIP signaling traffic (default UDP port 5060) on all interfaces. The verbosity
-                level <code>4</code> provides detailed header information. Analyzing this output can reveal issues with
-                SIP messages being modified incorrectly or not reaching their destination.</p>
 
-            <h2>Common Solution: Disabling SIP ALG / Using Kernel Helper Mode</h2>
-            <p>
-                FortiGate's default SIP ALG mode (<code>proxy-based</code>) and associated settings can sometimes manipulate SIP
-                headers in ways that break compatibility with certain VoIP systems or NAT scenarios. A common fix
-                involves disabling some ALG features and switching to the kernel session helper.
-            </p>
-            <p>
-                This approach is often effective for resolving one-way audio or registration/ringing issues. Execute the
-                following commands:
-            </p>
-            <pre><code>config system settings
-    set sip-expectation disable
-    set sip-nat-trace disable
-    set default-voip-alg-mode kernel-helper-based
+<h3>Step 3: find the old SIP sessions</h3>
+<p>After this change, there is one more thing to do: close the old phone sessions.</p>
+<p>A <strong>session</strong> is one active connection through the firewall. FortiGate keeps a list of all of them: web, email, phones, and more.</p>
+<p>The old phone sessions started before your change, so they may still use the old setting. First, show only the sessions that go to port 5060, the usual SIP port:</p>
+<pre dir="ltr"><code>diagnose sys session filter clear
+diagnose sys session filter dport 5060
+diagnose sys session list</code></pre>
+<p>Now read the list. Every session should have <code>:5060</code> in it, like this:</p>
+<pre dir="ltr"><code>10.1.1.20:5060-&gt;10.2.2.10:5060</code></pre>
+<p>If you see sessions without 5060, for example only <code>:443</code> (web), the filter is wrong. Stop and set it again.</p>
+
+<h3>Step 4: close the old SIP sessions</h3>
+<div class="callout"><strong>Be careful:</strong> this command closes everything that matches the filter. With no filter, it closes <em>every</em> connection on the firewall, not only the phones.</div>
+<pre dir="ltr"><code>diagnose sys session clear</code></pre>
+<p>That closed the sessions going <em>to</em> port 5060. Now show the ones coming <em>from</em> port 5060, and check the list again:</p>
+<pre dir="ltr"><code>diagnose sys session filter clear
+diagnose sys session filter sport 5060
+diagnose sys session list</code></pre>
+<p>If the list is correct, close them and remove the filter:</p>
+<pre dir="ltr"><code>diagnose sys session clear
+diagnose sys session filter clear</code></pre>
+<p>The phones will connect again with the new setting. Make a test call and check the sound in both directions.</p>
+
+<p><strong>Result:</strong> now we had sound, but in one direction only.</p>
+
+<h3>Rollback: how to go back</h3>
+<p>We had our way back ready <strong>before</strong> we changed anything. Why is this important?</p>
+<ul><li>Sometimes the solution itself is risky and makes things worse.</li>
+<li>You may delete or change something by mistake, like the wrong helper number.</li>
+<li>People need their phones. With a rollback ready, you can fix it quickly.</li></ul>
+<p>These commands put the old settings back. Use the number you wrote down in step 1:</p>
+<pre dir="ltr"><code>config system session-helper
+    edit 13
+        set name sip
+        set protocol 17
+        set port 5060
+    next
+end
+
+config system settings
+    set default-voip-alg-mode proxy-based
 end</code></pre>
-            <ul>
-                <li><code>set sip-expectation disable</code>: Disables the expectation mechanism, which can sometimes
-                    cause issues with NAT.</li>
-                <li><code>set sip-nat-trace disable</code>: Disables adding NAT trace information into SIP headers,
-                    which might cause incompatibility.</li>
-                <li><code>set default-voip-alg-mode kernel-helper-based</code>: Switches from the default proxy ALG to
-                    rely on the older, sometimes more compatible, kernel session helper for SIP.</li>
-            </ul>
-            <p>After applying these settings, clear existing SIP sessions (<code>diagnose system session clear</code>) or wait for
-                them to time out, then test your VoIP calls thoroughly.</p>
+<p>Then close the SIP sessions again, the same way as in steps 3 and 4.</p>
+<p><strong>Do you need to restart the FortiGate?</strong> Not always. Check first. Run this command, make some test calls, then run it again:</p>
+<pre dir="ltr"><code>diagnose sys sip-proxy stats</code></pre>
+<ul><li><strong>The numbers go up:</strong> SIP ALG is working again. No restart is needed.</li>
+<li><strong>The numbers do not change:</strong> restart the FortiGate. This stops all traffic for a few minutes, so choose a quiet time.</li></ul>
 
-            <h2>Alternative: Removing the SIP Session Helper</h2>
-            <p>
-                In some cases, particularly if <code>default-voip-alg-mode</code> was already set to
-                <code>kernel-helper-based</code> or if issues persist, the SIP session helper itself might be the
-                problem. Completely removing the helper allows traffic to pass based solely on firewall policies,
-                without specific SIP inspection/manipulation by the helper.
-            </p>
-            <p>
-                First, identify the SIP session helper ID (it's usually 13, but verify):
-            </p>
-            <pre><code>config system session-helper
-show
-end</code></pre>
-            <p>Look for the entry with <code>set name sip</code> and note its ID number. Then, delete it (assuming it's
-                13):</p>
-            <pre><code>config system session-helper
-delete 13
-end</code></pre>
-            <p>Again, clear sessions and test thoroughly after making this change. You will need appropriate firewall
-                policies allowing SIP (UDP/5060) and RTP (a range of UDP ports, typically high) traffic between your
-                VoIP devices/server and the external provider/endpoints.</p>
 
-            <h2>Important Considerations</h2>
-            <ul>
-                <li><strong>Test Thoroughly:</strong> Always test call functionality (inbound, outbound, audio both
-                    ways, call transfers, etc.) after making any changes.</li>
-                <li><strong>Maintenance Window:</strong> Apply these changes during a maintenance window if possible, as
-                    they can interrupt existing calls.</li>
-                <li><strong>Understand Your Traffic:</strong> Ensure your firewall policies correctly allow the
-                    necessary SIP and RTP traffic flows.</li>
-                <li><strong>Firmware Versions:</strong> Behavior can sometimes vary slightly between FortiOS versions.
-                    These commands are generally applicable to modern versions (6.x, 7.x).</li>
-            </ul>
 
-            <blockquote>
-                <p>"Troubleshooting VoIP often involves peeling back layers. Sometimes, letting the firewall handle
-                    traffic based purely on policy, without ALG interference, is the simplest solution."</p>
-                <cite>- Inspired by common troubleshooting practices</cite>
-            </blockquote>
+<h2>Problem 2: sound in one direction</h2>
+<p>We captured the traffic on the FortiGate, then opened the file in Wireshark and analyzed it. Some packets were normal, but others were cut into pieces. This is called <strong>fragmentation</strong>. It happens when a packet is too big for the link.</p>
+<p>The biggest packet a link can carry is called the <strong>MTU</strong>. A VPN has a smaller MTU because it adds its own data. Our WAN MTU was 1500. Our VPN MTU was 1420.</p>
+<h3>Test your MTU</h3>
+<p>This sends a 1420-byte ping (1392 + 28 bytes of headers). If it fails, try a smaller number.</p>
+<pre dir="ltr"><code>execute ping-options reset
+execute ping-options source &lt;local-LAN-IP&gt;
+execute ping-options df-bit yes
+execute ping-options data-size 1392
+execute ping &lt;remote-host&gt;
+execute ping-options reset</code></pre>
+<h3>Find the fragmented packets</h3>
+<p>Use this filter in Wireshark:</p>
+<pre dir="ltr"><code>ip.flags.mf == 1 || ip.frag_offset &gt; 0</code></pre>
+<h3>The fix</h3>
+<p>We sent the capture file to a specialist. He said the problem was the <strong>codec</strong>, which is the way a phone compresses voice. Our codec did not fit the tunnel, so we had two options:</p>
+<ol><li><strong>Make the MTU bigger.</strong> Risky.</li><li><strong>Use a codec that fits the tunnel.</strong> Safer.</li></ol>
+<p><strong>Why is a bigger MTU risky?</strong> The WAN limit is 1500, and the VPN needs part of that space for its own data. If the VPN packets get bigger than the WAN limit, they are cut again or dropped. So we could change the network and still have the same problem.</p>
+<p><strong>What we did:</strong> we chose the second option. We changed all the phones to an older codec and did not change the MTU.</p>
+<p><strong>Result:</strong> the sound worked in both directions.</p>
 
-            <h2>References</h2>
-            <p>For more detail, see:</p>
-            <ul>
-                <li>The official <a href="https://docs.fortinet.com" target="_blank"
-                        rel="noopener noreferrer">Fortinet Documentation</a> for your FortiOS version.</li>
-            </ul>
-      </article>
+<h2>What I learned</h2>
+<ol>
+<li><strong>Read the sources.</strong> Someone else may have had the same problem before you.</li>
+<li><strong>Learn the protocol first.</strong> SIP and VoIP were new to me in practice. I had to study them well before I could fix the problem.</li>
+<li><strong>Look at the packets.</strong> This was my first time using packet sniffing and Wireshark in production. They showed me which packets were cut and which were not.</li>
+<li><strong>Prepare the rollback first.</strong> Some solutions are risky, and anyone can delete the wrong thing. Know how to go back before you change anything.</li>
+<li><strong>Ask a specialist, and send proof.</strong> The Wireshark file helped him find the cause.</li>
+</ol>
+<h2>References</h2>
+<ul dir="ltr">
+<li><a href="https://community.fortinet.com/fortigate-3/technical-tip-disabling-voip-inspection-96221" target="_blank" rel="noopener noreferrer">Fortinet: Disabling VoIP Inspection</a></li>
+<li><a href="https://community.fortinet.com/t5/FortiGate/Technical-Tip-Enabling-the-SIP-Application-Layer-Gateway-ALG/ta-p/192004" target="_blank" rel="noopener noreferrer">Fortinet: Enabling the SIP ALG</a></li>
+<li><a href="https://docs.fortinet.com/document/fortigate/7.4.3/administration-guide/147933/sip-alg-and-sip-session-helper" target="_blank" rel="noopener noreferrer">Fortinet: SIP ALG and SIP session helper</a></li>
+<li><a href="https://community.fortinet.com/fortigate-3/using-ping-with-a-specified-data-size-on-fortigate-94732" target="_blank" rel="noopener noreferrer">Fortinet: Using ping with a specified data size</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/7934-bwidth-consume.html" target="_blank" rel="noopener noreferrer">Cisco: Voice over IP bandwidth per call</a></li>
+<li><a href="https://www.youtube.com/watch?v=pu0Oqpsuxw8" target="_blank" rel="noopener noreferrer">Tim Beard (YouTube): Disabling SIP ALG on FortiGate 6.2.2 and above</a></li>
+<li><a href="https://www.youtube.com/watch?v=rYJuMFn6iTk" target="_blank" rel="noopener noreferrer">Fortinet Guru (YouTube): One Way VoIP Audio Quick Fix</a></li>
+</ul>
+</article>
       <nav class="article-foot" aria-label="More posts">
-        <a href="article1.html">← The Importance of Regular Security Audits</a><a href="blog.html">All posts →</a>
+        <a href="blog.html">← All posts</a>
       </nav>
     </div>
   </main>
