@@ -1,143 +1,59 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Importance of Regular Security Audits | My Blog</title>
-    <meta name="description" content="An article exploring the key benefits of security audits and how to conduct one.">
-    <link rel="icon" type="image/svg+xml" href="logo.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        // Tailwind Configuration matching portfolio style
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'primary-dark': '#0b192a',
-                        'primary-light': '#64ffda', // Accent color
-                        'secondary': '#a8b2d1',    // Muted accent
-                        'text-light': '#ccd6f6',   // Main text
-                        'text-muted': '#8892b0',   // Muted text
-                        'card-bg': '#112240',      // Background for cards/article (slightly lighter dark)
-                        'code-bg': '#0c2235',      // Specific background for code blocks/inline code
-                        'border-color': '#2e3e50', // Border color
-                        'blockquote-border': '#4a5568', // Blockquote border
-                    },
-                    fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
-                        heading: ['Poppins', 'sans-serif'],
-                        mono: ['monospace'], // Add monospace font family
-                    },
-                    boxShadow: {
-                        'custom': '0 4px 10px -3px rgba(2, 12, 27, 0.7)', // Subtle shadow
-                    }
-                }
-            }
-        }
-    </script>
-    <style type="text/tailwindcss">
-        /* Add custom scrollbar styles matching portfolio */
-        body::-webkit-scrollbar {
-            width: 12px;
-        }
-        body::-webkit-scrollbar-track {
-            background: #0b192a;
-        }
-        body::-webkit-scrollbar-thumb {
-            @apply bg-primary-light rounded-full border-[3px] border-solid border-primary-dark;
-        }
-        body::-webkit-scrollbar-thumb:hover {
-            background-color: #41b690;
-        }
-
-        /* Custom link style */
-        .styled-link {
-             @apply text-primary-light font-semibold hover:underline transition-colors duration-300;
-        }
-
-        /* Styles for elements within the article content */
-        .article-content h1 {
-             @apply text-4xl md:text-5xl font-bold text-text-light font-heading mb-4 leading-tight;
-        }
-        .article-content .date {
-             @apply block text-base text-secondary mb-8; /* Increased bottom margin */
-        }
-         .article-content h2 {
-             @apply text-3xl font-semibold text-text-light font-heading mt-10 mb-4; /* Added top margin */
-         }
-         .article-content h3 {
-             @apply text-2xl font-semibold text-text-light font-heading mt-8 mb-3; /* Added top margin */
-         }
-         .article-content p {
-             @apply text-lg text-text-muted leading-relaxed mb-6; /* Slightly increased line-height */
-         }
-         .article-content a {
-             @apply styled-link; /* Use the defined link style */
-         }
-         .article-content img {
-             @apply max-w-full h-auto rounded-lg my-8 shadow-md; /* Added vertical margin and shadow */
-         }
-         .article-content blockquote {
-             @apply border-l-4 border-blockquote-border pl-6 py-4 my-8 italic text-xl text-text-muted bg-primary-dark/30 rounded-r-lg; /* Added subtle background */
-         }
-         .article-content blockquote p {
-             @apply mb-2; /* Reduced margin inside blockquote */
-         }
-         .article-content blockquote cite {
-             @apply block text-right text-base text-secondary not-italic font-medium mt-3;
-         }
-         /* Style for inline code */
-         .article-content :not(pre) > code {
-             @apply bg-code-bg text-primary-light text-sm font-mono px-2 py-1 rounded;
-         }
-         /* Style for code blocks */
-         .article-content pre {
-             @apply bg-code-bg text-text-light text-sm font-mono p-5 rounded-lg my-8 overflow-x-auto shadow-inner;
-         }
-         .article-content pre code {
-              /* Reset styles if needed, often pre takes precedence */
-              @apply bg-transparent p-0 rounded-none;
-         }
-         .article-content ul {
-             @apply list-disc pl-6 my-6 space-y-2 text-lg text-text-muted;
-         }
-         .article-content ol {
-             @apply list-decimal pl-6 my-6 space-y-2 text-lg text-text-muted;
-         }
-         .article-content li::marker {
-            @apply text-primary-light; /* Style list markers */
-         }
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Importance of Regular Security Audits | Ahmed Khaled Elbedfy</title>
+  <meta name="description" content="Why regular security audits matter, the main types of audit, a step-by-step process and useful tools.">
+  <meta name="author" content="Ahmed Khaled Elbedfy">
+  <meta name="theme-color" content="#070d18">
+  <link rel="canonical" href="https://ahmedelbedfy.github.io/me/pages/article1.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Importance of Regular Security Audits">
+  <meta property="og:description" content="Why regular security audits matter, the main types of audit, a step-by-step process and useful tools.">
+  <meta property="og:url" content="https://ahmedelbedfy.github.io/me/pages/article1.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body class="bg-primary-dark text-text-light font-sans flex flex-col min-h-screen">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html" aria-label="Ahmed Khaled, home">
+        <img src="../assets/img/favicon.svg" alt="" width="34" height="34">
+        <span>Ahmed Khaled<small>network.security</small></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <header class="bg-card-bg py-6 shadow-md">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-            <a href="blog.html" class="styled-link text-sm">&larr; Back to Blog</a>
-            <h1 class="text-2xl font-bold text-primary-light font-heading text-center flex-grow hidden sm:block">
-                Cybersecurity Insights
-            </h1>
-            <div class="w-20"></div>
-        </div>
-    </header>
-
-    <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full">
-
-        <article class="bg-card-bg p-6 md:p-10 rounded-lg shadow-custom border border-border-color/50 article-content">
-
-            <h1>The Importance of Regular Security Audits</h1>
-            <span class="date">November 20, 2023</span>
-
-            <img src="https://placehold.co/800x400/112240/64ffda?text=Security+Concept"
-                alt="Abstract representation of a security audit"
-                onerror="this.onerror=null; this.src='https://placehold.co/800x400/112240/cccccc?text=Image+Not+Available';">
-
+  <main id="main">
+    <div class="article-wrap">
+      <div class="page-head" style="padding-bottom:0">
+        <a class="back" href="blog.html">← All posts</a>
+      </div>
+      <header class="article-hero">
+        <h1>The Importance of Regular Security Audits</h1>
+        <div class="meta"><time datetime="2023-11-20">November 20, 2023</time><span>Audits · Best practice</span><span>3 min read</span></div>
+      </header>
+      <article class="prose">
             <p>
                 In today's digital landscape, businesses of all sizes face an increasing number of cyber threats.
                 Regular security audits are essential for identifying vulnerabilities and protecting sensitive data.
@@ -236,24 +152,24 @@ nmap -sV -p- 192.168.1.0/24 -oN nmap_scan.txt
             </blockquote>
 
             <p>Stay tuned for more insights and updates on cybersecurity best practices right here on the blog!</p>
+      </article>
+      <nav class="article-foot" aria-label="More posts">
+        <a href="blog.html">← All posts</a><a href="sip-problem.html">Troubleshooting FortiGate VoIP Issues →</a>
+      </nav>
+    </div>
+  </main>
 
-        </article>
-    </main>
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; <span id="year">2026</span> Ahmed Khaled Elbedfy</span>
+      <span><a href="../index.html">Home</a> · <a href="blog.html">Blog</a> · <a href="https://github.com/AhmedElbedfy/me" target="_blank" rel="noopener noreferrer">Source</a></span>
+    </div>
+  </footer>
 
-    <footer class="bg-primary-dark py-6 text-center border-t border-border-color mt-16">
-        <p class="text-text-muted text-sm">&copy; <span id="current-year"></span> My Personal Blog. All rights reserved.
-        </p>
-        <a href="blog.html" class="text-xs text-primary-light hover:underline mt-2 inline-block">Back to Blog</a>
-    </footer>
+  <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
 
-    <script>
-        // Update Footer Year
-        const currentYearSpan = document.getElementById('current-year');
-        if (currentYearSpan) {
-            currentYearSpan.textContent = new Date().getFullYear();
-        }
-    </script>
-
+  <script src="../assets/js/main.js"></script>
 </body>
-
 </html>

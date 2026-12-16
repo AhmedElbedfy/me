@@ -1,47 +1,64 @@
 <p align="center">
-  <img src="logo.svg" alt="Logo" width="90">
+  <img src="assets/img/favicon.svg" alt="Site icon" width="88">
 </p>
 
-<h1 align="center">🛡️ Ahmed Khaled: Personal Site & Blog</h1>
+<h1 align="center">Ahmed Khaled Elbedfy · Personal Site</h1>
 
 <p align="center">
-  Portfolio and blog of a network security engineer: experience, skills, CV, and hands-on articles on firewalls and security.<br><br>
-  <a href="https://ahmedelbedfy.github.io/me/"><strong>🌐 Visit the live site →</strong></a>
+  Network Security Engineer in Egypt. Experience, skills, projects, CV and hands-on security notes.<br><br>
+  <a href="https://ahmedelbedfy.github.io/me/"><strong>Visit the live site →</strong></a>
 </p>
 
 ---
 
-## 📌 What's on the site
+## What's on the site
 
-| Page | Content | Link |
+| Page | What it shows | Link |
 |---|---|---|
-| Home | About me, experience, skills, blog highlights, contact | [Open](https://ahmedelbedfy.github.io/me/) |
-| Blog | All articles | [Open](https://ahmedelbedfy.github.io/me/pages/blog.html) |
-| Article | The Importance of Regular Security Audits | [Open](https://ahmedelbedfy.github.io/me/pages/article1.html) |
+| Home | About, experience, skills, projects, blog highlights, education, contact | [Open](https://ahmedelbedfy.github.io/me/) |
+| Blog | All posts | [Open](https://ahmedelbedfy.github.io/me/pages/blog.html) |
 | Article | Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing) | [Open](https://ahmedelbedfy.github.io/me/pages/sip-problem.html) |
+| Article | The Importance of Regular Security Audits | [Open](https://ahmedelbedfy.github.io/me/pages/article1.html) |
 | CV | Downloadable PDF | [`CV_Feb_2025.pdf`](CV_Feb_2025.pdf) |
 
-## 🗂️ Structure
+## Features
+
+- **Plain HTML, CSS and JavaScript.** No framework and no build step; GitHub Pages serves the files as they are.
+- **Dark theme by default** with a light theme toggle that remembers your choice.
+- **Responsive** layout with a mobile menu, built for phones first.
+- **Readable articles** with styled code blocks and a one-click Copy button on every CLI snippet.
+- **Accessible**: skip link, keyboard focus styles, reduced-motion support and print styles.
+
+## Structure
 
 ```text
 me/
-├── index.html          # Home page
+├── index.html              # Home page
 ├── pages/
-│   ├── blog.html       # Blog index
-│   ├── article1.html   # Security audits article
-│   └── sip-problem.html# FortiGate SIP / VoIP troubleshooting article
-├── logo.svg            # Logo + favicon (light)
-├── logo-dark.svg       # Logo (dark)
+│   ├── blog.html           # Blog index
+│   ├── sip-problem.html    # FortiGate SIP / VoIP troubleshooting article
+│   └── article1.html       # Security audits article
+├── assets/
+│   ├── css/style.css       # All styles (theme colours live in :root)
+│   ├── js/main.js          # Theme toggle, menu, copy buttons, back-to-top
+│   └── img/favicon.svg     # Site icon (shield + network nodes)
+├── logo.svg                # Same icon, kept at the root for the README
 └── CV_Feb_2025.pdf
 ```
 
-## ✍️ Add a blog post
+## Add a blog post
 
-1. Copy an existing article in `pages/` (for example `sip-problem.html`) and rename it.
-2. Replace the title, `<h1>` and body content.
-3. Add a card linking to it in `pages/blog.html` (and on the home page's blog section if you want it featured).
+1. Copy `pages/sip-problem.html` and give it a new name, for example `pages/my-post.html`.
+2. Change the `<title>`, the meta description, the `<h1>`, the date line and the content inside `<article class="prose">`.
+3. Add a card for it in `pages/blog.html`, and on the home page under **Security notes** if you want it featured.
 
-## 💻 Run locally
+Code blocks are plain `<pre><code>…</code></pre>`; the Copy button is added automatically.
+
+## Change the colours
+
+Edit the variables at the top of `assets/css/style.css`. `--accent` and `--accent-2` drive the gradient, buttons and links; the `[data-theme="light"]` block holds the light theme.
+
+## Run locally
 
 ```bash
 git clone https://github.com/AhmedElbedfy/me.git
@@ -50,6 +67,6 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-## 🚀 Deployment
+## Deployment
 
-Published with **GitHub Pages** from the `main` branch root.
+Published with **GitHub Pages** from the root of the `main` branch at <https://ahmedelbedfy.github.io/me/>. Every push to `main` updates the live site within a minute or two.
