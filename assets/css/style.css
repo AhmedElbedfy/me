@@ -524,3 +524,8 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); border-color:
 .edu-sub { margin: 2rem 0 0.75rem; font-size: 0.95rem; font-family: var(--mono); color: var(--text-2); font-weight: 500; letter-spacing: 0.02em; }
 .edu-list-sm .edu-row { padding: 0.75rem 1.25rem; }
 .edu-list-sm .edu-row strong { font-weight: 500; }
+
+/* Low-key link to earlier frontend work */
+.site-footer .footer-earlier { flex-basis: 100%; font-size: 0.8rem; font-family: var(--mono); color: var(--muted); }
+.site-footer .footer-earlier a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer .footer-earlier a:hover { color: var(--accent); }
