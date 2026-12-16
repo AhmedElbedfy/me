@@ -27,6 +27,7 @@
 - **Dark theme by default** with a light theme toggle that remembers your choice.
 - **Responsive** layout with a mobile menu, built for phones first.
 - **Readable articles** with styled code blocks and a one-click Copy button on every CLI snippet.
+- **The original animated shield logo** in the header, as on the first version of the site.
 - **Accessible**: skip link, keyboard focus styles, reduced-motion support and print styles.
 
 ## Structure
@@ -41,7 +42,7 @@ me/
 ├── assets/
 │   ├── css/style.css       # All styles (theme colours live in :root)
 │   ├── js/main.js          # Theme toggle, menu, copy buttons, back-to-top
-│   └── img/favicon.svg     # Site icon (shield + network nodes)
+│   └── img/favicon.svg     # Site icon (the original teal shield)
 ├── logo.svg                # Same icon, kept at the root for the README
 └── Ahmed_Khaled_Network_Security_Engineer_CV.pdf   # CV linked from "Download CV"
 ```
