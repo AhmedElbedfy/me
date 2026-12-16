@@ -1,143 +1,59 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing) | My Blog</title>
-    <meta name="description"
-        content="CLI commands and solutions for common FortiGate VoIP/SIP problems like one-way audio or phones not ringing.">
-    <link rel="icon" type="image/svg+xml" href="logo.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        // Tailwind Configuration matching portfolio style
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'primary-dark': '#0b192a',
-                        'primary-light': '#64ffda', // Accent color
-                        'secondary': '#a8b2d1',    // Muted accent
-                        'text-light': '#ccd6f6',   // Main text
-                        'text-muted': '#8892b0',   // Muted text
-                        'card-bg': '#112240',      // Background for cards/article (slightly lighter dark)
-                        'code-bg': '#0c2235',      // Specific background for code blocks/inline code
-                        'border-color': '#2e3e50', // Border color
-                        'blockquote-border': '#4a5568', // Blockquote border
-                    },
-                    fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
-                        heading: ['Poppins', 'sans-serif'],
-                        mono: ['monospace'], // Add monospace font family
-                    },
-                    boxShadow: {
-                        'custom': '0 4px 10px -3px rgba(2, 12, 27, 0.7)', // Subtle shadow
-                    }
-                }
-            }
-        }
-    </script>
-    <style type="text/tailwindcss">
-        /* Add custom scrollbar styles matching portfolio */
-        body::-webkit-scrollbar {
-            width: 12px;
-        }
-        body::-webkit-scrollbar-track {
-            background: #0b192a;
-        }
-        body::-webkit-scrollbar-thumb {
-            @apply bg-primary-light rounded-full border-[3px] border-solid border-primary-dark;
-        }
-        body::-webkit-scrollbar-thumb:hover {
-            background-color: #41b690;
-        }
-
-        /* Custom link style */
-        .styled-link {
-             @apply text-primary-light font-semibold hover:underline transition-colors duration-300;
-        }
-
-        /* Styles for elements within the article content */
-        .article-content h1 {
-             @apply text-4xl md:text-5xl font-bold text-text-light font-heading mb-4 leading-tight;
-        }
-        .article-content .date {
-             @apply block text-base text-secondary mb-8; /* Increased bottom margin */
-        }
-         .article-content h2 {
-             @apply text-3xl font-semibold text-text-light font-heading mt-10 mb-4; /* Added top margin */
-         }
-         .article-content h3 {
-             @apply text-2xl font-semibold text-text-light font-heading mt-8 mb-3; /* Added top margin */
-         }
-         .article-content p {
-             @apply text-lg text-text-muted leading-relaxed mb-6; /* Slightly increased line-height */
-         }
-         .article-content a {
-             @apply styled-link; /* Use the defined link style */
-         }
-         .article-content img {
-             @apply max-w-full h-auto rounded-lg my-8 shadow-md; /* Added vertical margin and shadow */
-         }
-         .article-content blockquote {
-             @apply border-l-4 border-blockquote-border pl-6 py-4 my-8 italic text-xl text-text-muted bg-primary-dark/30 rounded-r-lg; /* Added subtle background */
-         }
-         .article-content blockquote p {
-             @apply mb-2; /* Reduced margin inside blockquote */
-         }
-         .article-content blockquote cite {
-             @apply block text-right text-base text-secondary not-italic font-medium mt-3;
-         }
-         /* Style for inline code */
-         .article-content :not(pre) > code {
-             @apply bg-code-bg text-primary-light text-sm font-mono px-2 py-1 rounded;
-         }
-         /* Style for code blocks */
-         .article-content pre {
-             @apply bg-code-bg text-text-light text-sm font-mono p-5 rounded-lg my-8 overflow-x-auto shadow-inner;
-         }
-         .article-content pre code {
-              /* Reset styles if needed, often pre takes precedence */
-              @apply bg-transparent p-0 rounded-none;
-         }
-         .article-content ul {
-             @apply list-disc pl-6 my-6 space-y-2 text-lg text-text-muted;
-         }
-         .article-content ol {
-             @apply list-decimal pl-6 my-6 space-y-2 text-lg text-text-muted;
-         }
-         .article-content li::marker {
-            @apply text-primary-light; /* Style list markers */
-         }
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing) | Ahmed Khaled Elbedfy</title>
+  <meta name="description" content="How the FortiGate SIP ALG and session helpers can cause one-way audio or no ringing, and the CLI commands to diagnose and fix it.">
+  <meta name="author" content="Ahmed Khaled Elbedfy">
+  <meta name="theme-color" content="#070d18">
+  <link rel="canonical" href="https://ahmedelbedfy.github.io/me/pages/sip-problem.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing)">
+  <meta property="og:description" content="How the FortiGate SIP ALG and session helpers can cause one-way audio or no ringing, and the CLI commands to diagnose and fix it.">
+  <meta property="og:url" content="https://ahmedelbedfy.github.io/me/pages/sip-problem.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body class="bg-primary-dark text-text-light font-sans flex flex-col min-h-screen">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html" aria-label="Ahmed Khaled, home">
+        <img src="../assets/img/favicon.svg" alt="" width="34" height="34">
+        <span>Ahmed Khaled<small>network.security</small></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <header class="bg-card-bg py-6 shadow-md">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-            <a href="blog.html" class="styled-link text-sm">&larr; Back to Blog</a>
-            <h1 class="text-2xl font-bold text-primary-light font-heading text-center flex-grow hidden sm:block">
-                FortiGate CLI Solutions
-            </h1>
-            <div class="w-20"></div>
-        </div>
-    </header>
-
-    <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full">
-
-        <article class="bg-card-bg p-6 md:p-10 rounded-lg shadow-custom border border-border-color/50 article-content">
-
-            <h1>Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing)</h1>
-            <span class="date">April 2, 2025</span> <img
-                src="https://placehold.co/800x400/112240/64ffda?text=FortiGate+VoIP"
-                alt="Abstract representation of network and VoIP concepts"
-                onerror="this.onerror=null; this.src='https://placehold.co/800x400/112240/cccccc?text=Image+Not+Available';">
-
+  <main id="main">
+    <div class="article-wrap">
+      <div class="page-head" style="padding-bottom:0">
+        <a class="back" href="blog.html">← All posts</a>
+      </div>
+      <header class="article-hero">
+        <h1>Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing)</h1>
+        <div class="meta"><time datetime="2025-04-02">April 2, 2025</time><span>FortiGate · VoIP · SIP</span><span>3 min read</span></div>
+      </header>
+      <article class="prose">
             <p>
                 Voice over IP (VoIP) systems, particularly those using the Session Initiation Protocol (SIP), can
                 sometimes encounter issues when traversing firewalls like FortiGate. Common problems include one-way
@@ -184,7 +100,7 @@ end</code></pre>
 
             <h2>Common Solution: Disabling SIP ALG / Using Kernel Helper Mode</h2>
             <p>
-                FortiGate's default SIP ALG mode (`proxy-based`) and associated settings can sometimes manipulate SIP
+                FortiGate's default SIP ALG mode (<code>proxy-based</code>) and associated settings can sometimes manipulate SIP
                 headers in ways that break compatibility with certain VoIP systems or NAT scenarios. A common fix
                 involves disabling some ALG features and switching to the kernel session helper.
             </p>
@@ -205,7 +121,7 @@ end</code></pre>
                 <li><code>set default-voip-alg-mode kernel-helper-based</code>: Switches from the default proxy ALG to
                     rely on the older, sometimes more compatible, kernel session helper for SIP.</li>
             </ul>
-            <p>After applying these settings, clear existing SIP sessions (`diagnose system session clear`) or wait for
+            <p>After applying these settings, clear existing SIP sessions (<code>diagnose system session clear</code>) or wait for
                 them to time out, then test your VoIP calls thoroughly.</p>
 
             <h2>Alternative: Removing the SIP Session Helper</h2>
@@ -249,36 +165,29 @@ end</code></pre>
             </blockquote>
 
             <h2>References</h2>
-            <p>These external resources may also provide helpful context:</p>
+            <p>For more detail, see:</p>
             <ul>
-                <li><a href="https://www.youtube.com/watch?v=your_video_id_1" target="_blank"
-                        rel="noopener noreferrer">Disabling SIP ALG on Fortigate 6.2.2 and above (Example YouTube
-                        Link)</a></li>
-                <li><a href="https://www.youtube.com/watch?v=your_video_id_2" target="_blank"
-                        rel="noopener noreferrer">One Way VOIP Audio Quick Fix (Example YouTube Link)</a></li>
-                <li>Always consult the official <a href="https://docs.fortinet.com" target="_blank"
-                        rel="noopener noreferrer">Fortinet Documentation</a> for your specific FortiOS version.</li>
+                <li>The official <a href="https://docs.fortinet.com" target="_blank"
+                        rel="noopener noreferrer">Fortinet Documentation</a> for your FortiOS version.</li>
             </ul>
-            <p class="text-sm text-text-muted">(Note: Replace example YouTube links with actual relevant video URLs if
-                available.)</p>
+      </article>
+      <nav class="article-foot" aria-label="More posts">
+        <a href="article1.html">← The Importance of Regular Security Audits</a><a href="blog.html">All posts →</a>
+      </nav>
+    </div>
+  </main>
 
-        </article>
-    </main>
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; <span id="year">2026</span> Ahmed Khaled Elbedfy</span>
+      <span><a href="../index.html">Home</a> · <a href="blog.html">Blog</a> · <a href="https://github.com/AhmedElbedfy/me" target="_blank" rel="noopener noreferrer">Source</a></span>
+    </div>
+  </footer>
 
-    <footer class="bg-primary-dark py-6 text-center border-t border-border-color mt-16">
-        <p class="text-text-muted text-sm">&copy; <span id="current-year"></span> My Personal Blog. All rights reserved.
-        </p>
-        <a href="blog.html" class="text-xs text-primary-light hover:underline mt-2 inline-block">Back to Blog</a>
-    </footer>
+  <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
 
-    <script>
-        // Update Footer Year
-        const currentYearSpan = document.getElementById('current-year');
-        if (currentYearSpan) {
-            currentYearSpan.textContent = new Date().getFullYear();
-        }
-    </script>
-
+  <script src="../assets/js/main.js"></script>
 </body>
-
 </html>

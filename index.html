@@ -1,425 +1,380 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth scroll-pt-20">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Security Expert | Ahmed Khaled Elbedfy</title>
-    <meta name="description" content="Professional Security Expert - Showcasing Certifications & Skills">
-    <meta name="keywords" content="Cybersecurity, Network Security, FortiGate, IT Security, Certifications">
-    <meta name="author" content="Ahmed Khaled Elbedfy">
-    <link rel="icon" type="image/svg+xml" href="logo.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        // Optional: Tailwind Configuration (can customize colors, fonts, etc.)
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'primary-dark': '#0b192a',
-                        'primary-light': '#64ffda', // Primary color
-                        'secondary': '#a8b2d1',
-                        'text-light': '#ccd6f6',
-                        'text-muted': '#8892b0',
-                        'accent': '#172a45', // Used for skill tags bg
-                        'border-color': '#2e3e50',
-                    },
-                    fontFamily: {
-                        // Ensure 'Poppins' matches the Google Font name
-                        sans: ['Poppins', 'sans-serif'],
-                        heading: ['Poppins', 'sans-serif'],
-                    },
-                    boxShadow: {
-                        'custom': '0 0px 10px -5px rgba(2, 12, 27, 0.7)',
-                    },
-                    animation: {
-                        shield: 'shieldAnimation 2s ease-in-out infinite', // Make animation loop
-                    },
-                    keyframes: {
-                        shieldAnimation: {
-                            '0%, 100%': { transform: 'translateX(0) rotate(0deg) scale(1)', opacity: '1' }, // Start/End visible
-                            '50%': { transform: 'translateX(10px) rotate(15deg) scale(1.2)', opacity: '0.7' }, // Adjusted movement
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style type="text/tailwindcss">
-        /* Custom base styles or components */
-        body {
-            @apply bg-primary-dark text-text-light font-sans flex flex-col min-h-screen;
-        }
-
-        /* Custom scrollbar styles (Webkit only) */
-        body::-webkit-scrollbar {
-            width: 12px;
-        }
-        body::-webkit-scrollbar-track {
-            background: #0b192a; /* Keep specific color for track */
-        }
-        body::-webkit-scrollbar-thumb {
-            @apply bg-primary-light rounded-full border-[3px] border-solid border-primary-dark;
-        }
-        body::-webkit-scrollbar-thumb:hover {
-            background-color: #41b690; /* Slightly darker hover */
-        }
-
-        /* Custom component styles using @apply */
-        .cta {
-            @apply px-8 py-4 rounded-md text-lg font-semibold transition duration-300 ease-in-out shadow-custom border-none cursor-pointer inline-flex items-center justify-center font-heading no-underline;
-        }
-        .cta:hover {
-            @apply transform -translate-y-1; /* Subtle hover lift */
-        }
-        .cta.primary-btn {
-            @apply bg-primary-light text-primary-dark;
-        }
-        .cta.primary-btn:hover {
-            background-color: #54d3b1; /* Slightly adjusted hover color */
-        }
-        /* Updated secondary button style */
-        .cta.secondary-btn {
-            @apply bg-primary-light/10 text-primary-light border-2 border-primary-light; /* Added slight background tint */
-        }
-        .cta.secondary-btn:hover {
-            @apply bg-primary-light/20; /* Keep slightly darker tint on hover */
-        }
-        .cta.hire-me-btn {
-            @apply bg-gradient-to-r from-primary-light to-primary-dark/80 text-primary-dark text-xl px-9 py-4; /* Adjusted gradient and size */
-        }
-        .cta.hire-me-btn:hover {
-            @apply bg-gradient-to-r from-[#75f4e0] to-primary-dark/90 shadow-lg transform -translate-y-1.5; /* Enhanced hover */
-        }
-
-        .section-title {
-             @apply text-3xl font-semibold text-primary-light mb-8 font-heading text-left; /* Ensured text-left */
-        }
-
-        .experience-list li::before {
-            content: '▹';
-            @apply absolute left-0 text-primary-light;
-        }
-
-        /* Keep custom shield animation */
-        .logo-icon {
-             @apply text-2xl text-primary-light animate-shield;
-        }
-
-         /* Mobile menu transition */
-        .nav-links-mobile {
-            @apply max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:max-h-full md:overflow-visible;
-        }
-        .nav-links-mobile.active {
-             @apply max-h-screen; /* Adjust max-height for content */
-        }
-
-        /* Custom style for skill tags using Tailwind's @apply */
-        .skill-tag {
-            @apply bg-accent text-text-light px-4 py-2 rounded-md text-base transition duration-300 ease-in-out border border-border-color font-sans hover:bg-primary-light hover:text-primary-dark hover:transform hover:-translate-y-1 cursor-default;
-        }
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed Khaled Elbedfy | Network Security Engineer</title>
+  <meta name="description" content="Ahmed Khaled Elbedfy, Network Security Engineer in Egypt. FortiGate firewalls, VPN, SD-WAN, intrusion prevention and incident response, plus a blog of hands-on security notes.">
+  <meta name="author" content="Ahmed Khaled Elbedfy">
+  <meta name="theme-color" content="#070d18">
+  <link rel="canonical" href="https://ahmedelbedfy.github.io/me/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ahmed Khaled Elbedfy | Network Security Engineer">
+  <meta property="og:description" content="FortiGate firewalls, VPN, SD-WAN and incident response. Experience, skills, projects and security notes.">
+  <meta property="og:url" content="https://ahmedelbedfy.github.io/me/">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body class="bg-primary-dark text-text-light font-sans flex flex-col min-h-screen">
-    <header class="sticky top-0 z-50 py-4 bg-primary-dark/80 backdrop-blur-md shadow-md">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-            <div class="logo">
-                <a href="#hero"
-                    class="flex items-center gap-2 text-primary-light text-2xl font-semibold font-heading no-underline">
-                    <i class="fas fa-shield-alt logo-icon"></i>
-                    <span>Ahmed Khaled</span>
-                </a>
-            </div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Ahmed Khaled, home">
+        <img src="assets/img/favicon.svg" alt="" width="34" height="34">
+        <span>Ahmed Khaled<small>network.security</small></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#writing">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-            <nav class="hidden md:block">
-                <ul class="flex space-x-8">
-                    <li><a href="#hero"
-                            class="text-text-light hover:text-primary-light transition duration-300">Home</a></li>
-                    <li><a href="#about"
-                            class="text-text-light hover:text-primary-light transition duration-300">About</a></li>
-                    <li><a href="#experience"
-                            class="text-text-light hover:text-primary-light transition duration-300">Experience</a></li>
-                    <li><a href="#skills"
-                            class="text-text-light hover:text-primary-light transition duration-300">Skills</a></li>
-                    <li><a href="#blog"
-                            class="text-text-light hover:text-primary-light transition duration-300">Blog</a></li>
-                    <li><a href="#contact"
-                            class="text-text-light hover:text-primary-light transition duration-300">Contact</a></li>
-                </ul>
-            </nav>
-
-            <div class="md:hidden">
-                <button id="menu-toggle" type="button"
-                    class="text-text-light hover:text-primary-light focus:outline-none" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="w-7 h-7">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                    </svg>
-                </button>
-            </div>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">// Network Security Engineer · Egypt</p>
+          <h1>Hi, I'm Ahmed.<br>I keep networks <span class="grad">secure and running.</span></h1>
+          <p class="lead">I configure and manage FortiGate firewalls, VPNs and security policies across a multi-branch retail network, and I write up what I learn along the way.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+              Get in touch
+            </a>
+            <a class="btn btn-ghost" href="CV_Feb_2025.pdf" download="Ahmed_Khaled_Elbedfy_CV.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download CV
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span class="chip chip-accent">FortiGate</span>
+            <span class="chip">VPN &amp; SD-WAN</span>
+            <span class="chip">Intrusion Prevention</span>
+            <span class="chip">Incident Response</span>
+          </div>
         </div>
 
-        <div id="nav-links-mobile" class="nav-links-mobile md:hidden bg-primary-dark/95 mt-2 rounded-md shadow-lg">
-            <ul class="flex flex-col items-center py-4 space-y-4">
-                <li><a href="#hero"
-                        class="block py-2 px-4 text-text-light hover:text-primary-light transition duration-300">Home</a>
-                </li>
-                <li><a href="#about"
-                        class="block py-2 px-4 text-text-light hover:text-primary-light transition duration-300">About</a>
-                </li>
-                <li><a href="#experience"
-                        class="block py-2 px-4 text-text-light hover:text-primary-light transition duration-300">Experience</a>
-                </li>
-                <li><a href="#skills"
-                        class="block py-2 px-4 text-text-light hover:text-primary-light transition duration-300">Skills</a>
-                </li>
-                <li><a href="#blog"
-                        class="block py-2 px-4 text-text-light hover:text-primary-light transition duration-300">Blog</a>
-                </li>
-                <li><a href="#contact"
-                        class="block py-2 px-4 text-text-light hover:text-primary-light transition duration-300">Contact</a>
-                </li>
+        <div class="terminal" aria-label="Terminal summary">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">ahmed@fw-hq: ~</span></div>
+<pre><span class="p">$</span> whoami
+<span class="v">ahmed-khaled-elbedfy</span>
+
+<span class="p">$</span> cat role.txt
+<span class="v">Network Security Engineer</span>
+<span class="k">@</span> Abdullah Al-Othaim Markets, Egypt
+
+<span class="p">$</span> show focus
+firewalls  vpn  sd-wan  ips  audits
+
+<span class="p">$</span> get system status
+<span class="ok">[ OK ]</span> policies enforced
+<span class="ok">[ OK ]</span> tunnels up
+<span class="p">$</span> <span class="cursor"></span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="block" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 · about</p>
+            <h2>About me</h2>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p>I'm Ahmed Khaled, a Network Security Engineer at Abdullah Al-Othaim Markets with a passion for securing networks and systems. I come from a background in IT support, security and networking, and I bring technical skill and practical problem-solving to every project.</p>
+            <p>Day to day I configure and manage FortiGate firewalls, set up VPNs, and look after the security of our network infrastructure. I focus on building secure, efficient network environments and staying ahead of evolving threats.</p>
+            <p>I believe in teamwork. Working with different teams has taught me the value of other perspectives and clear communication, and I'm always glad to connect with people who care about this field as much as I do.</p>
+          </div>
+          <ul class="focus-list">
+            <li>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/></svg></span>
+              <div><strong>Firewall administration</strong><span>FortiGate policies, access control and hardening.</span></div>
+            </li>
+            <li>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 11 16.7 7M7.3 13l9.4 4"/></svg></span>
+              <div><strong>VPN &amp; SD-WAN</strong><span>Connecting branches and offices reliably.</span></div>
+            </li>
+            <li>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+              <div><strong>Monitoring &amp; response</strong><span>Watching traffic and handling incidents.</span></div>
+            </li>
+            <li>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+              <div><strong>Audits &amp; assessments</strong><span>Finding weak spots before attackers do.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="block" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 · experience</p>
+            <h2>Experience</h2>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="card tl-item">
+            <div class="tl-head">
+              <h3>Network Security Engineer</h3>
+              <span class="tl-date">Oct 2024 – Present</span>
+            </div>
+            <p class="tl-org">Abdullah Al-Othaim Markets · Egypt</p>
+            <ul class="ticks">
+              <li>Configuring and managing FortiGate firewalls.</li>
+              <li>Implementing access controls, VPNs and security policies.</li>
+              <li>Monitoring network traffic and responding to incidents.</li>
+              <li>Collaborating with IT teams to secure servers.</li>
+              <li>Conducting vulnerability assessments and security audits.</li>
+              <li>Documenting network security policies and procedures.</li>
             </ul>
+          </article>
+          <article class="card tl-item">
+            <div class="tl-head">
+              <h3>Information Technology Specialist</h3>
+              <span class="tl-date">Jun 2023 – Oct 2024</span>
+            </div>
+            <p class="tl-org">Egypt</p>
+            <ul class="ticks">
+              <li>Provided technical support.</li>
+              <li>Troubleshot and resolved IT issues.</li>
+              <li>Installed and configured hardware and software.</li>
+              <li>Carried out system maintenance and updates.</li>
+            </ul>
+          </article>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
-        <section id="hero" class="min-h-[70vh] flex flex-col justify-center items-start text-left py-16">
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-text-light mb-5 leading-tight font-heading">
-                Fortify Your Defenses Against Cyber Threats
-            </h1>
-            <p class="text-lg sm:text-xl text-text-muted mb-8 max-w-xl leading-relaxed">
-                Experienced Network Security Engineer providing expert, tailored cybersecurity solutions.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4">
-                <a href="#contact" class="cta primary-btn">Get in Touch</a>
-                <a href="your-cv.pdf" download="Ahmed_Khaled_CV.pdf" class="cta secondary-btn">Download CV</a>
+    <!-- Skills -->
+    <section class="block" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 · skills</p>
+            <h2>Skills</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card skill-card">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Network security</h3>
+            <div class="chips">
+              <span class="chip chip-accent">FortiGate</span>
+              <span class="chip">Firewall Administration</span>
+              <span class="chip">VPN</span>
+              <span class="chip">SD-WAN</span>
+              <span class="chip">Intrusion Prevention</span>
+              <span class="chip">Vulnerability Assessment</span>
+              <span class="chip">Incident Response</span>
             </div>
-        </section>
-
-        <section id="about" class="py-16 md:py-24">
-            <h2 class="section-title text-left">About Me</h2>
-            <div class="space-y-5 text-lg text-text-muted leading-relaxed max-w-3xl text-left">
-                <p>Hi there! I'm Ahmed Khaled, a dedicated Network Security Engineer at Abdullah Al-Othaim Markets with
-                    a passion for securing networks and systems. With a strong background in IT, security, and
-                    networking, I bring a unique blend of technical expertise and creative problem-solving to every
-                    project.</p>
-                <p>Over the past few years, I've honed my skills in network security and firewall administration. My
-                    role at Abdullah Al-Othaim Markets involves configuring and managing FortiGate firewalls, setting up
-                    VPNs, and ensuring the security of our network infrastructure. I focus on creating secure, efficient
-                    network environments and staying ahead of evolving cyber threats.</p>
-                <p>I specialize in network security and firewall configuration. My expertise includes FortiGate firewall
-                    administration, SD-WAN configuration, VPN setup, intrusion prevention, vulnerability assessment, and
-                    incident response. I'm driven by the desire to build robust security solutions that make a real
-                    impact.</p>
-                <p>I believe in the power of teamwork and collaboration. Working with diverse teams has taught me the
-                    value of different perspectives and the importance of effective communication. I'm eager to connect
-                    with like-minded professionals and explore new opportunities to grow and contribute in the field of
-                    cybersecurity.</p>
-                <p>Let's connect and create something remarkable together!</p>
+          </div>
+          <div class="card skill-card">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>IT &amp; networking</h3>
+            <div class="chips">
+              <span class="chip">Network Monitoring</span>
+              <span class="chip">Troubleshooting</span>
+              <span class="chip">Technical Support</span>
+              <span class="chip">System Maintenance</span>
+              <span class="chip">Hardware Installation</span>
+              <span class="chip">Software Configuration</span>
             </div>
-        </section>
-
-        <section id="experience" class="py-16 md:py-24">
-            <h2 class="section-title text-left">Experience</h2>
-            <div class="space-y-8 text-left">
-                <div class="p-6 bg-[#0c2235] rounded-lg shadow-custom">
-                    <h3 class="text-xl font-semibold text-text-light mb-2 font-heading">Network Security Engineer</h3>
-                    <p class="text-base text-text-muted mb-4">Abdullah Al-Othaim Markets, Egypt | Oct 2024 - Present</p>
-                    <ul class="list-none space-y-2 text-text-muted pl-6 relative experience-list">
-                        <li>Configuring and managing FortiGate firewalls.</li>
-                        <li>Implementing access controls, VPNs, and security policies.</li>
-                        <li>Monitoring network traffic and incident response.</li>
-                        <li>Collaborating with IT teams to secure servers.</li>
-                        <li>Conducting vulnerability assessments and security audits.</li>
-                        <li>Documenting network security policies and procedures.</li>
-                    </ul>
-                </div>
-                <div class="p-6 bg-[#0c2235] rounded-lg shadow-custom">
-                    <h3 class="text-xl font-semibold text-text-light mb-2 font-heading">Information Technology
-                        Specialist</h3>
-                    <p class="text-base text-text-muted mb-4">Egypt | Jun 2023 - Oct 2024</p>
-                    <ul class="list-none space-y-2 text-text-muted pl-6 relative experience-list">
-                        <li>Provided technical support.</li>
-                        <li>Troubleshot and resolved IT issues.</li>
-                        <li>Installed and configured hardware and software.</li>
-                        <li>Conducted system maintenance and updates.</li>
-                    </ul>
-                </div>
+          </div>
+          <div class="card skill-card">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Web development</h3>
+            <div class="chips">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS / SCSS</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">React</span>
+              <span class="chip">Bootstrap</span>
+              <span class="chip">Node &amp; Express</span>
+              <span class="chip">Git &amp; GitHub</span>
             </div>
-        </section>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section id="skills" class="py-16 md:py-24">
-            <h2 class="section-title text-left">Skills</h2>
-            <div class="space-y-8 text-left">
-                <div>
-                    <h3 class="text-xl font-semibold text-text-light mb-4 font-heading">Network Security</h3>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="skill-tag">FortiGate</span>
-                        <span class="skill-tag">Firewall Administration</span>
-                        <span class="skill-tag">VPN</span>
-                        <span class="skill-tag">SD-WAN</span>
-                        <span class="skill-tag">Intrusion Prevention</span>
-                        <span class="skill-tag">Vulnerability Assessment</span>
-                        <span class="skill-tag">Incident Response</span>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-text-light mb-4 font-heading">IT & Networking</h3>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="skill-tag">Technical Support</span>
-                        <span class="skill-tag">Troubleshooting</span>
-                        <span class="skill-tag">System Maintenance</span>
-                        <span class="skill-tag">Hardware Installation</span>
-                        <span class="skill-tag">Software Configuration</span>
-                        <span class="skill-tag">Network Monitoring</span>
-                    </div>
-                </div>
+    <!-- Projects -->
+    <section class="block" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">04 · projects</p>
+            <h2>Projects</h2>
+            <p>Things I've built and published on GitHub.</p>
+          </div>
+          <a class="btn btn-ghost" href="https://github.com/AhmedElbedfy" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+            All repositories
+          </a>
+        </div>
+        <div class="grid-3">
+          <article class="card project">
+            <p class="tag">HTML · Arabic</p>
+            <h3>3Ts and Activities</h3>
+            <p>A modern Arabic website that guides university students on building 21st-century skills through training, volunteering, self-learning and student activities.</p>
+            <div class="links">
+              <a href="https://ahmedelbedfy.github.io/3Ts-and-Activities---University-Student-Success-Guide/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <a href="https://github.com/AhmedElbedfy/3Ts-and-Activities---University-Student-Success-Guide" target="_blank" rel="noopener noreferrer">Code</a>
             </div>
-        </section>
-
-        <section id="blog" class="py-16 md:py-24 text-left">
-            <h2 class="section-title">My Blog</h2>
-            <p class="text-lg text-text-muted mb-8 max-w-2xl leading-relaxed">
-                I also write about cybersecurity, network configurations, and IT trends. Check out my latest articles
-                for insights and updates.
-            </p>
-            <div class="flex justify-start">
-                <a href="pages/blog.html" class="cta primary-btn">Visit My Blog</a>
+          </article>
+          <article class="card project">
+            <p class="tag">CSS · Community</p>
+            <h3>IT Sharks</h3>
+            <p>Code and assets for the IT Sharks community, connecting IT professionals and students in Egypt to share knowledge and take on tech challenges.</p>
+            <div class="links">
+              <a href="https://ahmedelbedfy.github.io/it.sharks/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <a href="https://github.com/AhmedElbedfy/it.sharks" target="_blank" rel="noopener noreferrer">Code</a>
             </div>
-        </section>
-
-        <section id="contact" class="py-16 md:py-24 text-left">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="text-lg text-text-muted mb-6 max-w-xl leading-relaxed">
-                Interested in collaborating or have a question? Feel free to reach out! I'm always open to discussing
-                new projects or opportunities in cybersecurity.
-            </p>
-            <div class="space-y-4 mb-8 text-left">
-                <p class="text-lg text-text-muted">
-                    Email: <a href="mailto:ahmed.khaled.hussain@gmail.com"
-                        class="text-primary-light hover:underline transition duration-300">ahmed.khaled.hussain@gmail.com</a>
-                </p>
-                <p class="text-lg text-text-muted">
-                    LinkedIn: <a href="https://www.linkedin.com/in/ahmedelbedfy" target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-primary-light hover:underline transition duration-300">linkedin.com/in/ahmedelbedfy</a>
-                </p>
+          </article>
+          <article class="card project">
+            <p class="tag">JavaScript · Learning</p>
+            <h3>While-learning projects</h3>
+            <p>A collection of projects I've built, and keep building, during my continuous learning journey.</p>
+            <div class="links">
+              <a href="https://ahmedelbedfy.github.io/while-learning-projects/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <a href="https://github.com/AhmedElbedfy/while-learning-projects" target="_blank" rel="noopener noreferrer">Code</a>
             </div>
-            <div class="flex justify-start">
-                <a href="mailto:ahmed.khaled.hussain@gmail.com?subject=Job Opportunity / Collaboration Inquiry"
-                    class="cta hire-me-btn">Hire Me Now</a>
+          </article>
+          <article class="card project">
+            <p class="tag">CSS · Challenges</p>
+            <h3>Frontend Mentor solutions</h3>
+            <p>My solutions to Frontend Mentor challenges, built to match real-world designs.</p>
+            <div class="links">
+              <a href="https://ahmedelbedfy.github.io/Frontend-Mentor/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <a href="https://github.com/AhmedElbedfy/Frontend-Mentor" target="_blank" rel="noopener noreferrer">Code</a>
             </div>
-        </section>
+          </article>
+          <article class="card project">
+            <p class="tag">HTML · Bootstrap 5</p>
+            <h3>Bondi landing page</h3>
+            <p>A landing page template built with HTML, CSS and Bootstrap 5.</p>
+            <div class="links">
+              <a href="https://ahmedelbedfy.github.io/Bondi-landing-page-template/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <a href="https://github.com/AhmedElbedfy/Bondi-landing-page-template" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
+          </article>
+          <a class="card project" href="https://github.com/AhmedElbedfy?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <p class="tag">GitHub</p>
+            <h3>More on GitHub</h3>
+            <p>Browse the rest of my repositories, from small experiments to course work.</p>
+            <div class="links"><span>View repositories ↗</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
 
-    </main>
+    <!-- Writing -->
+    <section class="block" id="writing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">05 · blog</p>
+            <h2>Security notes</h2>
+            <p>Hands-on write-ups on firewalls, troubleshooting and security practice.</p>
+          </div>
+          <a class="btn btn-ghost" href="pages/blog.html">All posts →</a>
+        </div>
+        <div class="grid-2">
+          <a class="card post-card" href="pages/sip-problem.html">
+            <div class="meta"><span>Apr 2, 2025</span><span>FortiGate · VoIP</span></div>
+            <h3>Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing)</h3>
+            <p>How the SIP ALG and session helpers can break calls through a FortiGate, and the CLI commands to diagnose and fix it.</p>
+            <span class="more">Read article →</span>
+          </a>
+          <a class="card post-card" href="pages/article1.html">
+            <div class="meta"><span>Nov 20, 2023</span><span>Audits · Best practice</span></div>
+            <h3>The Importance of Regular Security Audits</h3>
+            <p>Why audits matter, the main types, a step-by-step process and the tools that help.</p>
+            <span class="more">Read article →</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-    <footer class="bg-primary-dark py-6 text-center border-t border-border-color mt-auto">
-        <p class="text-text-muted text-sm">&copy; <span id="current-year"></span> Ahmed Khaled Elbedfy | Security & IT
-            Expert</p>
-    </footer>
+    <!-- Education -->
+    <section class="block" id="education">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">06 · learning</p>
+            <h2>Education &amp; certificates</h2>
+          </div>
+        </div>
+        <div class="edu-list">
+          <div class="card edu-row"><div><strong>Full Stack Diploma</strong> <span>· Route Academy</span></div><span class="tl-date">2025</span></div>
+          <div class="card edu-row"><div><strong>Computer Science &amp; Programming Diploma</strong> <span>· Route Academy</span></div><span class="tl-date">2024</span></div>
+          <div class="card edu-row"><div><strong>Front End Web Development Nanodegree</strong> <span>· Udacity</span></div><span class="tl-date">2021</span></div>
+          <div class="card edu-row"><div><strong>Responsive Web Design</strong> <span>· freeCodeCamp</span></div><span class="tl-date">2021</span></div>
+          <div class="card edu-row"><div><strong>Bachelor's degree, Economics</strong> <span>· Helwan University</span></div><span class="tl-date">2016 – 2020</span></div>
+        </div>
+      </div>
+    </section>
 
-    <button id="back-to-top" title="Go to top"
-        class="hidden fixed bottom-5 right-5 bg-primary-light text-primary-dark p-3 rounded-md shadow-lg hover:bg-[#54d3b1] transition duration-300 ease-in-out z-50">
-        <i class="fas fa-chevron-up text-xl"></i>
-    </button>
+    <!-- Contact -->
+    <section class="block" id="contact">
+      <div class="container">
+        <div class="card contact">
+          <div>
+            <p class="eyebrow">07 · contact</p>
+            <h2>Let's talk</h2>
+            <p>Interested in working together or have a question about network security? I'm always open to new projects and opportunities.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:ahmed.khaled.hussain@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+              <span><small>Email</small>ahmed.khaled.hussain@gmail.com</span>
+            </a>
+            <a href="https://www.linkedin.com/in/ahmedelbedfy" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg>
+              <span><small>LinkedIn</small>linkedin.com/in/ahmedelbedfy</span>
+            </a>
+            <a href="https://github.com/AhmedElbedfy" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+              <span><small>GitHub</small>github.com/AhmedElbedfy</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <script>
-        // Wait for the DOM to be fully loaded before running scripts
-        document.addEventListener('DOMContentLoaded', function () {
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; <span id="year">2026</span> Ahmed Khaled Elbedfy</span>
+      <span><a href="pages/blog.html">Blog</a> · <a href="CV_Feb_2025.pdf">CV</a> · <a href="https://github.com/AhmedElbedfy/me" target="_blank" rel="noopener noreferrer">Source</a></span>
+    </div>
+  </footer>
 
-            // --- Mobile Menu Toggle ---
-            const menuToggle = document.getElementById('menu-toggle');
-            // ADDED CONSOLE LOG FOR DEBUGGING: Check if the element is found
-            console.log('Menu Toggle Element:', menuToggle);
+  <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
 
-            const navLinksMobile = document.getElementById('nav-links-mobile');
-
-            // Check if menu elements exist before adding listeners
-            if (menuToggle && navLinksMobile) {
-                const mobileNavLinks = navLinksMobile.querySelectorAll('a'); // Get all links inside mobile menu
-
-                menuToggle.addEventListener('click', () => {
-                    // Log message to console for debugging
-                    console.log('Menu toggle clicked!');
-
-                    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-                    menuToggle.setAttribute('aria-expanded', !isExpanded);
-                    navLinksMobile.classList.toggle('active'); // Toggle visibility class
-
-                    // Change icon on toggle
-                    menuToggle.innerHTML = !isExpanded
-                        ? `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>` // Close icon (X)
-                        : `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>`; // Menu icon (Hamburger)
-                });
-
-                // Close mobile menu when a link is clicked
-                mobileNavLinks.forEach(link => {
-                    link.addEventListener('click', () => {
-                        if (navLinksMobile.classList.contains('active')) {
-                            menuToggle.click(); // Simulate a click on the toggle button to close
-                        }
-                    });
-                });
-
-                // Close mobile menu if clicking outside of it
-                document.addEventListener('click', (event) => {
-                    const isClickInsideNav = navLinksMobile.contains(event.target);
-                    const isClickOnToggle = menuToggle.contains(event.target);
-
-                    if (!isClickInsideNav && !isClickOnToggle && navLinksMobile.classList.contains('active')) {
-                        menuToggle.click(); // Simulate click to close
-                    }
-                });
-            } else {
-                // Log an error if elements aren't found (helps debugging)
-                console.error('Mobile menu toggle button or nav links container not found!');
-            } // End if (menuToggle && navLinksMobile)
-
-
-            // --- Back to Top Button ---
-            const backToTopButton = document.getElementById('back-to-top');
-            const heroSection = document.getElementById('hero'); // Use hero section to determine scroll threshold
-
-            if (backToTopButton) {
-                // Determine a threshold (e.g., half the hero section height or a fixed value)
-                const scrollThreshold = heroSection ? heroSection.offsetHeight / 2 : 300;
-
-                window.addEventListener('scroll', () => {
-                    if (window.scrollY > scrollThreshold) {
-                        backToTopButton.classList.remove('hidden'); // Show button
-                    } else {
-                        backToTopButton.classList.add('hidden'); // Hide button
-                    }
-                });
-
-                backToTopButton.addEventListener('click', () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: 'smooth' // Use smooth scrolling
-                    });
-                });
-            } // End if (backToTopButton)
-
-            // --- Update Footer Year ---
-            const currentYearSpan = document.getElementById('current-year');
-            if (currentYearSpan) {
-                // Complete the line to get the full year
-                currentYearSpan.textContent = new Date().getFullYear();
-            }
-
-        }); // End DOMContentLoaded listener
-    </script>
+  <script src="assets/js/main.js"></script>
 </body>
-
 </html>

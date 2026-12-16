@@ -1,167 +1,89 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Personal Blog | Ahmed Khaled Elbedfy</title>
-    <meta name="description" content="Blog posts about cybersecurity, web development, and more.">
-    <link rel="icon" type="image/svg+xml" href="logo.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        // Tailwind Configuration matching portfolio style
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'primary-dark': '#0b192a',
-                        'primary-light': '#64ffda', // Accent color
-                        'secondary': '#a8b2d1',    // Muted accent
-                        'text-light': '#ccd6f6',   // Main text
-                        'text-muted': '#8892b0',   // Muted text
-                        'card-bg': '#112240',      // Background for cards (slightly lighter dark)
-                        'border-color': '#2e3e50', // Border color
-                    },
-                    fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
-                        heading: ['Poppins', 'sans-serif'],
-                    },
-                    boxShadow: {
-                        'custom': '0 4px 10px -3px rgba(2, 12, 27, 0.7)', // Subtle shadow
-                    }
-                }
-            }
-        }
-    </script>
-    <style type="text/tailwindcss">
-        /* Add custom scrollbar styles matching portfolio */
-        body::-webkit-scrollbar {
-            width: 12px;
-        }
-        body::-webkit-scrollbar-track {
-            background: #0b192a;
-        }
-        body::-webkit-scrollbar-thumb {
-            @apply bg-primary-light rounded-full border-[3px] border-solid border-primary-dark;
-        }
-        body::-webkit-scrollbar-thumb:hover {
-            background-color: #41b690;
-        }
-
-        /* Custom link style */
-        .styled-link {
-             @apply text-primary-light font-semibold hover:underline transition-colors duration-300;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Ahmed Khaled Elbedfy</title>
+  <meta name="description" content="Hands-on security notes by Ahmed Khaled Elbedfy: FortiGate troubleshooting, firewalls and security practice.">
+  <meta name="author" content="Ahmed Khaled Elbedfy">
+  <meta name="theme-color" content="#070d18">
+  <link rel="canonical" href="https://ahmedelbedfy.github.io/me/pages/blog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog">
+  <meta property="og:description" content="Hands-on security notes by Ahmed Khaled Elbedfy: FortiGate troubleshooting, firewalls and security practice.">
+  <meta property="og:url" content="https://ahmedelbedfy.github.io/me/pages/blog.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body class="bg-primary-dark text-text-light font-sans flex flex-col min-h-screen">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html" aria-label="Ahmed Khaled, home">
+        <img src="../assets/img/favicon.svg" alt="" width="34" height="34">
+        <span>Ahmed Khaled<small>network.security</small></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="blog.html" aria-current="page">Blog</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <header class="bg-card-bg py-8 shadow-md">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 class="text-4xl font-bold text-primary-light font-heading mb-2">My Personal Blog</h1>
-            <p class="text-lg text-text-muted">Insights on Cybersecurity, Tech, and More</p>
-            <a href="../index.html" class="styled-link mt-4 inline-block">&larr; Back to Portfolio</a>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">// blog</p>
+        <h1>Security notes</h1>
+        <p>Hands-on write-ups on firewalls, troubleshooting and security practice, from my day-to-day work.</p>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:1rem">
+      <div class="container">
+        <div class="grid-2">
+          <a class="card post-card" href="sip-problem.html">
+            <div class="meta"><time datetime="2025-04-02">Apr 2, 2025</time><span>FortiGate · VoIP</span><span>3 min read</span></div>
+            <h3>Troubleshooting FortiGate VoIP Issues (One-Way Audio, No Ringing)</h3>
+            <p>VoIP systems using SIP can run into trouble through firewalls like FortiGate: one-way audio, or phones that don't ring. These issues often come from the SIP ALG or session helpers interfering with signaling or RTP, especially with NAT.</p>
+            <span class="more">Read article →</span>
+          </a>
+          <a class="card post-card" href="article1.html">
+            <div class="meta"><time datetime="2023-11-20">Nov 20, 2023</time><span>Audits · Best practice</span><span>3 min read</span></div>
+            <h3>The Importance of Regular Security Audits</h3>
+            <p>Businesses of all sizes face more cyber threats every year. This post covers the key benefits of security audits, the main types, and a step-by-step guide to running one in your organization.</p>
+            <span class="more">Read article →</span>
+          </a>
         </div>
-    </header>
+      </div>
+    </section>
+  </main>
 
-    <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full">
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; <span id="year">2026</span> Ahmed Khaled Elbedfy</span>
+      <span><a href="../index.html">Home</a> · <a href="blog.html">Blog</a> · <a href="https://github.com/AhmedElbedfy/me" target="_blank" rel="noopener noreferrer">Source</a></span>
+    </div>
+  </footer>
 
-        <section class="mb-16">
-            <h2 class="text-3xl font-semibold text-primary-light font-heading mb-8 border-b border-border-color pb-2">
-                Latest Posts</h2>
-            <div class="space-y-10">
-                <article class="bg-card-bg p-6 rounded-lg shadow-custom border border-border-color/50">
-                    <h3 class="text-2xl font-semibold text-text-light font-heading mb-3">
-                        <a href="#" class="hover:text-primary-light transition-colors duration-300">Troubleshooting
-                            FortiGate VoIP Issues (One-Way Audio, No Ringing)</a>
-                    </h3>
-                    <span class="block text-sm text-secondary mb-4">April 2, 2025</span>
-                    <p class="text-text-muted text-lg leading-relaxed mb-5">
-                        Voice over IP (VoIP) systems, particularly those using the Session Initiation Protocol (SIP),
-                        can
-                        sometimes encounter issues when traversing firewalls like FortiGate. Common problems include
-                        one-way
-                        audio (where only one party can hear the other) or phones failing to ring for incoming calls.
-                        These
-                        issues often stem from the FortiGate's SIP Application Layer Gateway (ALG) or session helpers
-                        interfering with the SIP signaling or RTP (audio) streams, especially when Network Address
-                        Translation
-                        (NAT) is involved.
-                    </p>
-                    <a href="sip-problem.html" class="styled-link">Read More &rarr;</a>
-                </article>
-                <article class="bg-card-bg p-6 rounded-lg shadow-custom border border-border-color/50">
-                    <h3 class="text-2xl font-semibold text-text-light font-heading mb-3">
-                        <a href="article1.html" class="hover:text-primary-light transition-colors duration-300">The
-                            Importance of Cybersecurity</a>
-                    </h3>
-                    <span class="block text-sm text-secondary mb-4">November 15, 2023</span>
-                    <p class="text-text-muted text-lg leading-relaxed mb-5">
-                        In today's interconnected world, cybersecurity is more critical than ever. From protecting
-                        personal data to securing critical infrastructure, the threats are real and ever-evolving. This
-                        post explores the latest trends in cyber threats and what you can do to stay safe.
-                    </p>
-                    <a href="article1.html" class="styled-link">Read More &rarr;</a>
-                </article>
-            </div>
-        </section>
+  <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
 
-        <section>
-            <h2 class="text-3xl font-semibold text-primary-light font-heading mb-8 border-b border-border-color pb-2">
-                Featured Posts</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div
-                    class="bg-card-bg p-5 rounded-lg shadow-custom border border-border-color/50 flex flex-col transition-transform duration-300 hover:-translate-y-1">
-                    <h3 class="text-xl font-semibold text-text-light font-heading mb-3">
-                        <a href="#" class="hover:text-primary-light transition-colors duration-300">Featured Post 1</a>
-                    </h3>
-                    <p class="text-text-muted text-base leading-relaxed mb-4 flex-grow">Exploring the latest
-                        advancements in network security.</p>
-                    <a href="#" class="styled-link mt-auto">Read More &rarr;</a>
-                </div>
-
-                <div
-                    class="bg-card-bg p-5 rounded-lg shadow-custom border border-border-color/50 flex flex-col transition-transform duration-300 hover:-translate-y-1">
-                    <h3 class="text-xl font-semibold text-text-light font-heading mb-3">
-                        <a href="#" class="hover:text-primary-light transition-colors duration-300">Featured Post 2</a>
-                    </h3>
-                    <p class="text-text-muted text-base leading-relaxed mb-4 flex-grow">A deep dive into modern web
-                        development frameworks.</p>
-                    <a href="#" class="styled-link mt-auto">Read More &rarr;</a>
-                </div>
-
-                <div
-                    class="bg-card-bg p-5 rounded-lg shadow-custom border border-border-color/50 flex flex-col transition-transform duration-300 hover:-translate-y-1">
-                    <h3 class="text-xl font-semibold text-text-light font-heading mb-3">
-                        <a href="#" class="hover:text-primary-light transition-colors duration-300">Featured Post 3</a>
-                    </h3>
-                    <p class="text-text-muted text-base leading-relaxed mb-4 flex-grow">Tips and tricks for mastering
-                        Tailwind CSS.</p>
-                    <a href="#" class="styled-link mt-auto">Read More &rarr;</a>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-primary-dark py-6 text-center border-t border-border-color mt-16">
-        <p class="text-text-muted text-sm">&copy; <span id="current-year"></span> My Personal Blog. All rights reserved.
-        </p>
-        <a href="index.html" class="text-xs text-primary-light hover:underline mt-2 inline-block">Back to Portfolio</a>
-    </footer>
-
-    <script>
-        // Update Footer Year
-        const currentYearSpan = document.getElementById('current-year');
-        if (currentYearSpan) {
-            currentYearSpan.textContent = new Date().getFullYear();
-        }
-    </script>
-
+  <script src="../assets/js/main.js"></script>
 </body>
-
 </html>
