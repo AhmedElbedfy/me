@@ -57,7 +57,7 @@
         <div>
           <p class="eyebrow">// Network Security Engineer · FortiGate Specialist · Egypt</p>
           <h1>Hi, I'm Ahmed.<br>I keep networks <span class="grad">secure and running.</span></h1>
-          <p class="lead">3+ years in IT infrastructure, 2 of them securing a multi-branch retail network across Egypt and KSA with about 70 FortiGate firewalls: policies, IPsec/SSL VPN, segmentation and wireless security.</p>
+          <p class="lead">3+ years in IT infrastructure, 2 of them securing a large multi-branch retail network across two countries: FortiGate policies, IPsec/SSL VPN, segmentation and wireless security.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#contact">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
@@ -92,7 +92,7 @@ CCNA 200-301 <span class="k">[in progress]</span>
 
 <span class="p">$</span> get system status
 <span class="ok">[ OK ]</span> policies enforced
-<span class="ok">[ OK ]</span> tunnels up  EG &lt;-&gt; KSA
+<span class="ok">[ OK ]</span> tunnels up  site &lt;-&gt; site
 <span class="p">$</span> <span class="cursor"></span></pre>
         </div>
       </div>
@@ -109,8 +109,8 @@ CCNA 200-301 <span class="k">[in progress]</span>
         </div>
         <div class="about-grid">
           <div>
-            <p>I'm Ahmed Khaled, a Network Security Engineer at Abdullah Al-Othaim Markets. I have 3+ years in IT infrastructure, including 2 years dedicated to network security for a multi-branch retail network spanning Egypt and KSA, with about 70 FortiGate firewalls.</p>
-            <p>My hands-on work covers FortiGate policies and security profiles, IPsec/SSL VPN, network segmentation, high availability and wireless security. I've built an office network from the ground up, replaced and upgraded the firewall fleet, and built small tools that save my team time.</p>
+            <p>I'm Ahmed Khaled, a Network Security Engineer at Abdullah Al-Othaim Markets. I have 3+ years in IT infrastructure, including 2 years dedicated to network security for a large multi-branch retail network spanning two countries.</p>
+            <p>My hands-on work covers FortiGate policies and security profiles, IPsec/SSL VPN, network segmentation, high availability and wireless security. I've built an office network from the ground up, refreshed the firewall fleet, and built small tools that save my team time.</p>
             <p>I'm ISC2 Certified in Cybersecurity and Fortinet-certified, and I'm working toward my CCNA.</p>
           </div>
           <ul class="focus-list">
@@ -156,19 +156,19 @@ CCNA 200-301 <span class="k">[in progress]</span>
             </div>
             <p class="tl-org">Abdullah Al-Othaim Markets · Egypt</p>
             <ul class="ticks">
-              <li>Assessed a network of about 70 FortiGate firewalls and set the security roadmap for the branch network.</li>
-              <li>Replaced the end-of-support FortiGate 30E fleet (42 units in April 2025) with newer models, mainly the 30G.</li>
-              <li>Upgraded the FortiGate 40F fleet from FortiOS 6.2 to 7.4 and kept it current, including a 32-unit upgrade completed in April 2026.</li>
-              <li>Deployed an HA firewall cluster at the main warehouse to keep logistics running if one unit fails.</li>
-              <li>Restricted branch PoS machines to only the Microsoft 365 services they need.</li>
+              <li>Assessed the branch firewall estate and set the security roadmap for the network.</li>
+              <li>Replaced end-of-life branch firewalls with newer FortiGate models across the fleet.</li>
+              <li>Brought the branch firewall fleet to a current FortiOS release and kept it up to date.</li>
+              <li>Deployed an HA firewall cluster to keep a critical site running if one unit fails.</li>
+              <li>Restricted branch payment (PoS) systems to only the cloud services they need.</li>
               <li>Built a DMZ for published servers and a strict zone for sensitive internal servers, plus a separate call center network with QoS.</li>
-              <li>Enforced role-based VPN access so each user group reaches only the resources it needs, and set up restricted VPN access for an external vendor.</li>
-              <li>Built the Maadi office network from the ground up: VLANs, routing, firewall policies, wireless, and IPsec site-to-site VPN to head office and KSA.</li>
+              <li>Enforced role-based VPN access so each user group reaches only the resources it needs, including restricted access for third parties.</li>
+              <li>Built a new office network from the ground up: VLANs, routing, firewall policies, wireless, and IPsec site-to-site VPN to other company sites.</li>
               <li>Onboarded many new branches and warehouses onto the FortiGate network with standard security and connectivity.</li>
-              <li>Moved head office Wi-Fi to WPA3 Enterprise and separated staff, device and guest Wi-Fi at branches using FortiGate, Aruba Instant On and TP-Link Omada.</li>
+              <li>Moved Wi-Fi to WPA3 Enterprise and separated staff, device and guest networks at branches.</li>
               <li>Replaced a server-based failover service with native FortiGate IPsec failover.</li>
-              <li>Fixed an MTU mismatch and expanded the IPsec tunnel subnet, restoring services at the affected branches.</li>
-              <li>Fixed no-audio and one-way audio on VoIP calls over IPsec by disabling SIP ALG and, after packet capture analysis in Wireshark, moving the phones to a codec that fits the tunnel.</li>
+              <li>Fixed MTU and tunnel addressing problems that were dropping services between sites.</li>
+              <li>Resolved VoIP audio problems over IPsec through packet capture and Wireshark analysis.</li>
               <li>Built internal tools for the team: a FortiGate status app (JavaScript/Electron), a Branch Config Cloner and a Script Console.</li>
             </ul>
           </article>
@@ -295,7 +295,7 @@ CCNA 200-301 <span class="k">[in progress]</span>
           <div>
             <p class="eyebrow">04 · projects</p>
             <h2>Projects</h2>
-            <p>Network projects from my work at Abdullah Al-Othaim Markets, and web projects I've published on GitHub.</p>
+            <p>Network projects from my work, described without internal details, and web projects I've published on GitHub.</p>
           </div>
           <a class="btn btn-ghost" href="https://github.com/AhmedElbedfy" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
@@ -306,11 +306,11 @@ CCNA 200-301 <span class="k">[in progress]</span>
         <div class="grid-2 case-grid">
           <article class="card project case">
             <p class="tag">FortiGate · IPsec · VLANs</p>
-            <h3>Maadi office network, built from scratch</h3>
+            <h3>New office network, built from scratch</h3>
             <dl class="case-steps">
-              <dt>Challenge</dt><dd>A new office needed its whole network and secure access to shared services at head office and in KSA.</dd>
-              <dt>What I did</dt><dd>Designed and built the VLANs, routing, firewall policies and wireless, then the IPsec site-to-site tunnels to head office and KSA.</dd>
-              <dt>Result</dt><dd>The office went live with secure access to internal services in both countries.</dd>
+              <dt>Challenge</dt><dd>A new office needed its whole network and secure access to shared services at other company sites.</dd>
+              <dt>What I did</dt><dd>Designed and built the VLANs, routing, firewall policies and wireless, then the IPsec site-to-site tunnels to the other sites.</dd>
+              <dt>Result</dt><dd>The office went live with secure access to the internal services it needs.</dd>
             </dl>
             <div class="chips"><span class="chip">FortiGate</span><span class="chip">IPsec VPN</span><span class="chip">VLANs</span><span class="chip">Routing</span><span class="chip">Wireless</span></div>
           </article>
@@ -318,41 +318,41 @@ CCNA 200-301 <span class="k">[in progress]</span>
             <p class="tag">FortiGate · Lifecycle · HA</p>
             <h3>Firewall fleet refresh and resilience</h3>
             <dl class="case-steps">
-              <dt>Challenge</dt><dd>Across about 70 FortiGates, 42 30E units had reached end of support and the 40F units were still on FortiOS 6.2.</dd>
-              <dt>What I did</dt><dd>Replaced the 30E fleet, mainly with 30G, and upgraded the 40F fleet to FortiOS 7.4 (32 of 32 units in April 2026). Deployed an HA cluster at the main warehouse and replaced a server-based failover service with native IPsec failover.</dd>
-              <dt>Result</dt><dd>Supported hardware and firmware across the fleet, and failover that no longer depends on a separate server.</dd>
+              <dt>Challenge</dt><dd>Part of the branch firewall fleet was reaching end of life, and firmware across the fleet needed a consistent, current baseline.</dd>
+              <dt>What I did</dt><dd>Replaced the end-of-life units with newer FortiGate models and brought the fleet to a current FortiOS release. Deployed an HA cluster for a critical site and replaced a server-based failover service with native IPsec failover.</dd>
+              <dt>Result</dt><dd>A supported, up-to-date fleet, and failover that no longer depends on a separate server.</dd>
             </dl>
-            <div class="chips"><span class="chip">FortiOS 7.4</span><span class="chip">FortiGate 30G / 40F</span><span class="chip">HA</span><span class="chip">IPsec failover</span></div>
+            <div class="chips"><span class="chip">FortiOS</span><span class="chip">Firmware lifecycle</span><span class="chip">HA</span><span class="chip">IPsec failover</span></div>
           </article>
           <article class="card project case">
             <p class="tag">Segmentation · Least privilege</p>
             <h3>Server zones and least-privilege access</h3>
             <dl class="case-steps">
-              <dt>Challenge</dt><dd>Published servers, sensitive internal servers, the call center, PoS machines, VPN users and an outside vendor all needed different levels of access.</dd>
-              <dt>What I did</dt><dd>Built a DMZ for published servers, a strict zone for sensitive internal servers and a separate call center network with QoS. Limited PoS machines to the Microsoft 365 services they need, enforced role-based VPN access and gave the vendor a restricted VPN.</dd>
+              <dt>Challenge</dt><dd>Published servers, sensitive internal servers, the call center, payment systems, VPN users and third parties all needed different levels of access.</dd>
+              <dt>What I did</dt><dd>Built a DMZ for published servers, a strict zone for sensitive internal servers and a separate call center network with QoS. Limited payment (PoS) systems to the cloud services they need and enforced role-based VPN access, including restricted access for third parties.</dd>
               <dt>Result</dt><dd>Each group reaches only what it needs, which shrinks the attack surface.</dd>
             </dl>
-            <div class="chips"><span class="chip">DMZ</span><span class="chip">Zones</span><span class="chip">QoS</span><span class="chip">Role-based VPN</span><span class="chip">PoS policy</span></div>
+            <div class="chips"><span class="chip">DMZ</span><span class="chip">Zones</span><span class="chip">QoS</span><span class="chip">Role-based VPN</span><span class="chip">Least privilege</span></div>
           </article>
           <article class="card project case">
             <p class="tag">Wireless · WPA3</p>
             <h3>Wireless security upgrade</h3>
             <dl class="case-steps">
-              <dt>Challenge</dt><dd>Head office and branch Wi-Fi needed stronger sign-in, and staff, devices and guests shared networks at the branches.</dd>
-              <dt>What I did</dt><dd>Moved head office to WPA3 Enterprise and separated staff, device and guest Wi-Fi at branches with FortiGate, Aruba Instant On and TP-Link Omada.</dd>
-              <dt>Result</dt><dd>Stronger authentication at head office, and guests and unmanaged devices kept off the staff network.</dd>
+              <dt>Challenge</dt><dd>Wi-Fi needed stronger sign-in, and staff, devices and guests shared networks at the branches.</dd>
+              <dt>What I did</dt><dd>Moved Wi-Fi to WPA3 Enterprise and separated staff, device and guest networks at branches.</dd>
+              <dt>Result</dt><dd>Stronger authentication, and guests and unmanaged devices kept off the staff network.</dd>
             </dl>
-            <div class="chips"><span class="chip">WPA3 Enterprise</span><span class="chip">FortiAP</span><span class="chip">Aruba Instant On</span><span class="chip">TP-Link Omada</span></div>
+            <div class="chips"><span class="chip">WPA3 Enterprise</span><span class="chip">Guest isolation</span></div>
           </article>
           <article class="card project case">
             <p class="tag">Troubleshooting · VoIP · IPsec</p>
             <h3>VoIP and IPsec tunnel troubleshooting</h3>
             <dl class="case-steps">
-              <dt>Challenge</dt><dd>Calls between sites had no audio, then one-way audio. Separately, branch services dropped over the IPsec tunnels.</dd>
-              <dt>What I did</dt><dd>Turned off SIP ALG, captured the traffic on the FortiGate and analyzed it in Wireshark, then changed the codec to fit the tunnel. Fixed an MTU mismatch and expanded the tunnel subnet.</dd>
-              <dt>Result</dt><dd>Two-way calls between sites, and branch services restored.</dd>
+              <dt>Challenge</dt><dd>Calls between sites had no audio, then one-way audio. Separately, services between sites dropped over the IPsec tunnels.</dd>
+              <dt>What I did</dt><dd>Captured the traffic on the FortiGate and analyzed it in Wireshark to find the causes, then fixed the VoIP settings and the MTU and tunnel addressing problems.</dd>
+              <dt>Result</dt><dd>Two-way calls between sites, and services restored.</dd>
             </dl>
-            <div class="chips"><span class="chip">SIP ALG</span><span class="chip">Wireshark</span><span class="chip">Packet capture</span><span class="chip">MTU</span></div>
+            <div class="chips"><span class="chip">VoIP</span><span class="chip">Wireshark</span><span class="chip">Packet capture</span><span class="chip">MTU</span></div>
             <div class="links"><a href="pages/sip-problem.html">Read the write-up →</a></div>
           </article>
           <article class="card project case">
