@@ -166,7 +166,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; letter-spacing: -0.01em; }
 .icon-btn svg { width: 20px; height: 20px; }
 .menu-btn { display: none; }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .menu-btn { display: inline-grid; }
   .nav-links {
     position: absolute;
