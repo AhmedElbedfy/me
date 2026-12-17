@@ -7,6 +7,8 @@
   <meta name="description" content="Setting up VoIP behind a FortiGate? First we had no sound, then sound in one direction. Here are the two fixes, step by step.">
   <meta name="author" content="Ahmed Khaled Elbedfy">
   <meta name="theme-color" content="#070d18">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ahmedelbedfy.github.io/me/pages/sip-problem.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them">
@@ -16,12 +18,20 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ahmed Khaled, Network Security Engineer, with the teal shield logo">
+  <meta property="og:site_name" content="Ahmed Khaled · Network Security">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them">
+  <meta name="twitter:description" content="Setting up VoIP behind a FortiGate? First we had no sound, then sound in one direction. Here are the two fixes, step by step.">
+  <meta name="twitter:image" content="https://ahmedelbedfy.github.io/me/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="Ahmed Khaled, Network Security Engineer, with the teal shield logo">
+  <meta property="article:published_time" content="2025-04-02">
+  <meta property="article:author" content="Ahmed Khaled Elbedfy">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://ahmedelbedfy.github.io/me/pages/sip-problem.html#post","mainEntityOfPage":"https://ahmedelbedfy.github.io/me/pages/sip-problem.html","url":"https://ahmedelbedfy.github.io/me/pages/sip-problem.html","headline":"VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them","description":"Setting up VoIP behind a FortiGate? First we had no sound, then sound in one direction. Here are the two fixes, step by step.","datePublished":"2025-04-02","inLanguage":"en","image":"https://ahmedelbedfy.github.io/me/assets/img/og-image.png","author":{"@type":"Person","@id":"https://ahmedelbedfy.github.io/me/#person","name":"Ahmed Khaled Elbedfy","url":"https://ahmedelbedfy.github.io/me/"},"publisher":{"@type":"Person","@id":"https://ahmedelbedfy.github.io/me/#person","name":"Ahmed Khaled Elbedfy","url":"https://ahmedelbedfy.github.io/me/"},"keywords":["FortiGate","VoIP","SIP ALG","IPsec","codec","Wireshark"],"isPartOf":{"@id":"https://ahmedelbedfy.github.io/me/pages/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ahmedelbedfy.github.io/me/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://ahmedelbedfy.github.io/me/pages/blog.html"},{"@type":"ListItem","position":3,"name":"VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them","item":"https://ahmedelbedfy.github.io/me/pages/sip-problem.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=2">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=10">
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=11">
   <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)t="light";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <style>
 .fig{margin:1.8rem 0}.fig svg{width:100%;height:auto;display:block}.fig figcaption{color:var(--text-2);font-size:.95rem;text-align:center;margin-top:.8rem}
@@ -41,6 +51,7 @@
         <svg class="logo-icon" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8l0 378.1C394 378 431.1 230.1 432 141.4L256 66.8s0 0 0 0z"/></svg>
         <span>Ahmed Khaled</span>
       </a>
+      <nav aria-label="Main">
       <ul class="nav-links" id="nav-links">
         <li><a href="../index.html#about">About</a></li>
         <li><a href="../index.html#experience">Experience</a></li>
@@ -49,6 +60,7 @@
         <li><a href="../index.html#education">Credentials</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
+      </nav>
       <div class="nav-actions">
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button>
         <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -225,6 +237,6 @@ execute ping-options reset</code></pre>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
   </button>
 
-  <script src="../assets/js/main.js?v=2"></script>
+  <script src="../assets/js/main.js?v=3"></script>
 </body>
 </html>
