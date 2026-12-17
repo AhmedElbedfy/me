@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found | Ahmed Khaled Elbedfy</title>
+  <meta name="description" content="This page doesn't exist. Go back to Ahmed Khaled's home page or blog.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070d18">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="/me/assets/img/favicon.svg?v=2">
+  <link rel="preload" href="/me/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/me/assets/css/style.css?v=11">
+  <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)t="light";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/me/" aria-label="Ahmed Khaled, home">
+        <svg class="logo-icon" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8l0 378.1C394 378 431.1 230.1 432 141.4L256 66.8s0 0 0 0z"/></svg>
+        <span>Ahmed Khaled</span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="nf">
+    <div class="container">
+      <p class="eyebrow">// error 404</p>
+      <h1>This page was dropped by the firewall.</h1>
+      <p>No policy matches the address you asked for, so the request hit the implicit deny. The page may have moved, or the link has a typo.</p>
+      <div class="terminal static" role="region" aria-label="Log entry">
+        <div class="terminal-bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">ahmed@fw-hq: ~</span></div>
+        <div class="term-body"><pre><span class="p">$</span> diagnose sniffer packet any 'port 443'
+action=<span class="k">deny</span> policyid=<span class="k">0</span> msg="no matching policy"
+reason: <span class="v">page not found (404)</span></pre></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/me/">Take me home</a>
+        <a class="btn btn-ghost" href="/me/pages/blog.html">Read the blog</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; <span id="year">2026</span> Ahmed Khaled Elbedfy</span>
+      <span><a href="/me/">Home</a> · <a href="/me/pages/blog.html">Blog</a></span>
+    </div>
+  </footer>
+
+  <script src="/me/assets/js/main.js?v=3"></script>
+</body>
+</html>

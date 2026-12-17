@@ -29,6 +29,11 @@
 - **The original animated shield logo** in the header, as on the first version of the site.
 - **Typing terminal** in the hero and **fade-in on scroll** for sections and cards (both switched off when the visitor's device asks for reduced motion).
 - **Share preview image** (`assets/img/og-image.png`, 1200x630) so links on LinkedIn, WhatsApp and X show a card.
+- **Interactive terminal** on the home page: visitors can type commands (`help`, `whoami`, `skills`, `certs`, `ping`, `contact`, `cd projects` and more) or tap the quick buttons on a phone.
+- **Hover touches**: a spotlight that follows the pointer on cards and in the hero, lifting cards, chips and timeline dots that light up, section labels that "decode" like a terminal, a scroll progress line, and a Copy button on the email address. Hover effects only run with a mouse or trackpad, keyboard focus gets the same highlight, and movement switches off with reduced motion.
+- **Fast**: no third-party requests. The three fonts are self-hosted and cut down to the characters the site uses (about 32 KB in total, see `assets/fonts/README.md`).
+- **SEO**: title, description, canonical URL, Open Graph and X cards, structured data (Person, ProfilePage, Blog, BlogPosting, breadcrumbs) and `sitemap.xml`.
+- **Custom 404 page** in the site's style.
 - **Accessible**: skip link, keyboard focus styles, reduced-motion support and print styles.
 
 ## Structure
@@ -41,8 +46,11 @@ me/
 │   └── sip-problem.html    # FortiGate VoIP over IPsec troubleshooting article
 ├── assets/
 │   ├── css/style.css       # All styles (theme colours live in :root)
-│   ├── js/main.js          # Theme toggle, menu, copy buttons, back-to-top
+│   ├── js/main.js          # Theme, menu, terminal, hover spotlight, copy buttons
+│   ├── fonts/              # Self-hosted subset fonts (Inter, JetBrains Mono, Poppins)
 │   └── img/favicon.svg     # Site icon (the original teal shield)
+├── 404.html                # "Dropped by the firewall" page for broken links
+├── sitemap.xml             # Page list for search engines
 ├── logo.svg                # Same icon, kept at the root for the README
 └── Ahmed_Khaled_Network_Security_Engineer_CV.pdf   # CV linked from "Download CV"
 ```
@@ -52,6 +60,7 @@ me/
 1. Copy `pages/sip-problem.html` and give it a new name, for example `pages/my-post.html`.
 2. Change the `<title>`, the meta description, the `<h1>`, the date line and the content inside `<article class="prose">`.
 3. Add a card for it in `pages/blog.html`, and on the home page under **Security notes** if you want it featured.
+4. Add its address to `sitemap.xml`, and update the `BlogPosting` structured data in the new page's `<head>`.
 
 Code blocks are plain `<pre><code>…</code></pre>`; the Copy button is added automatically.
 
