@@ -539,7 +539,7 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); border-color:
 .site-footer .footer-earlier a:hover { color: var(--accent); }
 
 /* Credential IDs, renewal notes and extra training */
-.edu-row .cred-id { display: block; margin-top: 0.35rem; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); word-break: break-all; }
+.edu-row .cred-id { display: block; margin-top: 0.35rem; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); overflow-wrap: anywhere; }
 .edu-row .cred-note { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-family: var(--mono); font-size: 0.7rem; color: #fbbf24; border: 1px solid currentColor; }
 :root[data-theme="light"] .edu-row .cred-note { color: #b45309; }
 .tl-type { font-size: 0.8em; font-weight: 400; color: var(--text-2); }
