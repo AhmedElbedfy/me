@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moving branch VPN failover into the firewall · Case study | Ahmed Khaled Elbedfy</title>
+  <meta name="description" content="Each branch had to rely on a server service to switch VPN tunnels when a line failed. I moved failover into the firewall and rolled it out branch by branch.">
+  <meta name="author" content="Ahmed Khaled Elbedfy">
+  <meta name="theme-color" content="#070d18">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ahmedelbedfy.github.io/me/pages/case-vpn-failover.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Moving branch VPN failover into the firewall">
+  <meta property="og:description" content="Each branch had to rely on a server service to switch VPN tunnels when a line failed. I moved failover into the firewall and rolled it out branch by branch.">
+  <meta property="og:url" content="https://ahmedelbedfy.github.io/me/pages/case-vpn-failover.html">
+  <meta property="og:image" content="https://ahmedelbedfy.github.io/me/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ahmed Khaled, Network Security Engineer, with the teal shield logo">
+  <meta property="og:site_name" content="Ahmed Khaled · Network Security">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Moving branch VPN failover into the firewall">
+  <meta name="twitter:description" content="Each branch had to rely on a server service to switch VPN tunnels when a line failed. I moved failover into the firewall and rolled it out branch by branch.">
+  <meta name="twitter:image" content="https://ahmedelbedfy.github.io/me/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="Ahmed Khaled, Network Security Engineer, with the teal shield logo">
+    <meta property="article:author" content="Ahmed Khaled Elbedfy">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=2">
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=14">
+  <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)t="light";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/case-studies.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html" aria-label="Ahmed Khaled, home">
+        <svg class="logo-icon" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8l0 378.1C394 378 431.1 230.1 432 141.4L256 66.8s0 0 0 0z"/></svg>
+        <span>Ahmed Khaled</span>
+      </a>
+      <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="../index.html#education">Credentials</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"><svg class="ti-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ti-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <div class="page-head" style="padding-bottom:0">
+        <a class="back" href="../index.html#case-studies">← All case studies</a>
+      </div>
+      <header class="article-hero">
+        <p class="eyebrow">Case study</p>
+        <h1>Moving branch VPN failover into the firewall</h1>
+        <div class="meta"><span>FortiGate · IPsec · Rollout</span><span>Status: Rolling out</span></div>
+      </header>
+      <article class="prose">
+<p><strong>Each branch had to rely on a server service to switch VPN tunnels when a line failed. I moved failover into the firewall and rolled it out branch by branch.</strong></p>
+<div class="cs-facts"><div class="cs-stat"><b>60+</b><span>branch sites</span></div><div class="cs-stat"><b>1</b><span>pilot branch first</span></div><div class="cs-stat"><b>48 h</b><span>watch after each batch</span></div><div class="cs-stat"><b>1</b><span>standard change for every site</span></div></div>
+<figure class="cs-figure"><svg viewBox="0 0 320 140" role="img" aria-labelledby="dg1t dg1d">
+<title id="dg1t">Branch VPN failover handled by the firewall</title>
+<desc id="dg1d">A branch firewall has a primary and a backup tunnel to head office. The backup tunnel watches the primary and takes over when it fails. The branch server is no longer part of failover.</desc>
+<rect class="d-box-accent" x="8" y="30" width="96" height="48" rx="8"/>
+<text class="d-t" x="56" y="51" text-anchor="middle">Branch</text>
+<text class="d-t" x="56" y="67" text-anchor="middle">firewall</text>
+<rect class="d-box" x="216" y="30" width="96" height="48" rx="8"/>
+<text class="d-t" x="264" y="51" text-anchor="middle">Head</text>
+<text class="d-t" x="264" y="67" text-anchor="middle">office</text>
+<path class="d-line" d="M104 44 H214"/><polygon class="d-a" points="216,44 209,40 209,48"/>
+<text class="d-s" x="160" y="38" text-anchor="middle">Primary · line 1</text>
+<path class="d-line-2" d="M104 66 H214"/><polygon class="d-a2" points="216,66 209,62 209,70"/>
+<text class="d-s" x="160" y="82" text-anchor="middle">Backup · line 2</text>
+<text class="d-m" x="112" y="98">backup takes over on failure</text>
+<rect class="d-box-warn" x="12" y="104" width="88" height="28" rx="6"/>
+<text class="d-s" x="56" y="122" text-anchor="middle">Branch server</text>
+<path class="d-line-muted" d="M56 104 V80"/>
+<line x1="44" y1="86" x2="68" y2="98" stroke="var(--warn)" stroke-width="2"/>
+<line x1="68" y1="86" x2="44" y2="98" stroke="var(--warn)" stroke-width="2"/>
+<text class="d-m" x="104" y="122">no longer in the failover path</text>
+</svg><figcaption>Simplified diagram. Names, addresses and layout are generic.</figcaption></figure>
+<h2>The problem</h2>
+<p>Each branch connects to head office over two IPsec tunnels, one on each internet line. Switching to the backup tunnel when the main line failed was the job of a small monitoring service running on a server at the branch.</p>
+<p>That meant failover only worked if that server was up and the service was running. It was one more thing to check at every site, and it put a non-network component in the middle of a network job.</p>
+
+<h2>The goal</h2>
+<ul>
+<li>Let the firewall handle failover by itself, the same way at every branch.</li>
+<li>Remove the branch server from the failover path.</li>
+<li>Make the change across 60+ sites without surprises.</li>
+</ul>
+
+<h2>What I did</h2>
+<ol>
+<li><strong>Used what the firewall already has.</strong> FortiGate can make one IPsec tunnel monitor another. The backup tunnel watches the primary, comes up as soon as the primary goes down, and steps back when the primary recovers.</li>
+<li><strong>Wrote one standard change.</strong> The same config block for every branch, run from a script tool, so every site ends up identical and nothing depends on typing it by hand.</li>
+<li><strong>Piloted at one branch.</strong> I changed one branch first and watched it for several days before touching any other site, and it was signed off in the tracker.</li>
+<li><strong>Rolled out in batches.</strong> The remaining branches go in batches about every 48 hours. Each batch gets a watch period, and the next batch starts only if the last one is clean.</li>
+<li><strong>Planned the way back.</strong> Rollback steps were part of the runbook from the first change, and removing the old service is tracked as its own cleanup step.</li>
+<li><strong>Tracked every site.</strong> A shared tracker records for each branch when it was changed, whether it passed testing, who signed it off and whether cleanup is done.</li>
+</ol>
+
+<h2>Where it stands</h2>
+<p>The pilot passed and the rollout is in progress, batch by batch. When it finishes, failover at every branch will run on the firewall alone, with one less server to depend on at each site.</p>
+
+<h2>What I took from it</h2>
+<ul>
+<li><strong>Leave a watch between batches.</strong> Each batch tells you whether the next one is safe.</li>
+<li><strong>Record each site's original values.</strong> A rollback is only exact if you know what you are going back to.</li>
+<li><strong>Script the change.</strong> Identical configs make problems easy to spot.</li>
+<li><strong>Sign off per site, not per batch.</strong> One stuck branch doesn't hide in a batch that "went fine".</li>
+</ul>
+<p class="cs-note">Details are kept general on purpose: no company systems, addresses, versions or site names.</p>
+</article>
+      <nav class="article-foot" aria-label="More case studies">
+        <a href="../index.html#case-studies">← All case studies</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; <span id="year">2026</span> Ahmed Khaled Elbedfy</span>
+      <span><a href="../index.html">Home</a> · <a href="blog.html">Blog</a> · <a href="https://github.com/AhmedElbedfy/me" target="_blank" rel="noopener noreferrer">Source</a></span>
+    </div>
+  </footer>
+
+  <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
+
+  <script src="../assets/js/main.js?v=4"></script>
+</body>
+</html>

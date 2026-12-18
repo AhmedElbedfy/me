@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moving staff Wi-Fi from a shared password to WPA3 Enterprise · Case study | Ahmed Khaled Elbedfy</title>
+  <meta name="description" content="Staff Wi-Fi ran on one shared WPA2 password. I moved it to WPA3 Enterprise, where every person signs in with their own account.">
+  <meta name="author" content="Ahmed Khaled Elbedfy">
+  <meta name="theme-color" content="#070d18">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ahmedelbedfy.github.io/me/pages/case-wpa3-migration.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Moving staff Wi-Fi from a shared password to WPA3 Enterprise">
+  <meta property="og:description" content="Staff Wi-Fi ran on one shared WPA2 password. I moved it to WPA3 Enterprise, where every person signs in with their own account.">
+  <meta property="og:url" content="https://ahmedelbedfy.github.io/me/pages/case-wpa3-migration.html">
+  <meta property="og:image" content="https://ahmedelbedfy.github.io/me/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ahmed Khaled, Network Security Engineer, with the teal shield logo">
+  <meta property="og:site_name" content="Ahmed Khaled · Network Security">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Moving staff Wi-Fi from a shared password to WPA3 Enterprise">
+  <meta name="twitter:description" content="Staff Wi-Fi ran on one shared WPA2 password. I moved it to WPA3 Enterprise, where every person signs in with their own account.">
+  <meta name="twitter:image" content="https://ahmedelbedfy.github.io/me/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="Ahmed Khaled, Network Security Engineer, with the teal shield logo">
+    <meta property="article:author" content="Ahmed Khaled Elbedfy">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=2">
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=14">
+  <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)t="light";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/case-studies.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html" aria-label="Ahmed Khaled, home">
+        <svg class="logo-icon" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8l0 378.1C394 378 431.1 230.1 432 141.4L256 66.8s0 0 0 0z"/></svg>
+        <span>Ahmed Khaled</span>
+      </a>
+      <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="../index.html#education">Credentials</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"><svg class="ti-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ti-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <div class="page-head" style="padding-bottom:0">
+        <a class="back" href="../index.html#case-studies">← All case studies</a>
+      </div>
+      <header class="article-hero">
+        <p class="eyebrow">Case study</p>
+        <h1>Moving staff Wi-Fi from a shared password to WPA3 Enterprise</h1>
+        <div class="meta"><span>Wi-Fi · WPA3 · RADIUS</span><span>Status: Final phase</span></div>
+      </header>
+      <article class="prose">
+<p><strong>Staff Wi-Fi ran on one shared WPA2 password. I moved it to WPA3 Enterprise, where every person signs in with their own account.</strong></p>
+<div class="cs-facts"><div class="cs-stat"><b>WPA3</b><span>Enterprise for staff Wi-Fi</span></div><div class="cs-stat"><b>1</b><span>login per person</span></div><div class="cs-stat"><b>Head office</b><span>moved first</span></div><div class="cs-stat"><b>2</b><span>phases: test, then roll out</span></div></div>
+<figure class="cs-figure"><svg viewBox="0 0 320 140" role="img" aria-labelledby="dg4t dg4d">
+<title id="dg4t">WPA3 Enterprise sign-in with per-user accounts</title>
+<desc id="dg4d">A staff device joins Wi-Fi with its own user login. The access point checks the login with a RADIUS server, which checks the user's directory account. The old shared WPA2 password is retired.</desc>
+<rect class="d-box" x="4" y="38" width="70" height="40" rx="8"/>
+<text class="d-t" x="39" y="55" text-anchor="middle">Staff</text>
+<text class="d-t" x="39" y="70" text-anchor="middle">device</text>
+<path class="d-line" d="M74 58 H86"/><polygon class="d-a" points="90,58 83,54 83,62"/>
+<text class="d-m" x="82" y="30" text-anchor="middle">own login</text>
+<rect class="d-box-accent" x="90" y="38" width="70" height="40" rx="8"/>
+<text class="d-t" x="125" y="55" text-anchor="middle">Access</text>
+<text class="d-t" x="125" y="70" text-anchor="middle">point</text>
+<path class="d-line" d="M160 58 H172"/><polygon class="d-a" points="176,58 169,54 169,62"/>
+<text class="d-m" x="168" y="30" text-anchor="middle">WPA3</text>
+<rect class="d-box" x="176" y="38" width="64" height="40" rx="8"/>
+<text class="d-t" x="208" y="63" text-anchor="middle">RADIUS</text>
+<path class="d-line" d="M240 58 H248"/><polygon class="d-a" points="252,58 245,54 245,62"/>
+<rect class="d-box" x="252" y="38" width="64" height="40" rx="8"/>
+<text class="d-s" x="284" y="55" text-anchor="middle">User</text>
+<text class="d-s" x="284" y="69" text-anchor="middle">directory</text>
+<rect class="d-box-warn" x="2" y="96" width="132" height="28" rx="6"/>
+<text class="d-s" x="68" y="114" text-anchor="middle">Shared WPA2 password</text>
+<line x1="8" y1="110" x2="128" y2="110" stroke="var(--warn)" stroke-width="2"/>
+<text class="d-m" x="142" y="108">disable the account,</text>
+<text class="d-m" x="142" y="121">and that Wi-Fi access is gone</text>
+</svg><figcaption>Simplified diagram. Names, addresses and layout are generic.</figcaption></figure>
+<h2>The problem</h2>
+<p>Staff Wi-Fi used one shared password (WPA2 Personal). A shared password spreads easily, there's no way to take it back from one person who leaves, and every connection looks the same in the logs.</p>
+<p>Some of the older access points were also out of support, which left security gaps and blind spots in management.</p>
+
+<h2>The goal</h2>
+<ul>
+<li>Tie every staff Wi-Fi connection to a named user account.</li>
+<li>Remove access by disabling the account, with no password to change for everyone.</li>
+<li>Move to WPA3 without cutting off devices that only speak WPA2.</li>
+</ul>
+
+<h2>What I did</h2>
+<ol>
+<li><strong>Fixed the base first.</strong> I replaced the out-of-support access points at head office with centrally managed ones, which gave us the WPA3 and RADIUS support we needed.</li>
+<li><strong>Per-user sign-in.</strong> The staff network moved to WPA3 Enterprise. Each person signs in with their own account, and the access point checks it with a RADIUS server tied to the user directory.</li>
+<li><strong>Tested before rollout.</strong> A first phase of RADIUS sign-in testing with the IT team made sure logins were stable before anyone depended on them.</li>
+<li><strong>Head office first.</strong> Head office Wi-Fi moved to WPA3 Enterprise before the wider rollout.</li>
+<li><strong>Transition mode at the branches.</strong> Branch Wi-Fi accepts both WPA2 and WPA3, so older devices keep working while they're replaced.</li>
+<li><strong>Retire the old networks.</strong> The last phase switches off the old WPA2 networks.</li>
+</ol>
+
+<h2>Where it stands</h2>
+<p>Head office runs on per-user WPA3 Enterprise logins. The branches run in WPA2/WPA3 transition mode, and retiring the old networks is the last step.</p>
+
+<h2>What I took from it</h2>
+<ul>
+<li><strong>Accounts beat passwords.</strong> When someone leaves, disabling their account also removes their Wi-Fi access.</li>
+<li><strong>Check the hardware before the protocol.</strong> WPA3 and RADIUS needed access points that support them.</li>
+<li><strong>Transition mode buys time.</strong> It let the rollout move without cutting off older devices.</li>
+<li><strong>Know where sign-in problems show up.</strong> If someone can't join, check their account, the RADIUS logs, and whether the device trusts the certificate.</li>
+</ul>
+<p class="cs-note">Details are kept general on purpose: no company systems, addresses, versions or site names.</p>
+</article>
+      <nav class="article-foot" aria-label="More case studies">
+        <a href="../index.html#case-studies">← All case studies</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; <span id="year">2026</span> Ahmed Khaled Elbedfy</span>
+      <span><a href="../index.html">Home</a> · <a href="blog.html">Blog</a> · <a href="https://github.com/AhmedElbedfy/me" target="_blank" rel="noopener noreferrer">Source</a></span>
+    </div>
+  </footer>
+
+  <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
+
+  <script src="../assets/js/main.js?v=4"></script>
+</body>
+</html>
