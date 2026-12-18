@@ -273,7 +273,9 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; letter-spacing: -0.01em; }
 .terminal-bar span.dot:nth-child(2) { background: #fbbf24; }
 .terminal-bar span.dot:nth-child(3) { background: #34d399; }
 .terminal-bar .title { margin-left: 0.5rem; }
-.term-body { padding: 1.1rem 1.25rem 1.2rem; color: var(--text-2); line-height: 1.75; max-height: min(32rem, 75vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.term-body { padding: 1.1rem 1.25rem 1.2rem; color: var(--text-2); line-height: 1.75; max-height: min(32rem, 75vh); overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; }
+/* On phones and touch screens the terminal grows with its content, so a swipe on it always scrolls the page. */
+@media (max-width: 760px), (pointer: coarse) { .term-body { max-height: none; overflow: visible; } }
 .terminal pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: inherit; color: inherit; }
 .terminal .p { color: var(--accent); }
 .terminal .k { color: var(--accent-2); }
@@ -709,3 +711,8 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); border-color:
 /* Side work (collapsed web projects) */
 .side-work { margin-top: 2.5rem; }
 .side-work-note { margin: 0 0 1rem; }
+
+/* Theme icon shown before the script runs (the script then manages it) */
+.ti-moon { display: none; }
+[data-theme="light"] .ti-sun { display: none; }
+[data-theme="light"] .ti-moon { display: inline; }
