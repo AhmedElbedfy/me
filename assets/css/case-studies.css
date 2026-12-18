@@ -1,0 +1,40 @@
+/* Case studies: summary cards on the home page and the full write-ups */
+.cs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 0.5rem; }
+@media (max-width: 1000px) { .cs-grid { grid-template-columns: 1fr; } }
+.cs-card { display: flex; flex-direction: column; }
+.cs-card h3 { font-size: 1.08rem; margin-bottom: 0.9rem; }
+.cs-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0 0 1rem; }
+.cs-stat { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.55rem 0.6rem; }
+.cs-stat b { display: block; font-family: var(--mono); font-size: 1.05rem; color: var(--accent); line-height: 1.2; }
+.cs-stat span { display: block; font-size: 0.72rem; color: var(--muted); line-height: 1.3; margin-top: 0.15rem; }
+.cs-diagram { margin: 0 0 1rem; padding: 0.6rem; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.cs-diagram svg { display: block; width: 100%; height: auto; }
+.cs-card .case-steps { flex: 1; }
+.cs-card .links { display: flex; gap: 1rem; font-size: 0.9rem; font-weight: 600; margin-top: auto; }
+.cs-status { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; font-family: var(--mono); font-size: 0.68rem; color: var(--warn); border: 1px solid currentColor; vertical-align: middle; }
+
+/* SVG diagram parts, so they follow the light and dark theme */
+.d-box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.d-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.d-box-warn { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.d-line { stroke: var(--accent); stroke-width: 2; fill: none; }
+.d-line-2 { stroke: var(--accent-2); stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+.d-line-muted { stroke: var(--muted); stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; }
+.d-t { fill: var(--text); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.d-s { fill: var(--text-2); font-family: var(--font); font-size: 11px; }
+.d-m { fill: var(--muted); font-family: var(--mono); font-size: 10px; }
+.d-a { fill: var(--accent); }
+.d-a2 { fill: var(--accent-2); }
+
+/* Full write-up */
+.cs-figure { margin: 1.6rem 0; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.cs-figure svg { display: block; width: 100%; height: auto; }
+.cs-figure figcaption { color: var(--muted); font-size: 0.88rem; text-align: center; margin-top: 0.6rem; }
+.cs-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin: 0 0 1.6rem; }
+@media (max-width: 640px) { .cs-facts { grid-template-columns: repeat(2, 1fr); } }
+.cs-note { font-size: 0.88rem; color: var(--muted); border-left: 3px solid var(--border); padding-left: 0.8rem; margin: 1.8rem 0 0; }
+
+/* A case study that is still being written: shown, but not clickable */
+.cs-soon { opacity: 0.55; border-style: dashed; }
+.cs-soon .cs-soon-note { color: var(--muted); font-size: 0.92rem; flex: 1; }
+.cs-soon .links span { color: var(--muted); font-weight: 600; cursor: default; }

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ahmedelbedfy.github.io/me/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -13,6 +13,26 @@
   <url>
     <loc>https://ahmedelbedfy.github.io/me/pages/sip-problem.html</loc>
     <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedelbedfy.github.io/me/pages/case-vpn-failover.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedelbedfy.github.io/me/pages/case-ha-upgrade.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedelbedfy.github.io/me/pages/case-wpa3-migration.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedelbedfy.github.io/me/pages/case-branch-wifi-segmentation.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

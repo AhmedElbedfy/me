@@ -30,6 +30,7 @@
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=14">
+  <link rel="stylesheet" href="assets/css/case-studies.css?v=1">
   <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)t="light";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body>
@@ -306,7 +307,153 @@ CCNA 200-301 <span class="k">[in progress]</span>
             All repositories
           </a>
         </div>
-                <h3 class="proj-sub">Network projects</h3>
+                <h3 class="proj-sub" id="case-studies">Case studies</h3>
+        <div class="cs-grid">
+          <article class="card project case cs-card">
+            <p class="tag">FortiGate · IPsec · Rollout<span class="cs-status">Rolling out</span></p>
+            <h3>Moving branch VPN failover into the firewall</h3>
+            <div class="cs-stats"><div class="cs-stat"><b>60+</b><span>branch sites</span></div><div class="cs-stat"><b>1</b><span>pilot branch first</span></div><div class="cs-stat"><b>48 h</b><span>watch per batch</span></div></div>
+            <div class="cs-diagram"><svg viewBox="0 0 320 140" role="img" aria-labelledby="dg1t dg1d">
+<title id="dg1t">Branch VPN failover handled by the firewall</title>
+<desc id="dg1d">A branch firewall has a primary and a backup tunnel to head office. The backup tunnel watches the primary and takes over when it fails. The branch server is no longer part of failover.</desc>
+<rect class="d-box-accent" x="8" y="30" width="96" height="48" rx="8"/>
+<text class="d-t" x="56" y="51" text-anchor="middle">Branch</text>
+<text class="d-t" x="56" y="67" text-anchor="middle">firewall</text>
+<rect class="d-box" x="216" y="30" width="96" height="48" rx="8"/>
+<text class="d-t" x="264" y="51" text-anchor="middle">Head</text>
+<text class="d-t" x="264" y="67" text-anchor="middle">office</text>
+<path class="d-line" d="M104 44 H214"/><polygon class="d-a" points="216,44 209,40 209,48"/>
+<text class="d-s" x="160" y="38" text-anchor="middle">Primary · line 1</text>
+<path class="d-line-2" d="M104 66 H214"/><polygon class="d-a2" points="216,66 209,62 209,70"/>
+<text class="d-s" x="160" y="82" text-anchor="middle">Backup · line 2</text>
+<text class="d-m" x="112" y="98">backup takes over on failure</text>
+<rect class="d-box-warn" x="12" y="104" width="88" height="28" rx="6"/>
+<text class="d-s" x="56" y="122" text-anchor="middle">Branch server</text>
+<path class="d-line-muted" d="M56 104 V80"/>
+<line x1="44" y1="86" x2="68" y2="98" stroke="var(--warn)" stroke-width="2"/>
+<line x1="68" y1="86" x2="44" y2="98" stroke="var(--warn)" stroke-width="2"/>
+<text class="d-m" x="104" y="122">no longer in the failover path</text>
+</svg></div>
+            <dl class="case-steps">
+              <dt>Problem</dt><dd>VPN failover at each branch depended on a monitoring service on a local server.</dd>
+              <dt>Approach</dt><dd>Built-in tunnel monitoring on the firewall, one scripted change, a pilot, then batches with a watch after each.</dd>
+              <dt>Result</dt><dd>Pilot signed off and the rollout is under way. On changed branches, failover no longer needs the server.</dd>
+            </dl>
+            <div class="chips"><span class="chip">FortiGate</span><span class="chip">IPsec VPN</span><span class="chip">Failover</span><span class="chip">Change management</span></div>
+            <div class="links"><a href="pages/case-vpn-failover.html">Read the case study →</a></div>
+          </article>
+          <article class="card project case cs-card">
+            <p class="tag">FortiGate · HA · Firmware</p>
+            <h3>Upgrading the hub firewall cluster safely</h3>
+            <div class="cs-stats"><div class="cs-stat"><b>2</b><span>units in the HA pair</span></div><div class="cs-stat"><b>60+</b><span>branch tunnels on it</span></div><div class="cs-stat"><b>15 min</b><span>stop rule per step</span></div></div>
+            <div class="cs-diagram"><svg viewBox="0 0 320 140" role="img" aria-labelledby="dg2t dg2d">
+<title id="dg2t">Upgrading an HA firewall pair one unit at a time</title>
+<desc id="dg2d">Step 1, the standby unit upgrades while the active unit carries traffic. Step 2, traffic fails over to the upgraded unit. Step 3, the other unit upgrades. Then verify and back up before the next release.</desc><text class="d-m" x="50" y="14" text-anchor="middle">STEP 1</text>
+<text class="d-s" x="50" y="29" text-anchor="middle">Standby upgrades</text>
+<rect class="d-box-accent" x="3" y="38" width="94" height="30" rx="6"/>
+<text class="d-s" x="50" y="57" text-anchor="middle">A · live</text>
+<rect class="d-box-warn" x="3" y="76" width="94" height="30" rx="6"/>
+<text class="d-s" x="50" y="95" text-anchor="middle">B · upgrading</text><path class="d-line" d="M99 72 H106"/><polygon class="d-a" points="111,72 104,68 104,76"/><text class="d-m" x="160" y="14" text-anchor="middle">STEP 2</text>
+<text class="d-s" x="160" y="29" text-anchor="middle">Fail over</text>
+<rect class="d-box" x="113" y="38" width="94" height="30" rx="6"/>
+<text class="d-s" x="160" y="57" text-anchor="middle">A · standby</text>
+<rect class="d-box-accent" x="113" y="76" width="94" height="30" rx="6"/>
+<text class="d-s" x="160" y="95" text-anchor="middle">B · live</text><path class="d-line" d="M209 72 H216"/><polygon class="d-a" points="221,72 214,68 214,76"/><text class="d-m" x="270" y="14" text-anchor="middle">STEP 3</text>
+<text class="d-s" x="270" y="29" text-anchor="middle">Other upgrades</text>
+<rect class="d-box-warn" x="223" y="38" width="94" height="30" rx="6"/>
+<text class="d-s" x="270" y="57" text-anchor="middle">A · upgrading</text>
+<rect class="d-box-accent" x="223" y="76" width="94" height="30" rx="6"/>
+<text class="d-s" x="270" y="95" text-anchor="middle">B · live</text><text class="d-m" x="160" y="128" text-anchor="middle">then verify, back up, and only then the next release</text>
+</svg></div>
+            <dl class="case-steps">
+              <dt>Problem</dt><dd>The hub firewall pair needed a current release, and the supported path went through several intermediate releases.</dd>
+              <dt>Approach</dt><dd>Vendor upgrade path, release notes per step, a baseline, HA upgrade one unit at a time, and checks after every step.</dd>
+              <dt>Result</dt><dd>A runbook and one-page checklist with clear stop points and a rollback for every step.</dd>
+            </dl>
+            <div class="chips"><span class="chip">FortiGate</span><span class="chip">HA cluster</span><span class="chip">Firmware</span><span class="chip">Runbook</span></div>
+            <div class="links"><a href="pages/case-ha-upgrade.html">Read the case study →</a></div>
+          </article>
+          <article class="card project case cs-card">
+            <p class="tag">Wi-Fi · WPA3 · RADIUS<span class="cs-status">Final phase</span></p>
+            <h3>Moving staff Wi-Fi from a shared password to WPA3 Enterprise</h3>
+            <div class="cs-stats"><div class="cs-stat"><b>WPA3</b><span>Enterprise for staff</span></div><div class="cs-stat"><b>1</b><span>login per person</span></div><div class="cs-stat"><b>2</b><span>phases: test, then roll out</span></div></div>
+            <div class="cs-diagram"><svg viewBox="0 0 320 140" role="img" aria-labelledby="dg4t dg4d">
+<title id="dg4t">WPA3 Enterprise sign-in with per-user accounts</title>
+<desc id="dg4d">A staff device joins Wi-Fi with its own user login. The access point checks the login with a RADIUS server, which checks the user's directory account. The old shared WPA2 password is retired.</desc>
+<rect class="d-box" x="4" y="38" width="70" height="40" rx="8"/>
+<text class="d-t" x="39" y="55" text-anchor="middle">Staff</text>
+<text class="d-t" x="39" y="70" text-anchor="middle">device</text>
+<path class="d-line" d="M74 58 H86"/><polygon class="d-a" points="90,58 83,54 83,62"/>
+<text class="d-m" x="82" y="30" text-anchor="middle">own login</text>
+<rect class="d-box-accent" x="90" y="38" width="70" height="40" rx="8"/>
+<text class="d-t" x="125" y="55" text-anchor="middle">Access</text>
+<text class="d-t" x="125" y="70" text-anchor="middle">point</text>
+<path class="d-line" d="M160 58 H172"/><polygon class="d-a" points="176,58 169,54 169,62"/>
+<text class="d-m" x="168" y="30" text-anchor="middle">WPA3</text>
+<rect class="d-box" x="176" y="38" width="64" height="40" rx="8"/>
+<text class="d-t" x="208" y="63" text-anchor="middle">RADIUS</text>
+<path class="d-line" d="M240 58 H248"/><polygon class="d-a" points="252,58 245,54 245,62"/>
+<rect class="d-box" x="252" y="38" width="64" height="40" rx="8"/>
+<text class="d-s" x="284" y="55" text-anchor="middle">User</text>
+<text class="d-s" x="284" y="69" text-anchor="middle">directory</text>
+<rect class="d-box-warn" x="2" y="96" width="132" height="28" rx="6"/>
+<text class="d-s" x="68" y="114" text-anchor="middle">Shared WPA2 password</text>
+<line x1="8" y1="110" x2="128" y2="110" stroke="var(--warn)" stroke-width="2"/>
+<text class="d-m" x="142" y="108">disable the account,</text>
+<text class="d-m" x="142" y="121">and that Wi-Fi access is gone</text>
+</svg></div>
+            <dl class="case-steps">
+              <dt>Problem</dt><dd>One shared WPA2 password for staff Wi-Fi spread easily and couldn&#x27;t be taken back from one person.</dd>
+              <dt>Approach</dt><dd>Replaced old access points, then WPA3 Enterprise with per-user RADIUS logins, tested first, with a transition mode for older devices.</dd>
+              <dt>Result</dt><dd>Head office runs on per-user logins. Branches run in transition mode while the old networks are retired.</dd>
+            </dl>
+            <div class="chips"><span class="chip">WPA3 Enterprise</span><span class="chip">RADIUS</span><span class="chip">802.1X</span><span class="chip">Wi-Fi</span></div>
+            <div class="links"><a href="pages/case-wpa3-migration.html">Read the case study →</a></div>
+          </article>
+          <article class="card project case cs-card">
+            <p class="tag">Wi-Fi · Segmentation · FortiGate</p>
+            <h3>Keeping guests and branch devices off the internal network</h3>
+            <div class="cs-stats"><div class="cs-stat"><b>3</b><span>separate Wi-Fi networks</span></div><div class="cs-stat"><b>Internet</b><span>only, for guests and devices</span></div><div class="cs-stat"><b>Done</b><span>across the branches</span></div></div>
+            <div class="cs-diagram"><svg viewBox="0 0 320 140" role="img" aria-labelledby="dg5t dg5d">
+<title id="dg5t">Separate branch Wi-Fi networks for staff, devices and guests</title>
+<desc id="dg5d">Three Wi-Fi networks at a branch go to the branch firewall. Only staff Wi-Fi reaches the internal network. Device Wi-Fi and guest Wi-Fi reach the internet only.</desc>
+<rect class="d-box-accent" x="4" y="10" width="80" height="30" rx="6"/>
+<text class="d-s" x="44" y="29" text-anchor="middle">Staff Wi-Fi</text>
+<rect class="d-box-warn" x="4" y="54" width="80" height="30" rx="6"/>
+<text class="d-s" x="44" y="73" text-anchor="middle">Device Wi-Fi</text>
+<rect class="d-box-warn" x="4" y="98" width="80" height="30" rx="6"/>
+<text class="d-s" x="44" y="117" text-anchor="middle">Guest Wi-Fi</text>
+<path class="d-line" d="M84 25 C100 25 100 58 112 62"/>
+<path class="d-line-2" d="M84 69 H112"/>
+<path class="d-line-2" d="M84 113 C100 113 100 80 112 76"/>
+<rect class="d-box" x="114" y="44" width="74" height="50" rx="8"/>
+<text class="d-t" x="151" y="65" text-anchor="middle">Branch</text>
+<text class="d-t" x="151" y="81" text-anchor="middle">firewall</text>
+<path class="d-line" d="M188 56 C204 56 206 32 220 32"/><polygon class="d-a" points="224,32 217,28 217,36"/>
+<text class="d-m" x="196" y="10" text-anchor="middle">staff only</text>
+<path class="d-line-2" d="M188 82 C204 82 206 108 220 108"/><polygon class="d-a2" points="224,108 217,104 217,112"/>
+<rect class="d-box" x="224" y="14" width="94" height="36" rx="8"/>
+<text class="d-s" x="271" y="36" text-anchor="middle">Internal network</text>
+<rect class="d-box" x="224" y="90" width="94" height="36" rx="8"/>
+<text class="d-s" x="271" y="112" text-anchor="middle">Internet</text>
+<text class="d-m" x="270" y="82" text-anchor="middle">all three</text>
+</svg></div>
+            <dl class="case-steps">
+              <dt>Problem</dt><dd>Staff, guests and devices that need no internal access shared Wi-Fi at the branches, so anything on it could reach internal systems.</dd>
+              <dt>Approach</dt><dd>Separate staff, device and guest Wi-Fi on their own segments, with firewall policies that give guests and devices the internet only.</dd>
+              <dt>Result</dt><dd>Deployed at the branches. Guests and unmanaged devices no longer touch the internal network.</dd>
+            </dl>
+            <div class="chips"><span class="chip">Segmentation</span><span class="chip">Guest Wi-Fi</span><span class="chip">VLANs</span><span class="chip">Firewall policy</span><span class="chip">Least privilege</span></div>
+            <div class="links"><a href="pages/case-branch-wifi-segmentation.html">Read the case study →</a></div>
+          </article>
+          <article class="card project case cs-card cs-soon" aria-disabled="true">
+            <p class="tag">VPN · Segmentation · Access control<span class="cs-status">Being written</span></p>
+            <h3>Role-based VPN access and segmentation</h3>
+            <p class="cs-soon-note">This case study is still being written.</p>
+            <div class="links"><span>Coming soon</span></div>
+          </article>
+        </div>
+        <h3 class="proj-sub">Network projects</h3>
         <div class="grid-2 case-grid">
           <article class="card project case">
             <p class="tag">FortiGate · IPsec · VLANs</p>
@@ -337,16 +484,6 @@ CCNA 200-301 <span class="k">[in progress]</span>
               <dt>Result</dt><dd>Each group reaches only what it needs, which shrinks the attack surface.</dd>
             </dl>
             <div class="chips"><span class="chip">DMZ</span><span class="chip">Zones</span><span class="chip">QoS</span><span class="chip">Role-based VPN</span><span class="chip">Least privilege</span></div>
-          </article>
-          <article class="card project case">
-            <p class="tag">Wireless · WPA3</p>
-            <h3>Wireless security upgrade</h3>
-            <dl class="case-steps">
-              <dt>Challenge</dt><dd>Wi-Fi needed stronger sign-in, and staff, devices and guests shared networks at the branches.</dd>
-              <dt>What I did</dt><dd>Moved Wi-Fi to WPA3 Enterprise and separated staff, device and guest networks at branches.</dd>
-              <dt>Result</dt><dd>Stronger authentication, and guests and unmanaged devices kept off the staff network.</dd>
-            </dl>
-            <div class="chips"><span class="chip">WPA3 Enterprise</span><span class="chip">Guest isolation</span></div>
           </article>
           <article class="card project case">
             <p class="tag">Troubleshooting · VoIP · IPsec</p>
