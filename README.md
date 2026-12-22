@@ -64,6 +64,16 @@ me/
 
 Code blocks are plain `<pre><code>…</code></pre>`; the Copy button is added automatically.
 
+## Visitor stats
+
+Page views and visits are counted with **Cloudflare Web Analytics**, added as one script tag at the end of every page.
+
+- **Privacy:** no cookies and nothing stored in the visitor's browser. Cloudflare drops the visitor's IP address at its edge and does not track people across sites.
+- **Bots:** crawlers that don't run JavaScript never send a beacon. In the dashboard, the **Exclude Bots** filter hides the rest that Cloudflare recognises. A bot that runs a real browser and hides what it is can still be counted as a visitor.
+- **Outbound calls:** the page loads `https://static.cloudflareinsights.com/beacon.min.js` and sends one beacon to `cloudflareinsights.com`. If a Content-Security-Policy is added later, allow `script-src static.cloudflareinsights.com` and `connect-src cloudflareinsights.com`.
+- **Where to look:** Cloudflare dashboard → Analytics & Logs → Web Analytics → `ahmedelbedfy.github.io`. Filter by **Path** starting with `/me/` to see only this site.
+- **Change or remove:** the token is the `data-cf-beacon` value in each page. Delete the script tag from every page to stop counting.
+
 ## Update the CV
 
 Replace `Ahmed_Khaled_Network_Security_Engineer_CV.pdf` with the new PDF under the same name, and every "Download CV" link keeps working.
