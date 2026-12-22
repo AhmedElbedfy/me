@@ -66,13 +66,14 @@ Code blocks are plain `<pre><code>…</code></pre>`; the Copy button is added au
 
 ## Visitor stats
 
-Page views and visits are counted with **Cloudflare Web Analytics**, added as one script tag at the end of every page.
+Page views and visits are counted with **GoatCounter**, added as one script tag at the end of every page.
 
-- **Privacy:** no cookies and nothing stored in the visitor's browser. Cloudflare drops the visitor's IP address at its edge and does not track people across sites.
-- **Bots:** crawlers that don't run JavaScript never send a beacon. In the dashboard, the **Exclude Bots** filter hides the rest that Cloudflare recognises. A bot that runs a real browser and hides what it is can still be counted as a visitor.
-- **Outbound calls:** the page loads `https://static.cloudflareinsights.com/beacon.min.js` and sends one beacon to `cloudflareinsights.com`. If a Content-Security-Policy is added later, allow `script-src static.cloudflareinsights.com` and `connect-src cloudflareinsights.com`.
-- **Where to look:** Cloudflare dashboard → Analytics & Logs → Web Analytics → `ahmedelbedfy.github.io`. Filter by **Path** starting with `/me/` to see only this site.
-- **Change or remove:** the token is the `data-cf-beacon` value in each page. Delete the script tag from every page to stop counting.
+- **Dashboard:** <https://ahmedelbedfy.goatcounter.com> (sign in to see it).
+- **Privacy:** no cookies and no unique IDs are stored in the visitor's browser.
+- **Bots:** GoatCounter ignores bots and crawlers that say they are bots. A bot that disguises itself as a normal browser can still be counted as a visitor.
+- **Outbound calls:** the page loads `https://gc.zgo.at/count.js` and sends one count to `https://ahmedelbedfy.goatcounter.com/count`. If a Content-Security-Policy is added later, allow `script-src https://gc.zgo.at` and `connect-src https://ahmedelbedfy.goatcounter.com` plus `img-src https://ahmedelbedfy.goatcounter.com`.
+- **Visits from localhost** (`python3 -m http.server`) are not counted.
+- **Change or remove:** the site code is in the `data-goatcounter` value on each page. Delete the script tag from every page to stop counting.
 
 ## Update the CV
 
