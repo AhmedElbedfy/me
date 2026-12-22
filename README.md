@@ -64,6 +64,17 @@ me/
 
 Code blocks are plain `<pre><code>…</code></pre>`; the Copy button is added automatically.
 
+## Visitor stats
+
+Page views and visits are counted with **GoatCounter**, added as one script tag at the end of every page.
+
+- **Dashboard:** <https://ahmedelbedfy.goatcounter.com> (sign in to see it).
+- **Privacy:** no cookies and no unique IDs are stored in the visitor's browser.
+- **Bots:** GoatCounter ignores bots and crawlers that say they are bots. A bot that disguises itself as a normal browser can still be counted as a visitor.
+- **Outbound calls:** the page loads `https://gc.zgo.at/count.js` and sends one count to `https://ahmedelbedfy.goatcounter.com/count`. If a Content-Security-Policy is added later, allow `script-src https://gc.zgo.at` and `connect-src https://ahmedelbedfy.goatcounter.com` plus `img-src https://ahmedelbedfy.goatcounter.com`.
+- **Visits from localhost** (`python3 -m http.server`) are not counted.
+- **Change or remove:** the site code is in the `data-goatcounter` value on each page. Delete the script tag from every page to stop counting.
+
 ## Update the CV
 
 Replace `Ahmed_Khaled_Network_Security_Engineer_CV.pdf` with the new PDF under the same name, and every "Download CV" link keeps working.
