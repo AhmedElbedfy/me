@@ -9,5 +9,5 @@ If you find a security problem with the site, such as a way to run script on its
 ## What the site does to protect visitors
 
 - A strict Content-Security-Policy on every page (see the **Security** section of the README).
-- No cookies. Visits are counted with GoatCounter, which stores nothing in the visitor's browser.
+- No cookies. Visits are counted with GoatCounter and with Athar (the owner's own analytics app). Neither sets cookies or stores anything in the visitor's browser.
 - All outside links open with `rel="noopener"`.
