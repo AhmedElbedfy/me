@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ce5GL2KUFDx95lmtJQeoCjNP7xdCFlUKD2k94VHCb4g=' https://gc.zgo.at; connect-src https://ahmedelbedfy.goatcounter.com; img-src 'self' data: https://ahmedelbedfy.goatcounter.com; style-src 'self'; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Moving branch VPN failover into the firewall · Case study | Ahmed Khaled Elbedfy</title>
   <meta name="description" content="Each branch had to rely on a server service to switch VPN tunnels when a line failed. I moved failover into the firewall and rolled it out branch by branch.">
   <meta name="author" content="Ahmed Khaled Elbedfy">
@@ -25,13 +27,16 @@
   <meta name="twitter:description" content="Each branch had to rely on a server service to switch VPN tunnels when a line failed. I moved failover into the firewall and rolled it out branch by branch.">
   <meta name="twitter:image" content="https://ahmedelbedfy.github.io/me/assets/img/og-image.png">
   <meta name="twitter:image:alt" content="Ahmed Khaled, Network Security Engineer, with the teal shield logo">
-    <meta property="article:author" content="Ahmed Khaled Elbedfy">
-    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=2">
+  <meta property="article:author" content="Ahmed Khaled Elbedfy">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ahmedelbedfy.github.io/me/pages/case-vpn-failover.html#article","mainEntityOfPage":"https://ahmedelbedfy.github.io/me/pages/case-vpn-failover.html","url":"https://ahmedelbedfy.github.io/me/pages/case-vpn-failover.html","headline":"Moving branch VPN failover into the firewall","description":"Each branch had to rely on a server service to switch VPN tunnels when a line failed. I moved failover into the firewall and rolled it out branch by branch.","articleSection":"Case study","datePublished":"2026-12-18","inLanguage":"en","image":"https://ahmedelbedfy.github.io/me/assets/img/og-image.png","author":{"@type":"Person","@id":"https://ahmedelbedfy.github.io/me/#person","name":"Ahmed Khaled Elbedfy","url":"https://ahmedelbedfy.github.io/me/"},"publisher":{"@type":"Person","@id":"https://ahmedelbedfy.github.io/me/#person","name":"Ahmed Khaled Elbedfy","url":"https://ahmedelbedfy.github.io/me/"},"keywords":["FortiGate","IPsec","VPN failover","Rollout"],"isPartOf":{"@id":"https://ahmedelbedfy.github.io/me/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ahmedelbedfy.github.io/me/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://ahmedelbedfy.github.io/me/#case-studies"},{"@type":"ListItem","position":3,"name":"Moving branch VPN failover into the firewall","item":"https://ahmedelbedfy.github.io/me/pages/case-vpn-failover.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=14">
+  <link rel="stylesheet" href="../assets/css/style.css?v=15">
   <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)t="light";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/css/case-studies.css?v=1">
+  <link rel="stylesheet" href="../assets/css/case-studies.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,7 +68,7 @@
 
   <main id="main">
     <div class="article-wrap">
-      <div class="page-head" style="padding-bottom:0">
+      <div class="page-head flush-bottom">
         <a class="back" href="../index.html#case-studies">← All case studies</a>
       </div>
       <header class="article-hero">
@@ -145,7 +150,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
   </button>
 
-  <script src="../assets/js/main.js?v=4"></script>
+  <script src="../assets/js/main.js?v=5"></script>
   <!-- Visitor stats: GoatCounter. No cookies, nothing stored in the browser. See README "Visitor stats". -->
   <script data-goatcounter="https://ahmedelbedfy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
