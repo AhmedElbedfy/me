@@ -88,7 +88,7 @@ GitHub Pages can't send custom HTTP headers, so the protections that can live in
 
 ```text
 Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-ce5GL2KUFDx95lmtJQeoCjNP7xdCFlUKD2k94VHCb4g=' https://gc.zgo.at;
-  connect-src https://ahmedelbedfy.goatcounter.com; img-src 'self' data: https://ahmedelbedfy.goatcounter.com;
+  connect-src 'self' https://ahmedelbedfy.goatcounter.com; img-src 'self' data: https://ahmedelbedfy.goatcounter.com;
   style-src 'self'; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none';
   form-action 'none'; upgrade-insecure-requests
 Referrer-Policy: strict-origin-when-cross-origin
@@ -102,6 +102,8 @@ Referrer-Policy: strict-origin-when-cross-origin
   ```
 - **Structured data** (`application/ld+json`) is data, not script, so the policy doesn't need to allow it.
 - **Not possible on GitHub Pages:** `frame-ancestors`/`X-Frame-Options` (clickjacking), HSTS, `X-Content-Type-Options` and cache lifetimes need real response headers. GitHub Pages already serves the site only over HTTPS. Moving to a host that can set headers (for example Cloudflare Pages or Netlify) would close these gaps.
+- **`connect-src 'self'`** lets a page read files from this same site, such as `llms.txt`. Lighthouse's AI agent checks read `llms.txt` and `/.well-known/ard.json` from inside the page, and without `'self'` the policy blocked them. Outside sites stay blocked.
+- **llms.txt:** a short Markdown guide to the site for AI tools, at `/me/llms.txt`. Lighthouse looks for it at the root of `ahmedelbedfy.github.io`, which isn't this repo, so its check shows as not applicable rather than passed. Keep it in step with the pages when you add one.
 - **robots.txt:** search engines only read it from the root of `ahmedelbedfy.github.io`, which isn't this repo. Without one, everything may be crawled, which is what this site wants. Submit `sitemap.xml` in Google Search Console instead.
 
 Found a security problem? See [SECURITY.md](SECURITY.md).

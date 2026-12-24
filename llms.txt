@@ -1,0 +1,28 @@
+# Ahmed Khaled Elbedfy
+
+> Personal site of Ahmed Khaled Elbedfy, a Network Security Engineer and FortiGate specialist in Egypt. It covers his experience, skills, case studies, security notes, certifications and CV.
+
+Ahmed works on network security for a large multi-branch retail network across two countries: FortiGate policies and security profiles, IPsec and SSL VPN, SD-WAN, network segmentation, high availability and wireless security. He holds ISC2 Certified in Cybersecurity (CC) and is studying for the CCNA. The site is plain HTML with no login and no forms.
+
+## Main pages
+
+- [Home](https://ahmedelbedfy.github.io/me/): about, experience, core competencies, projects, certifications and contact
+- [CV (PDF)](https://ahmedelbedfy.github.io/me/Ahmed_Khaled_Network_Security_Engineer_CV.pdf): one-file résumé, December 2026
+- [Security notes blog](https://ahmedelbedfy.github.io/me/pages/blog.html): all posts
+
+## Case studies
+
+- [Moving branch VPN failover into the firewall](https://ahmedelbedfy.github.io/me/pages/case-vpn-failover.html): replacing a server-based failover service with native FortiGate IPsec failover, rolled out branch by branch
+- [Upgrading the hub firewall cluster safely](https://ahmedelbedfy.github.io/me/pages/case-ha-upgrade.html): a multi-step firmware upgrade of the head-office HA pair, each step checked and reversible
+- [Moving staff Wi-Fi to WPA3 Enterprise](https://ahmedelbedfy.github.io/me/pages/case-wpa3-migration.html): from one shared WPA2 password to per-person sign-in
+- [Keeping guests and branch devices off the internal network](https://ahmedelbedfy.github.io/me/pages/case-branch-wifi-segmentation.html): separate networks for staff, guests and devices
+
+## Security notes
+
+- [VoIP over a FortiGate VPN: two problems and how we fixed them](https://ahmedelbedfy.github.io/me/pages/sip-problem.html): no audio, then one-way audio, with the fixes step by step
+
+## Elsewhere
+
+- [Résumé page](https://ahmedelbedfy.github.io/Ahmed/): one-page version for recruiters
+- [LinkedIn](https://www.linkedin.com/in/ahmedelbedfy)
+- [GitHub](https://github.com/AhmedElbedfy)
