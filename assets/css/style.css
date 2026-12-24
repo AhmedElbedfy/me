@@ -16,7 +16,7 @@
   --border: #1e2f4a;
   --text: #e6edf7;
   --text-2: #a7b4c8;
-  --muted: #6f7f98;
+  --muted: #7d8ca4;
   --accent: #2dd4bf;
   --brand: #64ffda;
   --accent-2: #38bdf8;
@@ -41,7 +41,7 @@
   --border: #dbe3ee;
   --text: #0f1b2e;
   --text-2: #3b4a63;
-  --muted: #64748b;
+  --muted: #5b6b82;
   --accent: #0f766e;
   --brand: #0f766e;
   --accent-2: #0369a1;
@@ -506,9 +506,27 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); border-color:
 }
 
 @media print {
-  .site-header, .site-footer, .to-top, .copy-btn, body::before { display: none !important; }
-  body { background: #fff; color: #000; }
+  /* Print as black on white whatever theme is on screen, so a printed page or "Save as PDF" reads like a CV. */
+  :root, :root[data-theme="light"] {
+    --bg: #fff; --bg-2: #fff; --surface: #fff; --surface-2: #fff; --border: #c8d0db;
+    --text: #000; --text-2: #222; --muted: #444; --accent: #0f766e; --brand: #0f766e; --accent-2: #0369a1;
+    --accent-soft: transparent; --warn: #92400e; --ok: #166534; --shadow: none;
+  }
+  .site-header, .site-footer, .to-top, .copy-btn, body::before, .skip-link, .scroll-progress,
+  .hero-cta, .term-form, .term-quick, #theme-toggle, #menu-toggle { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .card, .edu-row, .project, .cs-card, figure, pre, .terminal, .tl-item { break-inside: avoid; box-shadow: none !important; }
+  h2, h3 { break-after: avoid; }
+  section.block { padding: 1.25rem 0; }
+  .hero { padding: 0 0 1rem; }
+  /* Show where outside links go, since a printout can't be clicked. */
+  main a[href^="http"]:not(.verify)::after { content: " (" attr(href) ")"; font-size: 0.8em; font-weight: 400; color: #444; overflow-wrap: anywhere; }
 }
+
+/* Spacing helpers (replace inline style attributes, which the Content-Security-Policy blocks) */
+.page-head.flush-bottom { padding-bottom: 0; }
+section.block.tight-top { padding-top: 1rem; }
 
 /* ---- Screen-reader-only text ---- */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

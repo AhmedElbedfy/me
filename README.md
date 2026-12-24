@@ -31,10 +31,13 @@
 - **Share preview image** (`assets/img/og-image.png`, 1200x630) so links on LinkedIn, WhatsApp and X show a card.
 - **Interactive terminal** on the home page: visitors can type commands (`help`, `whoami`, `skills`, `certs`, `ping`, `contact`, `cd projects` and more) or tap the quick buttons on a phone.
 - **Hover touches**: a spotlight that follows the pointer on cards and in the hero, lifting cards, chips and timeline dots that light up, section labels that "decode" like a terminal, a scroll progress line, and a Copy button on the email address. Hover effects only run with a mouse or trackpad, keyboard focus gets the same highlight, and movement switches off with reduced motion.
-- **Fast**: no third-party requests. The three fonts are self-hosted and cut down to the characters the site uses (about 32 KB in total, see `assets/fonts/README.md`).
-- **SEO**: title, description, canonical URL, Open Graph and X cards, structured data (Person, ProfilePage, Blog, BlogPosting, breadcrumbs) and `sitemap.xml`.
+- **Fast**: no third-party requests apart from the GoatCounter visitor counter. The three fonts are self-hosted and cut down to the characters the site uses (about 32 KB in total, see `assets/fonts/README.md`).
+- **SEO**: title, description, canonical URL, Open Graph and X cards, structured data (Person, ProfilePage, Blog, BlogPosting, Article for each case study, breadcrumbs) and `sitemap.xml`.
+- **Home-screen icons**: `site.webmanifest` plus PNG icons (`assets/img/apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) drawn from the shield favicon.
+- **Security**: a strict Content-Security-Policy and referrer policy on every page (see **Security** below).
 - **Custom 404 page** in the site's style.
-- **Accessible**: skip link, keyboard focus styles, reduced-motion support and print styles.
+- **Accessible**: skip link, keyboard focus styles, muted text that meets the 4.5:1 contrast minimum in both themes, link names screen readers can tell apart, and reduced-motion support.
+- **Print**: printing or "Save as PDF" gives a black-on-white page without the header, buttons or terminal prompt, with the address of each outside link written after it.
 
 ## Structure
 
@@ -46,11 +49,15 @@ me/
 │   └── sip-problem.html    # FortiGate VoIP over IPsec troubleshooting article
 ├── assets/
 │   ├── css/style.css       # All styles (theme colours live in :root)
+│   ├── css/case-studies.css # Case study cards and write-ups
+│   ├── css/article.css     # Figures, tables and callouts for the VoIP article
 │   ├── js/main.js          # Theme, menu, terminal, hover spotlight, copy buttons
 │   ├── fonts/              # Self-hosted subset fonts (Inter, JetBrains Mono, Poppins)
-│   └── img/favicon.svg     # Site icon (the original teal shield)
+│   └── img/                # favicon.svg (teal shield), home-screen PNG icons, og-image.png share card
 ├── 404.html                # "Dropped by the firewall" page for broken links
 ├── sitemap.xml             # Page list for search engines
+├── site.webmanifest        # Name, colours and icons for "Add to home screen"
+├── SECURITY.md             # How to report a security problem
 ├── logo.svg                # Same icon, kept at the root for the README
 └── Ahmed_Khaled_Network_Security_Engineer_CV.pdf   # CV linked from "Download CV"
 ```
@@ -71,9 +78,33 @@ Page views and visits are counted with **GoatCounter**, added as one script tag 
 - **Dashboard:** <https://ahmedelbedfy.goatcounter.com> (sign in to see it).
 - **Privacy:** no cookies and no unique IDs are stored in the visitor's browser.
 - **Bots:** GoatCounter ignores bots and crawlers that say they are bots. A bot that disguises itself as a normal browser can still be counted as a visitor.
-- **Outbound calls:** the page loads `https://gc.zgo.at/count.js` and sends one count to `https://ahmedelbedfy.goatcounter.com/count`. If a Content-Security-Policy is added later, allow `script-src https://gc.zgo.at` and `connect-src https://ahmedelbedfy.goatcounter.com` plus `img-src https://ahmedelbedfy.goatcounter.com`.
+- **Outbound calls:** the page loads `https://gc.zgo.at/count.js` and sends one count to `https://ahmedelbedfy.goatcounter.com/count`. The Content-Security-Policy allows exactly these two (`script-src https://gc.zgo.at`, `connect-src` and `img-src https://ahmedelbedfy.goatcounter.com`).
 - **Visits from localhost** (`python3 -m http.server`) are not counted.
 - **Change or remove:** the site code is in the `data-goatcounter` value on each page. Delete the script tag from every page to stop counting.
+
+## Security
+
+GitHub Pages can't send custom HTTP headers, so the protections that can live in the page are set with `<meta>` tags in each page's `<head>`:
+
+```text
+Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-ce5GL2KUFDx95lmtJQeoCjNP7xdCFlUKD2k94VHCb4g=' https://gc.zgo.at;
+  connect-src https://ahmedelbedfy.goatcounter.com; img-src 'self' data: https://ahmedelbedfy.goatcounter.com;
+  style-src 'self'; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none';
+  form-action 'none'; upgrade-insecure-requests
+Referrer-Policy: strict-origin-when-cross-origin
+```
+
+- **Only files from this site** can run as script or style, plus GoatCounter. No inline `style="…"` attributes or `<style>` blocks: put styles in a CSS file.
+- **The one inline script** (the theme line in each `<head>`, which picks light or dark before the page draws) is allowed by its SHA-256 hash. If you change that line, the browser will block it until you update the hash in the policy on every page. Get the new hash with:
+
+  ```bash
+  printf '%s' 'PASTE THE SCRIPT TEXT HERE' | openssl dgst -sha256 -binary | openssl base64
+  ```
+- **Structured data** (`application/ld+json`) is data, not script, so the policy doesn't need to allow it.
+- **Not possible on GitHub Pages:** `frame-ancestors`/`X-Frame-Options` (clickjacking), HSTS, `X-Content-Type-Options` and cache lifetimes need real response headers. GitHub Pages already serves the site only over HTTPS. Moving to a host that can set headers (for example Cloudflare Pages or Netlify) would close these gaps.
+- **robots.txt:** search engines only read it from the root of `ahmedelbedfy.github.io`, which isn't this repo. Without one, everything may be crawled, which is what this site wants. Submit `sitemap.xml` in Google Search Console instead.
+
+Found a security problem? See [SECURITY.md](SECURITY.md).
 
 ## Update the CV
 

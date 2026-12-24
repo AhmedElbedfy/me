@@ -113,9 +113,9 @@
       },
       certs: function () {
         out(["[ OK ] ISC2 Certified in Cybersecurity (CC)",
-          "[ OK ] Fortinet Certified Associate in Cybersecurity (FCA)",
+          "[EXP] Fortinet Certified Associate in Cybersecurity (FCA), expired Dec 22, 2026",
           "[ OK ] FortiGate 7.4 Operator",
-          "[ OK ] Fortinet NSE 3",
+          "[EXP] Fortinet NSE 3 (expired)",
           "[ .. ] CCNA 200-301 (in progress)"]);
       },
       experience: function () {
