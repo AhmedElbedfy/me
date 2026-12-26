@@ -76,7 +76,7 @@ Code blocks are plain `<pre><code>…</code></pre>`; the Copy button is added au
 Page views and visits are counted by two counters, each added as one script tag at the end of every page:
 
 - **GoatCounter**, the hosted service.
-- **Athar**, Ahmed's own cookie-less analytics app, running on Cloudflare Workers at <https://athar.ahmed-khaled-hussain.workers.dev>.
+- **Athar**, Ahmed's own cookie-less analytics app, running on Cloudflare Workers at <https://athar.elbedfy.workers.dev>.
 
 Both run side by side and count independently, so their numbers can differ a little.
 
@@ -92,9 +92,9 @@ Both run side by side and count independently, so their numbers can differ a lit
 
 ### Athar
 
-- **Dashboard:** <https://athar.ahmed-khaled-hussain.workers.dev> (sign in to see it).
+- **Dashboard:** <https://athar.elbedfy.workers.dev> (sign in to see it).
 - **Privacy:** no cookies, no unique IDs and no fingerprinting. The script only reads one local setting, `athar-ignore`, which you can set in your own browser to stop counting your own visits.
-- **Outbound calls:** the page loads `https://athar.ahmed-khaled-hussain.workers.dev/a.js` and sends one count to `https://athar.ahmed-khaled-hussain.workers.dev/count`. The Content-Security-Policy allows exactly this origin (`script-src` and `connect-src https://athar.ahmed-khaled-hussain.workers.dev`).
+- **Outbound calls:** the page loads `https://athar.elbedfy.workers.dev/a.js` and sends one count to `https://athar.elbedfy.workers.dev/count`. The Content-Security-Policy allows exactly this origin (`script-src` and `connect-src https://athar.elbedfy.workers.dev`).
 - **Visits from localhost** are not counted.
 - **Where the visits go:** the tag carries the account key in `data-account`, the same tag as on Ahmed's other sites. Athar files every page on `ahmedelbedfy.github.io` under the same Athar site, split by path.
 - **Change or remove:** the account key is in the `data-account` value on each page. Delete the Athar script tag from every page to stop counting, and take its address out of the policy on every page.
@@ -104,8 +104,8 @@ Both run side by side and count independently, so their numbers can differ a lit
 GitHub Pages can't send custom HTTP headers, so the protections that can live in the page are set with `<meta>` tags in each page's `<head>`:
 
 ```text
-Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-ce5GL2KUFDx95lmtJQeoCjNP7xdCFlUKD2k94VHCb4g=' https://gc.zgo.at https://athar.ahmed-khaled-hussain.workers.dev;
-  connect-src 'self' https://ahmedelbedfy.goatcounter.com https://athar.ahmed-khaled-hussain.workers.dev; img-src 'self' data: https://ahmedelbedfy.goatcounter.com;
+Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-ce5GL2KUFDx95lmtJQeoCjNP7xdCFlUKD2k94VHCb4g=' https://gc.zgo.at https://athar.elbedfy.workers.dev;
+  connect-src 'self' https://ahmedelbedfy.goatcounter.com https://athar.elbedfy.workers.dev; img-src 'self' data: https://ahmedelbedfy.goatcounter.com;
   style-src 'self'; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none';
   form-action 'none'; upgrade-insecure-requests
 Referrer-Policy: strict-origin-when-cross-origin
