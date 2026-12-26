@@ -96,7 +96,8 @@ Both run side by side and count independently, so their numbers can differ a lit
 - **Privacy:** no cookies, no unique IDs and no fingerprinting. The script only reads one local setting, `athar-ignore`, which you can set in your own browser to stop counting your own visits.
 - **Outbound calls:** the page loads `https://athar.ahmed-khaled-hussain.workers.dev/a.js` and sends one count to `https://athar.ahmed-khaled-hussain.workers.dev/count`. The Content-Security-Policy allows exactly this origin (`script-src` and `connect-src https://athar.ahmed-khaled-hussain.workers.dev`).
 - **Visits from localhost** are not counted.
-- **Change or remove:** the site code is in the `data-site` value on each page. Delete the Athar script tag from every page to stop counting, and take its address out of the policy on every page.
+- **Where the visits go:** the tag carries the account key in `data-account`, the same tag as on Ahmed's other sites. Athar files every page on `ahmedelbedfy.github.io` under the same Athar site, split by path.
+- **Change or remove:** the account key is in the `data-account` value on each page. Delete the Athar script tag from every page to stop counting, and take its address out of the policy on every page.
 
 ## Security
 
