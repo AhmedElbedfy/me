@@ -1,0 +1,121 @@
+/* Apps page (pages/apps.html) and the two app cards on the home page.
+   Each app brings its own colours to its stage. To add an app: copy one .app section
+   in pages/apps.html, then add its colours below next to .app-fanar and .app-dabbasa. */
+
+/* Pictures come in pairs; only the one that matches the theme is shown (and downloaded). */
+.on-light { display: none; }
+[data-theme="light"] .on-light { display: block; }
+[data-theme="light"] .on-dark { display: none; }
+
+/* ---------- Page head and the icon dock ---------- */
+.apps-head .container { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.app-dock { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.app-dock a { display: grid; justify-items: center; gap: 0.5rem; color: var(--text); font-weight: 600; font-size: 0.95rem; }
+.app-dock a:hover { text-decoration: none; color: var(--accent); }
+.app-dock img { width: 76px; height: 76px; border-radius: 19px; box-shadow: var(--shadow); transition: transform 0.2s ease; }
+
+/* ---------- One app ---------- */
+.app { padding: 1.5rem 0 clamp(2.5rem, 6vw, 4rem); }
+.app-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: clamp(1.4rem, 3.4vw, 2.6rem) clamp(1.1rem, 3.4vw, 2.6rem) 0;
+  background: var(--stage);
+  color: var(--stage-ink);
+}
+.app-top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; flex-wrap: wrap; margin-bottom: clamp(1.4rem, 3vw, 2.2rem); }
+.app-id { display: flex; align-items: center; gap: 1.25rem; min-width: 0; }
+.app-id img { flex: none; width: clamp(68px, 9vw, 96px); height: auto; aspect-ratio: 1; border-radius: 24%; }
+.app-id h2 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+.app-id h2 span { font-weight: 500; font-size: 0.78em; color: var(--stage-soft); margin-left: 0.35em; letter-spacing: 0; }
+.app-id p { margin: 0.25rem 0 0; font-size: clamp(1.02rem, 1.7vw, 1.2rem); line-height: 1.4; color: var(--stage-soft); }
+.app-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.app-stage .btn { border-color: var(--stage-ink); color: var(--stage-ink); background: transparent; }
+.app-stage .btn-main { background: var(--stage-btn); border-color: var(--stage-btn); color: var(--stage-btn-ink); }
+.app-stage :focus-visible { outline-color: var(--stage-ink); }
+.app-shot { margin: 0; position: relative; }
+.app-shot img { width: 100%; height: auto; border-radius: 12px 12px 0 0; box-shadow: 0 -2px 34px rgba(0, 0, 0, 0.22); }
+
+/* Fanar: its own chart colours, with the map's border scale along the top edge */
+.app-fanar { --stage: #0c1c2a; --stage-ink: #e6eff4; --stage-soft: #a3b8c6; --stage-btn: #3fd07c; --stage-btn-ink: #0c1c2a; --scale: #4a6a80; }
+[data-theme="light"] .app-fanar { --stage: #d9e9f0; --stage-ink: #14304a; --stage-soft: #46607a; --stage-btn: #14304a; --stage-btn-ink: #ffffff; --scale: #14304a; }
+.app-fanar .app-stage { border: 1px solid color-mix(in srgb, var(--scale) 45%, transparent); }
+.app-fanar .app-stage::before { content: ""; position: absolute; inset: 0 0 auto; height: 7px; background: repeating-linear-gradient(90deg, var(--scale) 0 72px, transparent 72px 144px); }
+
+/* Dabbasa: stapler red, with a staple through the corner of the picture */
+.app-dabbasa { --stage: #d92d25; --stage-ink: #ffffff; --stage-soft: #ffffff; --stage-btn: #ffc629; --stage-btn-ink: #1b1f3b; }
+.app-dabbasa .app-id img { box-shadow: 0 0 0 3px #ffffff; }
+.app-dabbasa .app-shot::before {
+  content: ""; position: absolute; left: -13px; top: 6px; z-index: 1; width: 46px; height: 7px; border-radius: 3px;
+  background: linear-gradient(#f4f6fa, #aeb6c8); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45); transform: rotate(-45deg);
+}
+
+/* Under the picture: what it does, then the facts */
+.app-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 2rem; list-style: none; margin: 2rem 0 0; padding: 0; }
+.app-points li { display: grid; grid-template-columns: 40px 1fr; gap: 0 0.9rem; }
+.app-points svg { grid-row: span 2; width: 40px; height: 40px; padding: 9px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); }
+.app-points h3 { font-size: 1.05rem; margin: 0.15rem 0 0.25rem; }
+.app-points p { margin: 0; color: var(--text-2); font-size: 0.96rem; line-height: 1.55; }
+.app-facts { display: flex; flex-wrap: wrap; gap: 0.9rem 2.6rem; margin: 1.9rem 0 0; padding: 1.1rem 0 0; border-top: 1px solid var(--border); }
+.app-facts dt { font-size: 0.82rem; color: var(--muted); }
+.app-facts dd { margin: 0; font-weight: 600; font-size: 0.98rem; }
+.news a { font-weight: 600; }
+.app-where { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+.app-where a { display: flex; align-items: center; gap: 0.85rem; height: 100%; padding: 0.85rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-weight: 600; line-height: 1.35; transition: border-color 0.15s ease; }
+.app-where a:hover { border-color: var(--accent); text-decoration: none; }
+.app-where svg { flex: none; width: 24px; height: 24px; color: var(--accent); }
+.app-where small { display: block; font-weight: 400; font-size: 0.86rem; color: var(--text-2); }
+.app-note { margin: 1.1rem 0 0; font-size: 0.92rem; color: var(--text-2); max-width: 46rem; }
+
+/* Links inside running text are underlined, so colour isn't the only sign */
+.app-facts dd a, .app-note a, .news a, .fb-mail a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- News ---------- */
+.news { list-style: none; margin: 0; padding: 0; }
+.news li { display: grid; grid-template-columns: 48px 1fr auto; gap: 0.2rem 1.1rem; align-items: start; padding: 1.1rem 0; border-top: 1px solid var(--border); }
+.news li:last-child { border-bottom: 1px solid var(--border); }
+.news img { width: 48px; height: 48px; border-radius: 12px; }
+.news h3 { margin: 0 0 0.2rem; font-size: 1.08rem; }
+.news p { margin: 0; color: var(--text-2); max-width: 44rem; }
+.news time { color: var(--muted); font-size: 0.9rem; white-space: nowrap; padding-top: 0.15rem; }
+
+/* ---------- Feedback ---------- */
+.fb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.fb { display: flex; align-items: center; gap: 1.1rem; }
+.fb img { flex: none; width: 60px; height: 60px; border-radius: 15px; }
+.fb h3 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.fb p { margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-weight: 600; font-size: 0.96rem; }
+.fb-mail { margin: 1.4rem 0 0; color: var(--text-2); max-width: 46rem; }
+
+/* ---------- App cards on the home page ---------- */
+.app-cards { margin-bottom: 0.5rem; }
+a.app-card { flex-direction: row; align-items: center; gap: 1.1rem; }
+.app-card img { flex: none; width: 72px; height: 72px; border-radius: 18px; }
+.app-card h4 { margin: 0 0 0.2rem; font-size: 1.12rem; line-height: 1.2; }
+.app-card h4 span { font-weight: 500; color: var(--text-2); margin-left: 0.4em; }
+.app-card p { margin: 0 0 0.35rem; color: var(--text-2); font-size: 0.95rem; line-height: 1.5; }
+.app-card .more { font-weight: 600; font-size: 0.9rem; color: var(--accent); }
+
+@media (max-width: 860px) {
+  .app-points { grid-template-columns: 1fr; }
+  .app-where { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .app-id { gap: 0.95rem; }
+  .app-actions, .app-actions .btn { width: 100%; }
+  .app-actions .btn { justify-content: center; }
+  .news li { grid-template-columns: 48px 1fr; }
+  .news time { grid-column: 2; grid-row: 1; padding: 0; }
+  .news li > div { grid-column: 2; }
+  .news img { grid-row: 1 / span 2; }
+  .fb-grid { grid-template-columns: 1fr; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .app-dock a:hover img { transform: translateY(-4px); }
+}
+@media print {
+  .app-stage { background: none !important; color: #000; border: 1px solid #c8d0db; }
+  .app-id h2 span, .app-id p, .app-stage .btn { color: #000 !important; }
+  .app, .news li, .fb { break-inside: avoid; }
+}

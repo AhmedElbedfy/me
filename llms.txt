@@ -7,6 +7,7 @@ Ahmed works on network security for a large multi-branch retail network across t
 ## Main pages
 
 - [Home](https://ahmedelbedfy.github.io/me/): about, experience, core competencies, projects, certifications and contact
+- [Apps](https://ahmedelbedfy.github.io/me/pages/apps.html): the free, open-source apps he builds, with downloads, guides, news and feedback links
 - [CV (PDF)](https://ahmedelbedfy.github.io/me/Ahmed_Khaled_Network_Security_Engineer_CV.pdf): one-file résumé, December 2026
 - [Security notes blog](https://ahmedelbedfy.github.io/me/pages/blog.html): all posts
 
@@ -16,6 +17,11 @@ Ahmed works on network security for a large multi-branch retail network across t
 - [Upgrading the hub firewall cluster safely](https://ahmedelbedfy.github.io/me/pages/case-ha-upgrade.html): a multi-step firmware upgrade of the head-office HA pair, each step checked and reversible
 - [Moving staff Wi-Fi to WPA3 Enterprise](https://ahmedelbedfy.github.io/me/pages/case-wpa3-migration.html): from one shared WPA2 password to per-person sign-in
 - [Keeping guests and branch devices off the internal network](https://ahmedelbedfy.github.io/me/pages/case-branch-wifi-segmentation.html): separate networks for staff, guests and devices
+
+## Apps
+
+- [Fanar](https://ahmedelbedfy.github.io/fanar/): a light network monitor for Windows, Linux and Docker, with a map you draw ([source](https://github.com/AhmedElbedfy/fanar))
+- [Dabbasa](https://ahmedelbedfy.github.io/dabbasa/): turns photos into one PDF in the browser, with no upload ([source](https://github.com/AhmedElbedfy/dabbasa))
 
 ## Security notes
 

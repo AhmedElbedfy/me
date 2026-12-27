@@ -16,6 +16,7 @@
 | Page | What it shows | Link |
 |---|---|---|
 | Home | About, experience, core competencies, projects, blog highlights, certifications, contact | [Open](https://ahmedelbedfy.github.io/me/) |
+| Apps | Fanar and Dabbasa: pictures, downloads, guides, news and feedback | [Open](https://ahmedelbedfy.github.io/me/pages/apps.html) |
 | Blog | All posts | [Open](https://ahmedelbedfy.github.io/me/pages/blog.html) |
 | Article | VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them | [Open](https://ahmedelbedfy.github.io/me/pages/sip-problem.html) |
 | CV | Downloadable PDF (Dec 2026) | [`Ahmed_Khaled_Network_Security_Engineer_CV.pdf`](Ahmed_Khaled_Network_Security_Engineer_CV.pdf) |
@@ -45,15 +46,17 @@
 me/
 ├── index.html              # Home page
 ├── pages/
+│   ├── apps.html           # Apps: Fanar and Dabbasa
 │   ├── blog.html           # Blog index
 │   └── sip-problem.html    # FortiGate VoIP over IPsec troubleshooting article
 ├── assets/
 │   ├── css/style.css       # All styles (theme colours live in :root)
 │   ├── css/case-studies.css # Case study cards and write-ups
+│   ├── css/apps.css        # Apps page and the app cards on the home page
 │   ├── css/article.css     # Figures, tables and callouts for the VoIP article
 │   ├── js/main.js          # Theme, menu, terminal, hover spotlight, copy buttons
 │   ├── fonts/              # Self-hosted subset fonts (Inter, JetBrains Mono, Poppins)
-│   └── img/                # favicon.svg (teal shield), home-screen PNG icons, og-image.png share card
+│   └── img/                # favicon.svg (teal shield), home-screen PNG icons, og-image.png share card, apps/ (app icons, screenshots and share card)
 ├── 404.html                # "Dropped by the firewall" page for broken links
 ├── sitemap.xml             # Page list for search engines
 ├── site.webmanifest        # Name, colours and icons for "Add to home screen"
@@ -70,6 +73,24 @@ me/
 4. Add its address to `sitemap.xml`, and update the `BlogPosting` structured data in the new page's `<head>`.
 
 Code blocks are plain `<pre><code>…</code></pre>`; the Copy button is added automatically.
+
+## Add or update an app
+
+Everything is in `pages/apps.html`. The download buttons open each app's Releases page, so they never go out of date.
+
+**A new version of an app:**
+
+1. Change the version and date in its **Version** line, and `softwareVersion`, `dateModified` and `releaseNotes` in the structured data in the `<head>`.
+2. Add an entry at the top of **What's new** and take the oldest one off when there are more than five or six.
+3. If the app looks different, replace its pictures in `assets/img/apps/` under the same names: `NAME-light.webp` and `NAME-dark.webp` (about 1900 px wide), the same with `-1000` (1000 px wide), and `-phone` (a close crop).
+4. Update the date of the page in `sitemap.xml`.
+
+**A new app:**
+
+1. Copy one `<section class="app …">`, change its `id`, class, text, links and pictures.
+2. Add its colours to `assets/css/apps.css`, next to `.app-fanar` and `.app-dabbasa`.
+3. Add its icon to the dock at the top of the page, to **Send feedback**, and as a card under **Apps** on the home page.
+4. Add it to the structured data, `llms.txt` and the share picture (`assets/img/apps/og-apps.png`, 1200x630).
 
 ## Visitor stats
 
