@@ -16,7 +16,7 @@
 | Page | What it shows | Link |
 |---|---|---|
 | Home | About, experience, core competencies, projects, blog highlights, certifications, contact | [Open](https://ahmedelbedfy.github.io/me/) |
-| Apps | Fanar and Dabbasa: pictures, downloads, guides, news and feedback | [Open](https://ahmedelbedfy.github.io/me/pages/apps.html) |
+| Apps | Fanar, Najm and Dabbasa: pictures, downloads, guides, stars, news and feedback | [Open](https://ahmedelbedfy.github.io/me/pages/apps.html) |
 | Blog | All posts | [Open](https://ahmedelbedfy.github.io/me/pages/blog.html) |
 | Article | VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them | [Open](https://ahmedelbedfy.github.io/me/pages/sip-problem.html) |
 | CV | Downloadable PDF (Dec 2026) | [`Ahmed_Khaled_Network_Security_Engineer_CV.pdf`](Ahmed_Khaled_Network_Security_Engineer_CV.pdf) |
@@ -46,7 +46,7 @@
 me/
 ├── index.html              # Home page
 ├── pages/
-│   ├── apps.html           # Apps: Fanar and Dabbasa
+│   ├── apps.html           # Apps: Fanar, Najm and Dabbasa
 │   ├── blog.html           # Blog index
 │   └── sip-problem.html    # FortiGate VoIP over IPsec troubleshooting article
 ├── assets/
@@ -88,9 +88,10 @@ Everything is in `pages/apps.html`. The download buttons open each app's Release
 **A new app:**
 
 1. Copy one `<section class="app …">`, change its `id`, class, text, links and pictures.
-2. Add its colours to `assets/css/apps.css`, next to `.app-fanar` and `.app-dabbasa`.
+2. Add its colours to `assets/css/apps.css`, next to `.app-fanar`, `.app-dabbasa` and `.app-najm`.
 3. Add its icon to the dock at the top of the page, to **Send feedback**, and as a card under **Apps** on the home page.
-4. Add it to the structured data, `llms.txt` and the share picture (`assets/img/apps/og-apps.png`, 1200x630).
+4. Point its **Star it on GitHub** button at its repository.
+5. Add it to the structured data, `llms.txt` and the share picture (`assets/img/apps/og-apps.png`, 1200x630).
 
 ## Visitor stats
 

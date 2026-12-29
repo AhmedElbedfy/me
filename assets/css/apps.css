@@ -1,6 +1,6 @@
 /* Apps page (pages/apps.html) and the two app cards on the home page.
    Each app brings its own colours to its stage. To add an app: copy one .app section
-   in pages/apps.html, then add its colours below next to .app-fanar and .app-dabbasa. */
+   in pages/apps.html, then add its colours below next to .app-fanar, .app-dabbasa and .app-najm. */
 
 /* Pictures come in pairs; only the one that matches the theme is shown (and downloaded). */
 .on-light { display: none; }
@@ -51,6 +51,12 @@
   background: linear-gradient(#f4f6fa, #aeb6c8); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45); transform: rotate(-45deg);
 }
 
+/* Najm: its own Plain look, black or white. The gold stays in the icon only */
+.app-najm { --stage: #121212; --stage-ink: #f1f1f1; --stage-soft: #a8a8a8; --stage-btn: #f1f1f1; --stage-btn-ink: #000000; --edge: #3a3a3a; }
+[data-theme="light"] .app-najm { --stage: #e6e6e6; --stage-ink: #141414; --stage-soft: #505050; --stage-btn: #141414; --stage-btn-ink: #ffffff; --edge: #cfcfcf; }
+.app-najm .app-stage { border: 1px solid var(--edge); }
+.app-najm .app-shot img { border: 1px solid var(--edge); border-bottom: 0; }
+
 /* Under the picture: what it does, then the facts */
 .app-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 2rem; list-style: none; margin: 2rem 0 0; padding: 0; }
 .app-points li { display: grid; grid-template-columns: 40px 1fr; gap: 0 0.9rem; }
@@ -66,6 +72,10 @@
 .app-where a:hover { border-color: var(--accent); text-decoration: none; }
 .app-where svg { flex: none; width: 24px; height: 24px; color: var(--accent); }
 .app-where small { display: block; font-weight: 400; font-size: 0.86rem; color: var(--text-2); }
+.app-lead { margin: 1.9rem 0 0; max-width: 46rem; font-size: clamp(1.15rem, 2vw, 1.35rem); font-weight: 600; line-height: 1.45; }
+.app-star { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.9rem 1.5rem; margin: 1.6rem 0 0; padding: 1.1rem 1.25rem; border-radius: var(--radius-sm); background: var(--accent-soft); }
+.app-star p { margin: 0; flex: 1 1 20rem; color: var(--text); }
+.app-star svg { fill: #f5b83d; stroke: #b07a10; }
 .app-note { margin: 1.1rem 0 0; font-size: 0.92rem; color: var(--text-2); max-width: 46rem; }
 
 /* Links inside running text are underlined, so colour isn't the only sign */
@@ -81,7 +91,7 @@
 .news time { color: var(--muted); font-size: 0.9rem; white-space: nowrap; padding-top: 0.15rem; }
 
 /* ---------- Feedback ---------- */
-.fb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.fb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .fb { display: flex; align-items: center; gap: 1.1rem; }
 .fb img { flex: none; width: 60px; height: 60px; border-radius: 15px; }
 .fb h3 { margin: 0 0 0.3rem; font-size: 1.1rem; }
@@ -89,7 +99,7 @@
 .fb-mail { margin: 1.4rem 0 0; color: var(--text-2); max-width: 46rem; }
 
 /* ---------- App cards on the home page ---------- */
-.app-cards { margin-bottom: 0.5rem; }
+.app-cards { grid-template-columns: repeat(3, 1fr); margin-bottom: 0.5rem; }
 a.app-card { flex-direction: row; align-items: center; gap: 1.1rem; }
 .app-card img { flex: none; width: 72px; height: 72px; border-radius: 18px; }
 .app-card h4 { margin: 0 0 0.2rem; font-size: 1.12rem; line-height: 1.2; }
@@ -99,17 +109,16 @@ a.app-card { flex-direction: row; align-items: center; gap: 1.1rem; }
 
 @media (max-width: 860px) {
   .app-points { grid-template-columns: 1fr; }
-  .app-where { grid-template-columns: 1fr; }
+  .app-where, .fb-grid, .app-cards { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .app-id { gap: 0.95rem; }
-  .app-actions, .app-actions .btn { width: 100%; }
-  .app-actions .btn { justify-content: center; }
+  .app-actions, .app-actions .btn, .app-star .btn { width: 100%; }
+  .app-actions .btn, .app-star .btn { justify-content: center; }
   .news li { grid-template-columns: 48px 1fr; }
   .news time { grid-column: 2; grid-row: 1; padding: 0; }
   .news li > div { grid-column: 2; }
   .news img { grid-row: 1 / span 2; }
-  .fb-grid { grid-template-columns: 1fr; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .app-dock a:hover img { transform: translateY(-4px); }
