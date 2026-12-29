@@ -21,7 +21,7 @@ Ahmed works on network security for a large multi-branch retail network across t
 ## Apps
 
 - [Fanar](https://ahmedelbedfy.github.io/fanar/): a light network monitor for Windows, Linux and Docker, with a map you draw ([source](https://github.com/AhmedElbedfy/fanar))
-- [Najm](https://github.com/AhmedElbedfy/najm-md): an offline Markdown viewer and editor for Windows, with a password lock for files
+- [Najm](https://ahmedelbedfy.github.io/najm-md/): an offline Markdown viewer and editor for Windows, with a password lock for files ([source](https://github.com/AhmedElbedfy/najm-md))
 - [Dabbasa](https://ahmedelbedfy.github.io/dabbasa/): turns photos into one PDF in the browser, with no upload ([source](https://github.com/AhmedElbedfy/dabbasa))
 
 ## Security notes
