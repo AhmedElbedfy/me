@@ -1,4 +1,4 @@
-/* Article extras (figures, tables, callouts, RTL), used by pages/sip-problem.html.
+/* Article extras (figures, tables, callouts, RTL), used by the articles in pages/.
    Kept in a file instead of an inline <style> so the Content-Security-Policy can stay style-src 'self'. */
 .fig{margin:1.8rem 0}.fig svg{width:100%;height:auto;display:block}.fig figcaption{color:var(--text-2);font-size:.95rem;text-align:center;margin-top:.8rem}
 @media (max-width:600px){.fig{overflow-x:auto}.fig svg{min-width:600px}}
@@ -6,3 +6,13 @@
 .callout ul{margin:.6rem 0 0}.callout li strong{color:var(--text)}
 [dir=rtl] .prose ul:not([dir]),[dir=rtl] .prose ol{padding-left:0;padding-right:1.3rem}
 [dir=rtl] article,[dir=rtl] h1{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.9}
+.tbl.wide table{min-width:660px}.tbl.wide tbody th{width:8.5rem}.tbl td,.tbl th{vertical-align:top}.tbl code,.nb{white-space:nowrap}
+.article-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}.lang-link{font-weight:600;font-size:.92rem}
+[dir=rtl] .skip-link{left:auto;right:-9999px}[dir=rtl] .skip-link:focus{right:.5rem}
+.prose p a{text-decoration:underline;text-underline-offset:.2em}
+[data-theme=light] .callout strong{color:#92400e}
+[dir=rtl] body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif}
+[dir=rtl] .article-hero .meta{font-family:inherit}
+[dir=rtl] .prose code{direction:ltr;unicode-bidi:isolate;display:inline-block}
+[dir=rtl] .to-top{right:auto;left:1.25rem}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0;line-height:1.5}

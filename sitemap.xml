@@ -12,8 +12,18 @@
   </url>
   <url>
     <loc>https://ahmedelbedfy.github.io/me/pages/blog.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ahmedelbedfy.github.io/me/pages/switch-management.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedelbedfy.github.io/me/pages/switch-management-ar.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ahmedelbedfy.github.io/me/pages/sip-problem.html</loc>

@@ -26,6 +26,7 @@ Ahmed works on network security for a large multi-branch retail network across t
 
 ## Security notes
 
+- [Which switch management platform suits a small business?](https://ahmedelbedfy.github.io/me/pages/switch-management.html): hands-on comparison of Omada, Cisco Business Dashboard and Instant On, with a pick for each case ([Arabic](https://ahmedelbedfy.github.io/me/pages/switch-management-ar.html))
 - [VoIP over a FortiGate VPN: two problems and how we fixed them](https://ahmedelbedfy.github.io/me/pages/sip-problem.html): no audio, then one-way audio, with the fixes step by step
 
 ## Elsewhere

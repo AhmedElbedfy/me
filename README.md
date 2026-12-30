@@ -18,6 +18,7 @@
 | Home | About, experience, core competencies, projects, blog highlights, certifications, contact | [Open](https://ahmedelbedfy.github.io/me/) |
 | Apps | Fanar, Najm and Dabbasa: pictures, downloads, guides, stars, news and feedback | [Open](https://ahmedelbedfy.github.io/me/pages/apps.html) |
 | Blog | All posts | [Open](https://ahmedelbedfy.github.io/me/pages/blog.html) |
+| Article | Switch Management Is Not Only CLI: Which Platform Suits a Small Business? | [English](https://ahmedelbedfy.github.io/me/pages/switch-management.html) · [Arabic](https://ahmedelbedfy.github.io/me/pages/switch-management-ar.html) |
 | Article | VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them | [Open](https://ahmedelbedfy.github.io/me/pages/sip-problem.html) |
 | CV | Downloadable PDF (Dec 2026) | [`Ahmed_Khaled_Network_Security_Engineer_CV.pdf`](Ahmed_Khaled_Network_Security_Engineer_CV.pdf) |
 
@@ -48,6 +49,7 @@ me/
 ├── pages/
 │   ├── apps.html           # Apps: Fanar, Najm and Dabbasa
 │   ├── blog.html           # Blog index
+│   ├── switch-management.html, switch-management-ar.html   # Switch management comparison, English and Arabic
 │   └── sip-problem.html    # FortiGate VoIP over IPsec troubleshooting article
 ├── assets/
 │   ├── css/style.css       # All styles (theme colours live in :root)
