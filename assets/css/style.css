@@ -366,6 +366,15 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); border-color:
 .post-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
 .post-card p { color: var(--text-2); margin: 0 0 1rem; flex: 1; }
 .post-card .more { font-weight: 600; color: var(--accent); }
+/* One card for an article in two languages: the title opens the English page, the buttons pick a language. */
+article.post-card { display: flex; flex-direction: column; }
+article.post-card:hover { border-color: var(--accent); }
+.post-card h3 a { color: inherit; }
+.post-card h3 a:hover { text-decoration: none; }
+.post-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.card-langs { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0.6rem; align-self: flex-start; }
+.card-langs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); font-weight: 600; }
+.card-langs a:hover { border-color: var(--accent); text-decoration: none; }
 
 /* Education */
 .edu-list { display: grid; gap: 0.75rem; }
