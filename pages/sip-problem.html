@@ -5,31 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ce5GL2KUFDx95lmtJQeoCjNP7xdCFlUKD2k94VHCb4g=' https://gc.zgo.at https://athar.elbedfy.workers.dev; connect-src 'self' https://ahmedelbedfy.goatcounter.com https://athar.elbedfy.workers.dev; img-src 'self' data: https://ahmedelbedfy.goatcounter.com; style-src 'self'; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them | Ahmed Khaled Elbedfy</title>
-  <meta name="description" content="Setting up VoIP behind a FortiGate? First we had no sound, then sound in one direction. Here are the two fixes, step by step.">
+  <title>FortiGate VoIP over IPsec VPN: Fix No Audio and One-Way Audio | Ahmed Khaled</title>
+  <meta name="description" content="VoIP calls over a FortiGate IPsec VPN with no audio, or one-way audio? How we fixed both: SIP ALG off, then a codec change. Commands and rollback included.">
   <meta name="author" content="Ahmed Khaled Elbedfy">
   <meta name="theme-color" content="#070d18">
   <meta name="color-scheme" content="dark light">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ahmedelbedfy.github.io/me/pages/sip-problem.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them">
-  <meta property="og:description" content="Setting up VoIP behind a FortiGate? First we had no sound, then sound in one direction. Here are the two fixes, step by step.">
+  <meta property="og:title" content="VoIP over a FortiGate VPN: No Audio, Then One-Way Audio, and How We Fixed Both">
+  <meta property="og:description" content="VoIP calls over a FortiGate IPsec VPN with no audio, or one-way audio? How we fixed both: SIP ALG off, then a codec change. Commands and rollback included.">
   <meta property="og:url" content="https://ahmedelbedfy.github.io/me/pages/sip-problem.html">
-  <meta property="og:image" content="https://ahmedelbedfy.github.io/me/assets/img/og-image.png">
+  <meta property="og:image" content="https://ahmedelbedfy.github.io/me/assets/img/blog/og-voip-fortigate.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ahmed Khaled, Network Security Engineer, with the teal shield logo">
+  <meta property="og:image:alt" content="VoIP over a FortiGate VPN: no audio and one-way audio, and the fix for each">
   <meta property="og:site_name" content="Ahmed Khaled · Network Security">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them">
-  <meta name="twitter:description" content="Setting up VoIP behind a FortiGate? First we had no sound, then sound in one direction. Here are the two fixes, step by step.">
-  <meta name="twitter:image" content="https://ahmedelbedfy.github.io/me/assets/img/og-image.png">
-  <meta name="twitter:image:alt" content="Ahmed Khaled, Network Security Engineer, with the teal shield logo">
+  <meta name="twitter:title" content="VoIP over a FortiGate VPN: No Audio, Then One-Way Audio, and How We Fixed Both">
+  <meta name="twitter:description" content="VoIP calls over a FortiGate IPsec VPN with no audio, or one-way audio? How we fixed both: SIP ALG off, then a codec change. Commands and rollback included.">
+  <meta name="twitter:image" content="https://ahmedelbedfy.github.io/me/assets/img/blog/og-voip-fortigate.png">
+  <meta name="twitter:image:alt" content="VoIP over a FortiGate VPN: no audio and one-way audio, and the fix for each">
   <meta property="article:published_time" content="2025-04-02">
+  <meta property="article:modified_time" content="2026-12-30">
   <meta property="article:author" content="Ahmed Khaled Elbedfy">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://ahmedelbedfy.github.io/me/pages/sip-problem.html#post","mainEntityOfPage":"https://ahmedelbedfy.github.io/me/pages/sip-problem.html","url":"https://ahmedelbedfy.github.io/me/pages/sip-problem.html","headline":"VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them","description":"Setting up VoIP behind a FortiGate? First we had no sound, then sound in one direction. Here are the two fixes, step by step.","datePublished":"2025-04-02","inLanguage":"en","image":"https://ahmedelbedfy.github.io/me/assets/img/og-image.png","author":{"@type":"Person","@id":"https://ahmedelbedfy.github.io/me/#person","name":"Ahmed Khaled Elbedfy","url":"https://ahmedelbedfy.github.io/me/"},"publisher":{"@type":"Person","@id":"https://ahmedelbedfy.github.io/me/#person","name":"Ahmed Khaled Elbedfy","url":"https://ahmedelbedfy.github.io/me/"},"keywords":["FortiGate","VoIP","SIP ALG","IPsec","codec","Wireshark"],"isPartOf":{"@id":"https://ahmedelbedfy.github.io/me/pages/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ahmedelbedfy.github.io/me/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://ahmedelbedfy.github.io/me/pages/blog.html"},{"@type":"ListItem","position":3,"name":"VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them","item":"https://ahmedelbedfy.github.io/me/pages/sip-problem.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://ahmedelbedfy.github.io/me/pages/sip-problem.html#post","mainEntityOfPage":"https://ahmedelbedfy.github.io/me/pages/sip-problem.html","url":"https://ahmedelbedfy.github.io/me/pages/sip-problem.html","headline":"VoIP over a FortiGate VPN: No Audio, Then One-Way Audio, and How We Fixed Both","description":"VoIP calls over a FortiGate IPsec VPN with no audio, or one-way audio? How we fixed both: SIP ALG off, then a codec change. Commands and rollback included.","datePublished":"2025-04-02","dateModified":"2026-12-30","inLanguage":"en","image":"https://ahmedelbedfy.github.io/me/assets/img/blog/og-voip-fortigate.png","author":{"@type":"Person","@id":"https://ahmedelbedfy.github.io/me/#person","name":"Ahmed Khaled Elbedfy","url":"https://ahmedelbedfy.github.io/me/"},"publisher":{"@type":"Person","@id":"https://ahmedelbedfy.github.io/me/#person","name":"Ahmed Khaled Elbedfy","url":"https://ahmedelbedfy.github.io/me/"},"keywords":["FortiGate","VoIP","no audio","one-way audio","SIP ALG","IPsec","MTU","fragmentation","codec","Wireshark"],"isPartOf":{"@id":"https://ahmedelbedfy.github.io/me/pages/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ahmedelbedfy.github.io/me/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://ahmedelbedfy.github.io/me/pages/blog.html"},{"@type":"ListItem","position":3,"name":"VoIP over a FortiGate VPN: No Audio, Then One-Way Audio, and How We Fixed Both","item":"https://ahmedelbedfy.github.io/me/pages/sip-problem.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=2">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
@@ -37,7 +38,7 @@
   <link rel="preload" href="../assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css?v=15">
   <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)t="light";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/css/article.css?v=1">
+  <link rel="stylesheet" href="../assets/css/article.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -74,13 +75,13 @@
         <a class="back" href="blog.html">← All posts</a>
       </div>
       <header class="article-hero">
-        <h1>VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them</h1>
+        <h1>VoIP over a FortiGate VPN: No Audio, Then One-Way Audio, and How We Fixed Both</h1>
         <div class="meta"><time datetime="2025-04-02">April 2, 2025</time><span>Updated December 2026</span><span>FortiGate · VoIP · IPsec</span><span>5 min read</span></div>
       </header>
       <article class="prose">
 <p><strong>Setting up VoIP behind a FortiGate? Let me tell you about two problems I had.</strong></p>
 <p>We connected VoIP phones between two sites through a FortiGate VPN (IPsec tunnel). The calls did not work at all: no ringing, no sound. We fixed it in two steps, and each step solved one part:</p>
-<div class="tbl"><table><thead><tr><th>Step</th><th>Sound</th></tr></thead><tbody><tr><td>At the start</td><td>Nothing: no ringing, no sound</td></tr><tr><td>After fix 1: turn off SIP ALG</td><td>One direction only</td></tr><tr><td>After fix 2: change the codec</td><td>Both directions</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Step</th><th>Sound</th></tr></thead><tbody><tr><td>At the start</td><td>Nothing: no ringing, no sound</td></tr><tr><td>After fix 1: turn off SIP ALG</td><td>One direction only (one-way audio)</td></tr><tr><td>After fix 2: change the codec</td><td>Both directions</td></tr></tbody></table></div>
 <figure class="fig"><svg viewBox="0 0 720 225" role="img" aria-label="A phone and a PBX connected through two FortiGates and an IPsec tunnel. Problem one is the SIP settings on the FortiGate. Problem two is packet fragmentation in the tunnel.">
 <g font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
 <g fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"><rect x="10" y="80" width="100" height="56" rx="10"/><rect x="160" y="80" width="120" height="56" rx="10"/><rect x="440" y="80" width="120" height="56" rx="10"/><rect x="610" y="80" width="100" height="56" rx="10"/></g>
@@ -92,7 +93,7 @@
 <g fill="var(--text-2)" font-weight="400" font-size="13"><text x="220" y="43">no sound</text><text x="360" y="212">sound in one direction</text></g>
 </g></svg><figcaption><strong>PBX:</strong> the phone server. It connects the calls between the phones, like the telephone operator in a company.</figcaption></figure>
 
-<h2>Problem 1: no ringing, no sound, nothing</h2>
+<h2>Problem 1: no ringing, no audio, nothing</h2>
 <p>We set everything up as in the picture above. Then we made a test call. Nothing happened: no ringing, no sound.</p>
 <p>Before touching anything, we saved a backup of the FortiGate configuration, so we could roll back if something went wrong.</p>
 
@@ -178,7 +179,7 @@ end</code></pre>
 
 
 
-<h2>Problem 2: sound in one direction</h2>
+<h2>Problem 2: one-way audio (sound in one direction)</h2>
 <p>We captured the traffic on the FortiGate, then opened the file in Wireshark and analyzed it. Some packets were normal, but others were cut into pieces. This is called <strong>fragmentation</strong>. It happens when a packet is too big for the link.</p>
 <p>The biggest packet a link can carry is called the <strong>MTU</strong>. A VPN has a smaller MTU because it adds its own data. Our WAN MTU was 1500. Our VPN MTU was 1420.</p>
 <h3>Test your MTU</h3>
@@ -217,6 +218,9 @@ execute ping-options reset</code></pre>
 <li><a href="https://www.youtube.com/watch?v=pu0Oqpsuxw8" target="_blank" rel="noopener noreferrer">Tim Beard (YouTube): Disabling SIP ALG on FortiGate 6.2.2 and above</a></li>
 <li><a href="https://www.youtube.com/watch?v=rYJuMFn6iTk" target="_blank" rel="noopener noreferrer">Fortinet Guru (YouTube): One Way VoIP Audio Quick Fix</a></li>
 </ul>
+<h2>Read next</h2>
+<p><a href="case-vpn-failover.html">Moving branch VPN failover into the firewall</a>: another FortiGate IPsec case from my work</p>
+<p><a href="switch-management.html">Which switch management platform suits a small business?</a> Omada, Cisco Business Dashboard and Instant On compared</p>
 </article>
       <nav class="article-foot" aria-label="More posts">
         <a href="blog.html">← All posts</a>

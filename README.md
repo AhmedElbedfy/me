@@ -19,7 +19,7 @@
 | Apps | Fanar, Najm and Dabbasa: pictures, downloads, guides, stars, news and feedback | [Open](https://ahmedelbedfy.github.io/me/pages/apps.html) |
 | Blog | All posts | [Open](https://ahmedelbedfy.github.io/me/pages/blog.html) |
 | Article | Switch Management Is Not Only CLI: Which Platform Suits a Small Business? | [English](https://ahmedelbedfy.github.io/me/pages/switch-management.html) · [Arabic](https://ahmedelbedfy.github.io/me/pages/switch-management-ar.html) |
-| Article | VoIP over a FortiGate VPN: Two Problems I Had and How We Fixed Them | [Open](https://ahmedelbedfy.github.io/me/pages/sip-problem.html) |
+| Article | VoIP over a FortiGate VPN: No Audio, Then One-Way Audio, and How We Fixed Both | [Open](https://ahmedelbedfy.github.io/me/pages/sip-problem.html) |
 | CV | Downloadable PDF (Dec 2026) | [`Ahmed_Khaled_Network_Security_Engineer_CV.pdf`](Ahmed_Khaled_Network_Security_Engineer_CV.pdf) |
 
 ## Features
@@ -61,6 +61,7 @@ me/
 │   └── img/                # favicon.svg (teal shield), home-screen PNG icons, og-image.png share card, apps/ (app icons, screenshots and share card)
 ├── 404.html                # "Dropped by the firewall" page for broken links
 ├── sitemap.xml             # Page list for search engines
+├── google3079a167fb381fac.html # Google Search Console check file; keep it, or the site loses its verification
 ├── site.webmanifest        # Name, colours and icons for "Add to home screen"
 ├── SECURITY.md             # How to report a security problem
 ├── logo.svg                # Same icon, kept at the root for the README
