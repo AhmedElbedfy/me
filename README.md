@@ -79,7 +79,7 @@ Code blocks are plain `<pre><code>…</code></pre>`; the Copy button is added au
 
 ## Add or update an app
 
-Everything is in `pages/apps.html`. The download buttons open each app's Releases page, so they never go out of date.
+Everything is in `pages/apps.html`. The download buttons open each app's Releases page, and Najm's main button opens the Microsoft Store, so they never go out of date.
 
 **A new version of an app:**
 

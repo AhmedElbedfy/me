@@ -56,6 +56,7 @@
 [data-theme="light"] .app-najm { --stage: #e6e6e6; --stage-ink: #141414; --stage-soft: #505050; --stage-btn: #141414; --stage-btn-ink: #ffffff; --edge: #cfcfcf; }
 .app-najm .app-stage { border: 1px solid var(--edge); }
 .app-najm .app-shot img { border: 1px solid var(--edge); border-bottom: 0; }
+@media (min-width: 861px) { .app-najm .app-where { grid-template-columns: repeat(2, 1fr); } }
 
 /* Under the picture: what it does, then the facts */
 .app-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 2rem; list-style: none; margin: 2rem 0 0; padding: 0; }
