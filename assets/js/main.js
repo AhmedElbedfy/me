@@ -37,6 +37,66 @@
     else if (lightQuery.addListener) lightQuery.addListener(followDevice);
   }
 
+  // ---- Shield logo: the A lifts it on hover or keyboard focus, and puts it back after ----
+  (function () {
+    var brand = document.querySelector(".brand");
+    var shield = brand && brand.querySelector(".brand-shield");
+    var letter = brand && brand.querySelector(".brand-a");
+    if (!shield || !letter || !shield.animate || !shield.getAnimations) return;
+    var held = false, dot = null, timer = 0;
+
+    // Each move starts from where the part is now, so a change of mind halfway never jumps.
+    function move(el, frames, ms) {
+      var now = getComputedStyle(el).transform;
+      el.getAnimations().forEach(function (x) { x.cancel(); });
+      el.animate([{ offset: 0, transform: now === "none" ? "translate(0,0) rotate(0deg)" : now, easing: "ease-in-out" }].concat(
+        frames.map(function (f) { return { offset: f[0], transform: f[1], easing: "ease-in-out" }; })), { duration: ms, fill: "forwards" });
+    }
+    function em() { return parseFloat(getComputedStyle(brand).fontSize); }
+    function at(x, y, r) { return "translate(" + x + "px," + y + "px) rotate(" + r + "deg)"; }
+    // From the shield's place to the middle of the A (the shield's drawing ends at 96.9% of its box).
+    function reach() { return letter.offsetLeft + letter.offsetWidth / 2 - shield.offsetLeft - shield.offsetWidth * 0.969; }
+
+    function lift() {
+      if (held || mq("(prefers-reduced-motion: reduce)").matches) return;
+      held = true;
+      clearTimeout(timer);
+      brand.classList.add("hold");
+      var x = reach(), e = em();
+      move(shield, [[0.2, at(x * 0.7, 0.28 * e, -26)], [0.45, at(x, -0.08 * e, 3)], [0.55, at(x, 0, 0)], [0.68, at(x, 0, 0)],
+        [0.74, at(x + 0.12 * e, 0, 5)], [1, at(x, 0, 0)]], 1900);
+      move(letter, [[0.24, "rotate(-13deg)"], [0.45, "rotate(2deg)"], [0.55, "rotate(-5deg)"], [0.68, "rotate(-5deg)"],
+        [0.74, "rotate(3deg)"], [1, "rotate(-5deg)"]], 1900);
+      if (dot) dot.cancel();
+      try {
+        dot = brand.animate([
+          { offset: 0, opacity: 0, transform: "none" },
+          { offset: 0.52, opacity: 0, transform: "none" },
+          { offset: 0.55, opacity: 1, transform: "none" },
+          { offset: 0.69, opacity: 1, transform: "translate(" + (x + 0.08 * e) + "px,0)" },
+          { offset: 0.9, opacity: 0, transform: "translate(" + -0.1 * e + "px," + -0.8 * e + "px)" },
+          { offset: 1, opacity: 0, transform: "none" }
+        ], { duration: 1900, pseudoElement: "::before" });
+      } catch (err) { dot = null; }
+    }
+    function drop() {
+      if (!held) return;
+      held = false;
+      var x = reach(), e = em();
+      if (dot) dot.cancel();
+      move(shield, [[0.45, at(x * 0.55, 0.24 * e, -18)], [0.8, at(-0.05 * e, -0.04 * e, 4)], [1, at(0, 0, 0)]], 950);
+      move(letter, [[0.42, "rotate(-11deg)"], [0.8, "rotate(2deg)"], [1, "rotate(0deg)"]], 950);
+      timer = setTimeout(function () { brand.classList.remove("hold"); }, 380);
+    }
+    function keyboardFocus() { try { return brand.matches(":focus-visible"); } catch (err) { return false; } }
+
+    brand.addEventListener("mouseenter", lift);
+    brand.addEventListener("mouseleave", function () { if (!keyboardFocus()) drop(); });
+    brand.addEventListener("focus", function () { if (keyboardFocus()) lift(); });
+    brand.addEventListener("blur", function () { if (!brand.matches(":hover")) drop(); });
+    window.addEventListener("pageshow", function (ev) { if (ev.persisted && !brand.matches(":hover") && !keyboardFocus()) drop(); });
+  })();
+
   function scrollToId(id) {
     var el = document.getElementById(id);
     if (!el) return false;

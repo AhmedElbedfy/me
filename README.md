@@ -28,7 +28,8 @@
 - **Follows the device theme** (light or dark) until a visitor picks one with the toggle, then remembers that choice.
 - **Responsive** layout with a mobile menu, built for phones first.
 - **Readable articles** with styled code blocks and a one-click Copy button on every CLI snippet.
-- **The shield logo** in the header: point at the name and the A lifts the shield, holds it, and a red dot bounces off. It stays still for visitors who turn animations off.
+- **The shield logo** in the header floats gently. Point at the name and the A lifts the shield, holds it while a red dot bounces off, and puts it back when you leave. It stays still for visitors who turn animations off.
+- **Soft fade between pages** (the browser's own view transitions, in CSS). Browsers without it open pages as usual.
 - **Typing terminal** in the hero and **fade-in on scroll** for sections and cards (both switched off when the visitor's device asks for reduced motion).
 - **Share preview image** (`assets/img/og-image.png`, 1200x630) so links on LinkedIn, WhatsApp and X show a card.
 - **Interactive terminal** on the home page: visitors can type commands (`help`, `whoami`, `skills`, `certs`, `ping`, `contact`, `cd projects` and more) or tap the quick buttons on a phone.

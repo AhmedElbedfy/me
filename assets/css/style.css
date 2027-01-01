@@ -142,46 +142,31 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; letter-spacing: -0.01em; }
   letter-spacing: 0;
 }
 .brand:hover { text-decoration: none; }
-/* Shield logo: still until someone points at the name. Then the A lifts it, holds it over its left half, and a red dot bounces off it. */
-.logo-icon { position: relative; z-index: 1; flex: none; overflow: visible; color: var(--brand); transition: transform 0.45s ease; }
-.logo-solid { fill: var(--bg); stroke: var(--bg); stroke-width: 50; opacity: 0; transition: opacity 0.15s; } /* hides the half of the A behind the shield */
+/* Shield logo: floats gently at rest. Point at the name and the A lifts it, holds it, and a red dot bounces off;
+   leave and the A puts it back. main.js runs those moves on .brand-shield and .brand-a, so they never fight the float. */
+.brand-shield { position: relative; z-index: 1; flex: none; }
+.logo-icon { overflow: visible; color: var(--brand); animation: shield-float 3.6s ease-in-out infinite; }
+.logo-solid { fill: var(--bg); stroke: var(--bg); stroke-width: 50; opacity: 0; transition: opacity 0.25s ease; } /* hides the half of the A behind the shield */
+.brand.hold .logo-solid { opacity: 1; }
 .brand-first { white-space: nowrap; }
-.brand-a { display: inline-block; transform-origin: 50% 90%; transition: transform 0.35s ease; }
+.brand-a { display: inline-block; transform-origin: 50% 90%; }
 .brand::before {
   content: ""; position: absolute; left: -0.3em; top: 50%; width: 0.2em; height: 0.2em; margin-top: -0.1em;
   border-radius: 50%; background: var(--hit); opacity: 0; pointer-events: none;
 }
+@keyframes shield-float {
+  0%, 100% { transform: translateY(0.03em) rotate(-2deg); }
+  50% { transform: translateY(-0.07em) rotate(3deg); }
+}
+
+/* Soft fade between this site's own pages, with the header kept in place. Browsers without it just open the page as usual. */
 @media (prefers-reduced-motion: no-preference) {
-  /* --hold: from the shield's place to the middle of the A = the gap + half the A (0.716em wide in Poppins) + the shield's empty right edge */
-  .brand { --hold: calc(1.1rem + 0.358em + 0.8px); }
-  .brand:is(:hover, :focus-visible) .logo-solid { opacity: 1; }
-  .brand:is(:hover, :focus-visible) .logo-icon { transform: translateX(var(--hold)); transition: none; animation: shield-lift 1.8s ease both; }
-  .brand:is(:hover, :focus-visible) .brand-a { transform: rotate(-5deg); transition: none; animation: a-lean 1.8s ease both; }
-  .brand:is(:hover, :focus-visible)::before { animation: shield-hit 1.8s linear both; }
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
 }
-@keyframes shield-lift {
-  0% { transform: none; }
-  18% { transform: translate(calc(var(--hold) * 0.7), 0.3em) rotate(-28deg); }
-  29% { transform: translate(var(--hold), 0.25em) rotate(-16deg); }
-  42% { transform: translate(var(--hold), -0.1em) rotate(4deg); }
-  50%, 66% { transform: translateX(var(--hold)); }
-  71% { transform: translateX(calc(var(--hold) + 0.13em)) rotate(5deg); }
-  84%, 100% { transform: translateX(var(--hold)); }
-}
-@keyframes a-lean {
-  0% { transform: none; }
-  27% { transform: rotate(-13deg); }
-  42% { transform: rotate(3deg); }
-  50%, 66% { transform: rotate(-5deg); }
-  71% { transform: rotate(3deg); }
-  84%, 100% { transform: rotate(-5deg); }
-}
-@keyframes shield-hit {
-  0%, 50% { opacity: 0; transform: none; }
-  53% { opacity: 1; transform: none; }
-  67% { opacity: 1; transform: translateX(calc(var(--hold) + 0.08em)); }
-  86%, 100% { opacity: 0; transform: translate(-0.1em, -0.8em); }
-}
+::view-transition { pointer-events: none; } /* links work during the fade */
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.25s; }
+::view-transition-image-pair(site-header) { background: var(--bg); }
 
 .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
 .nav-links a {
