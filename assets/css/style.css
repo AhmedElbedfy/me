@@ -19,6 +19,7 @@
   --muted: #7d8ca4;
   --accent: #2dd4bf;
   --brand: #64ffda;
+  --hit: #f87171;
   --accent-2: #38bdf8;
   --accent-soft: rgba(45, 212, 191, 0.12);
   --warn: #fbbf24;
@@ -44,6 +45,7 @@
   --muted: #5b6b82;
   --accent: #0f766e;
   --brand: #0f766e;
+  --hit: #dc2626;
   --accent-2: #0369a1;
   --accent-soft: rgba(15, 118, 110, 0.1);
   --warn: #b45309;
@@ -128,6 +130,8 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; letter-spacing: -0.01em; }
   gap: 1rem;
 }
 .brand {
+  position: relative;
+  direction: ltr; /* the shield stays beside the A on the Arabic page too */
   display: inline-flex;
   align-items: center;
   gap: 1.1rem;
@@ -138,11 +142,45 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; letter-spacing: -0.01em; }
   letter-spacing: 0;
 }
 .brand:hover { text-decoration: none; }
-/* Shield logo and its animation, brought back from the original site */
-.logo-icon { flex: none; color: var(--brand); animation: shieldAnimation 2s ease-in-out infinite; }
-@keyframes shieldAnimation {
-  0%, 100% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
-  50% { transform: translateX(10px) rotate(15deg) scale(1.2); opacity: 0.7; }
+/* Shield logo: still until someone points at the name. Then the A lifts it, holds it over its left half, and a red dot bounces off it. */
+.logo-icon { position: relative; z-index: 1; flex: none; overflow: visible; color: var(--brand); transition: transform 0.45s ease; }
+.logo-solid { fill: var(--bg); stroke: var(--bg); stroke-width: 50; opacity: 0; transition: opacity 0.15s; } /* hides the half of the A behind the shield */
+.brand-first { white-space: nowrap; }
+.brand-a { display: inline-block; transform-origin: 50% 90%; transition: transform 0.35s ease; }
+.brand::before {
+  content: ""; position: absolute; left: -0.3em; top: 50%; width: 0.2em; height: 0.2em; margin-top: -0.1em;
+  border-radius: 50%; background: var(--hit); opacity: 0; pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* --hold: from the shield's place to the middle of the A = the gap + half the A (0.716em wide in Poppins) + the shield's empty right edge */
+  .brand { --hold: calc(1.1rem + 0.358em + 0.8px); }
+  .brand:is(:hover, :focus-visible) .logo-solid { opacity: 1; }
+  .brand:is(:hover, :focus-visible) .logo-icon { transform: translateX(var(--hold)); transition: none; animation: shield-lift 1.8s ease both; }
+  .brand:is(:hover, :focus-visible) .brand-a { transform: rotate(-5deg); transition: none; animation: a-lean 1.8s ease both; }
+  .brand:is(:hover, :focus-visible)::before { animation: shield-hit 1.8s linear both; }
+}
+@keyframes shield-lift {
+  0% { transform: none; }
+  18% { transform: translate(calc(var(--hold) * 0.7), 0.3em) rotate(-28deg); }
+  29% { transform: translate(var(--hold), 0.25em) rotate(-16deg); }
+  42% { transform: translate(var(--hold), -0.1em) rotate(4deg); }
+  50%, 66% { transform: translateX(var(--hold)); }
+  71% { transform: translateX(calc(var(--hold) + 0.13em)) rotate(5deg); }
+  84%, 100% { transform: translateX(var(--hold)); }
+}
+@keyframes a-lean {
+  0% { transform: none; }
+  27% { transform: rotate(-13deg); }
+  42% { transform: rotate(3deg); }
+  50%, 66% { transform: rotate(-5deg); }
+  71% { transform: rotate(3deg); }
+  84%, 100% { transform: rotate(-5deg); }
+}
+@keyframes shield-hit {
+  0%, 50% { opacity: 0; transform: none; }
+  53% { opacity: 1; transform: none; }
+  67% { opacity: 1; transform: translateX(calc(var(--hold) + 0.08em)); }
+  86%, 100% { opacity: 0; transform: translate(-0.1em, -0.8em); }
 }
 
 .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
@@ -610,9 +648,6 @@ section.block.tight-top { padding-top: 1rem; }
   background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.2s ease;
 }
 .nav-links a:hover::after, .nav-links a:focus-visible::after, .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
-
-/* Brand: the shield speeds up and glows on hover */
-.brand:hover .logo-icon, .brand:focus-visible .logo-icon { animation-duration: 0.9s; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--brand) 60%, transparent)); }
 
 /* Hero: soft glow that follows the pointer over the grid */
 .hero { position: relative; isolation: isolate; }
