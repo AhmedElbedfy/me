@@ -34,9 +34,10 @@
   <link rel="manifest" href="../site.webmanifest">
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=18">
+  <link rel="stylesheet" href="../assets/css/style.css?v=19">
   <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)t="light";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <link rel="stylesheet" href="../assets/css/case-studies.css?v=1">
+  <link rel="stylesheet" href="../assets/css/cut-line.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,7 +52,8 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="../index.html#about">About</a></li>
         <li><a href="../index.html#experience">Experience</a></li>
-        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#projects" aria-current="true">Projects</a></li>
         <li><a href="apps.html">Apps</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="../index.html#education">Credentials</a></li>
@@ -80,7 +82,7 @@
       <article class="prose">
 <p><strong>Each branch had to rely on a server service to switch VPN tunnels when a line failed. I moved failover into the firewall and rolled it out branch by branch.</strong></p>
 <div class="cs-facts"><div class="cs-stat"><b>60+</b><span>branch sites</span></div><div class="cs-stat"><b>1</b><span>pilot branch first</span></div><div class="cs-stat"><b>48 h</b><span>watch after each batch</span></div><div class="cs-stat"><b>1</b><span>standard change for every site</span></div></div>
-<figure class="cs-figure"><svg viewBox="0 0 320 140" role="img" aria-labelledby="dg1t dg1d">
+<figure class="cs-figure cut-line" id="cut-line"><svg viewBox="0 0 320 140" role="img" aria-labelledby="dg1t dg1d">
 <title id="dg1t">Branch VPN failover handled by the firewall</title>
 <desc id="dg1d">A branch firewall has a primary and a backup tunnel to head office. The backup tunnel watches the primary and takes over when it fails. The branch server is no longer part of failover.</desc>
 <rect class="d-box-accent" x="8" y="30" width="96" height="48" rx="8"/>
@@ -90,9 +92,9 @@
 <text class="d-t" x="264" y="51" text-anchor="middle">Head</text>
 <text class="d-t" x="264" y="67" text-anchor="middle">office</text>
 <path class="d-line" d="M104 44 H214"/><polygon class="d-a" points="216,44 209,40 209,48"/>
-<text class="d-s" x="160" y="38" text-anchor="middle">Primary · line 1</text>
+<text class="d-s" id="cut-label-1" x="160" y="38" text-anchor="middle">Primary · line 1</text>
 <path class="d-line-2" d="M104 66 H214"/><polygon class="d-a2" points="216,66 209,62 209,70"/>
-<text class="d-s" x="160" y="82" text-anchor="middle">Backup · line 2</text>
+<text class="d-s" id="cut-label-2" x="160" y="82" text-anchor="middle">Backup · line 2</text>
 <text class="d-m" x="112" y="98">backup takes over on failure</text>
 <rect class="d-box-warn" x="12" y="104" width="88" height="28" rx="6"/>
 <text class="d-s" x="56" y="122" text-anchor="middle">Branch server</text>
@@ -151,7 +153,8 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
   </button>
 
-  <script src="../assets/js/main.js?v=8"></script>
+  <script src="../assets/js/main.js?v=9"></script>
+  <script src="../assets/js/cut-line.js?v=1"></script>
   <!-- Visitor stats: GoatCounter. No cookies, nothing stored in the browser. See README "Visitor stats". -->
   <script data-goatcounter="https://ahmedelbedfy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <!-- Visitor stats: Athar, Ahmed's own analytics. No cookies, nothing stored in the browser. See README "Visitor stats". -->

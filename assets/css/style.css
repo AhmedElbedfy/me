@@ -175,8 +175,9 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; letter-spacing: -0.01em; }
   border-radius: var(--radius-sm);
   color: var(--text-2);
   font-size: 0.95rem;
+  white-space: nowrap;
 }
-.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); background: var(--surface); text-decoration: none; }
+.nav-links a:hover, .nav-links a[aria-current] { color: var(--text); background: var(--surface); text-decoration: none; }
 
 .nav-actions { display: flex; align-items: center; gap: 0.4rem; }
 .icon-btn {
@@ -632,7 +633,12 @@ section.block.tight-top { padding-top: 1rem; }
   content: ""; position: absolute; left: 0.8rem; right: 0.8rem; bottom: 0.25rem; height: 2px; border-radius: 2px;
   background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.2s ease;
 }
-.nav-links a:hover::after, .nav-links a:focus-visible::after, .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
+/* Narrow laptops and tablets: a little less space, so all eight items fit on one line */
+@media (min-width: 961px) and (max-width: 1060px) {
+  .nav-links a { padding-inline: 0.5rem; }
+  .nav-links a::after { left: 0.5rem; right: 0.5rem; }
+}
+.nav-links a:hover::after, .nav-links a:focus-visible::after, .nav-links a[aria-current]::after { transform: scaleX(1); }
 
 /* Hero: soft glow that follows the pointer over the grid */
 .hero { position: relative; isolation: isolate; }

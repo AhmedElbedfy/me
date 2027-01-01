@@ -1,0 +1,51 @@
+/* "Cut the line" on the VPN failover case study. cut-line.js sets data-state on the figure:
+   up (line 1 in use), checking (line 1 cut), backup (line 2 in use), back (line 1 repaired, traffic still on line 2).
+   Without scripts there is no data-state, so the plain diagram shows. */
+.cut-line .d-box-accent, .cut-line .d-line, .cut-line .d-line-2, .cut-line .d-a, .cut-line .d-a2 { transition: stroke 0.25s ease, fill 0.25s ease, stroke-dasharray 0.25s ease; }
+.cut-x, .cut-dot { display: none; }
+.cut-x { stroke: var(--hit); stroke-width: 2.5; stroke-linecap: round; }
+
+/* Line 2 waits in grey until it is needed */
+.cut-line[data-state="up"] .d-line-2, .cut-line[data-state="checking"] .d-line-2 { stroke: var(--muted); }
+.cut-line[data-state="up"] .d-a2, .cut-line[data-state="checking"] .d-a2 { fill: var(--muted); }
+
+/* Line 1 cut: red, with a gap in the middle */
+.cut-line[data-state] .d-line { stroke-dasharray: 55 0 55; }
+.cut-line[data-state="checking"] .d-line, .cut-line[data-state="backup"] .d-line { stroke: var(--hit); stroke-dasharray: 42 26 42; }
+.cut-line[data-state="checking"] .d-a, .cut-line[data-state="backup"] .d-a { fill: var(--hit); }
+.cut-line[data-state="checking"] .cut-x, .cut-line[data-state="backup"] .cut-x { display: inline; }
+.cut-line[data-state="checking"] .d-box-accent { stroke: var(--hit); animation: cut-check 0.7s ease-in-out infinite; }
+@keyframes cut-check { 50% { stroke-width: 4; } }
+
+/* Traffic: three dots on the line in use. With reduced motion they stand still, spread along the line. */
+.cut-line[data-state="up"] .cut-dot-1, .cut-line[data-state="backup"] .cut-dot-2, .cut-line[data-state="back"] .cut-dot-2 { display: inline; }
+.cut-dot { animation: cut-flow 1.8s linear infinite; }
+.cut-dot-1 { fill: var(--accent); }
+.cut-dot-2 { fill: var(--accent-2); }
+.cut-dot.n1 { transform: translateX(20px); }
+.cut-dot.n2 { transform: translateX(50px); animation-delay: -0.6s; }
+.cut-dot.n3 { transform: translateX(80px); animation-delay: -1.2s; }
+@keyframes cut-flow {
+  0% { transform: translateX(3px); opacity: 0; }
+  12%, 88% { opacity: 1; }
+  100% { transform: translateX(104px); opacity: 0; }
+}
+.cut-line.paused .cut-dot { animation-play-state: paused; }
+
+/* Status and buttons under the picture */
+.cut-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+.prose .cut-status { flex: 1 1 15rem; min-height: 5em; margin: 0; font-size: 0.95rem; line-height: 1.5; }
+.cut-status strong { display: block; }
+.cut-status strong::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.5em; border-radius: 50%; background: var(--ok); }
+.cut-line[data-state="checking"] .cut-status strong::before { border-radius: 0; background: var(--hit); }
+.cut-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.cut-btn {
+  min-height: 44px; padding: 0 1.1rem; border-radius: var(--radius-sm); border: 1.5px solid var(--accent); background: var(--surface);
+  color: var(--accent); font: 600 0.95rem var(--font); cursor: pointer; transition: box-shadow 0.15s ease;
+}
+.cut-btn:hover { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
+.cut-btn.main { min-width: 9.5rem; }
+.cut-line[data-state="up"] .cut-btn.main { border-color: var(--hit); color: var(--hit); }
+.cut-btn.quiet { border-color: var(--border); color: var(--text-2); }
+@media (prefers-reduced-motion: reduce) { .cut-btn.quiet { display: none; } } /* nothing moves, so nothing to pause */
+@media print { .cut-panel { display: none; } }

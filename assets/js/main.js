@@ -494,15 +494,15 @@
   }
 
   // ---- Highlight the section in view (home page) ----
-  var navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+  var navAnchors = document.querySelectorAll('.nav-links a[href^="#"], .nav-links a[data-section]');
   if (navAnchors.length && "IntersectionObserver" in window) {
     var map = {};
-    navAnchors.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    navAnchors.forEach(function (a) { map[a.getAttribute("data-section") || a.getAttribute("href").slice(1)] = a; });
     var navIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting && map[en.target.id]) {
           navAnchors.forEach(function (a) { a.removeAttribute("aria-current"); });
-          map[en.target.id].setAttribute("aria-current", "page");
+          map[en.target.id].setAttribute("aria-current", "true");
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });

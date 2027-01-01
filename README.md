@@ -55,6 +55,7 @@ me/
 ├── assets/
 │   ├── css/style.css       # All styles (theme colours live in :root)
 │   ├── css/case-studies.css # Case study cards and write-ups
+│   ├── css/cut-line.css, js/cut-line.js   # "Cut the line", the interactive diagram on the VPN failover case study
 │   ├── css/apps.css        # Apps page and the app cards on the home page
 │   ├── css/article.css     # Figures, tables and callouts for the VoIP article
 │   ├── js/main.js          # Theme, menu, terminal, hover spotlight, copy buttons
